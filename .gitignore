@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Next.js and build output
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets and tokens
+.env
+.env.*
+!.env.example
+
+# Data exports (never commit member data)
+/data/
+/exports/
+*.csv
+*.xlsx
+
+# Hosting, logs and test output
+.vercel/
+*.log
+coverage/
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
