@@ -80,6 +80,6 @@ export async function POST() {
     });
     return json({ ok: true, createdRecordId: id, table: requestsTable() });
   } catch (error) {
-    return json(describe(error), 500);
+    return json(describe(error));
   }
 }
