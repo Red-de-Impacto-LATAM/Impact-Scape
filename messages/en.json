@@ -1,0 +1,33 @@
+{
+  "Metadata": {
+    "title": "Impact Scape | Red de Impacto LATAM",
+    "description": "Mapping the impact entrepreneurship ecosystem in Latin America and the Caribbean."
+  },
+  "Header": {
+    "brand": "Red de Impacto LATAM",
+    "map": "Mapping",
+    "signIn": "Sign in",
+    "language": "Language"
+  },
+  "Home": {
+    "title": "Ecosystem mapping",
+    "intro": "Discover the organizations supporting impact entrepreneurship in Latin America and the Caribbean.",
+    "explore": "Explore the map"
+  },
+  "Orgs": {
+    "title": "Organizations",
+    "placeholder": "The map views go here."
+  },
+  "OrgProfile": {
+    "title": "Organization profile",
+    "placeholder": "Details for organization {id} go here."
+  },
+  "Login": {
+    "title": "Member sign-in",
+    "placeholder": "Email sign-in goes here."
+  },
+  "Members": {
+    "title": "Member view",
+    "placeholder": "The Power BI dashboard goes here."
+  }
+}

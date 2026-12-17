@@ -1,0 +1,33 @@
+{
+  "Metadata": {
+    "title": "Impact Scape | Red de Impacto LATAM",
+    "description": "Mapeamento do ecossistema de empreendedorismo de impacto na América Latina e no Caribe."
+  },
+  "Header": {
+    "brand": "Red de Impacto LATAM",
+    "map": "Mapeamento",
+    "signIn": "Entrar",
+    "language": "Idioma"
+  },
+  "Home": {
+    "title": "Mapeamento do ecossistema",
+    "intro": "Descubra as organizações que apoiam o empreendedorismo de impacto na América Latina e no Caribe.",
+    "explore": "Explorar o mapa"
+  },
+  "Orgs": {
+    "title": "Organizações",
+    "placeholder": "As visualizações do mapa ficarão aqui."
+  },
+  "OrgProfile": {
+    "title": "Perfil da organização",
+    "placeholder": "Os detalhes da organização {id} ficarão aqui."
+  },
+  "Login": {
+    "title": "Entrar como membro",
+    "placeholder": "O login por e-mail ficará aqui."
+  },
+  "Members": {
+    "title": "Área de membros",
+    "placeholder": "O painel do Power BI ficará aqui."
+  }
+}
