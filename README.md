@@ -153,7 +153,7 @@ npm run dev
 Invoke-RestMethod http://localhost:3000/api/dev/airtable-check | ConvertTo-Json -Depth 5
 ```
 
-You should see `"ok": true` under `mapping`, about 575 orgs in `totalOrgs` and about 338 in `memberOrgs`. If you see `ok: false`, the `type` tells you why:
+You should see `"ok": true` under `mapping`. If you see `ok: false`, the `type` tells you why:
 
 | `type` | Meaning |
 |---|---|
