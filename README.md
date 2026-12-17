@@ -94,7 +94,7 @@ All Airtable code lives in `lib/airtable/`. Features (login, org pages, connecti
 | `getMemberOrgs()` | orgs where Miembro = Sí | Uses the same cache |
 | `getOrgById(id)` | one `Org`, or `null` | `id` is the Airtable record ID (`rec...`), used in `/orgs/[id]` |
 | `findMemberOrgByEmail(email)` | `{ id, name }` of the member org, or `null` | For sign-in. Ignores upper/lower case. Not cached. Never returns the emails |
-| `createConnectionRequest({...})` | the new record ID | Writes one row to the Tasks table (Task, Description, Status = Todo) |
+| `createConnectionRequest({...})` | the new record ID | Writes one row to the Tasks table (Task, Description, Status = To do) |
 
 Example in a server component:
 
@@ -170,7 +170,7 @@ Invoke-RestMethod "http://localhost:3000/api/dev/airtable-check?email=someone@ex
 
 **4. Make a test base for writes.** In your own Airtable account:
 
-1. Create a base with a table called `Tasks` and these columns: `Task` (single line text, the first column), `Description` (long text), `Status` (single select with an option `Todo`).
+1. Create a base with a table called `Tasks` and these columns: `Task` (single line text, the first column), `Description` (long text), `Status` (single select with an option `To do`).
 2. Create a personal access token at https://airtable.com/create/tokens with the scopes `data.records:read` and `data.records:write`, and give it access to this test base only.
 3. In `.env`, set `AIRTABLE_REQUESTS_BASE_ID` to your test base ID (starts with `app`, it's in the base URL), `AIRTABLE_REQUESTS_TOKEN` to your new token, and `AIRTABLE_ALLOW_TEST_WRITES=true`.
 4. Stop the app with `Ctrl+C` and run `npm run dev` again, so it reads the new values.

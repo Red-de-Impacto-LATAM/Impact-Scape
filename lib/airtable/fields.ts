@@ -47,4 +47,4 @@ export const REQUEST_FIELDS = {
 } as const;
 
 /** Status a new request gets. Must be an option that already exists in the Status column. */
-export const REQUEST_STATUS_NEW = "Todo";
+export const REQUEST_STATUS_NEW = "To do";
