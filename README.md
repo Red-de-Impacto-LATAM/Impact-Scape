@@ -112,7 +112,7 @@ export default async function Page() {
 - **Private data stays out.** `Org` only has the columns listed in `ORG_FIELDS`, and we only ask Airtable for those columns. Contact emails are used for the sign-in check on the server and never returned.
 - **Logo links expire** after a few hours (Airtable does this). Don't save `logoUrl` anywhere; show it straight away.
 - **Rate limit:** Airtable allows 5 requests per second per base. If we go over, Airtable blocks for 30 seconds; the client waits and retries up to 3 times. The 1-hour cache keeps us far below the limit.
-- **Whole table or one view:** without `AIRTABLE_MAPPING_VIEW` we read every row of the orgs table, which has more rows than the view RIL shared with us. Set it to a view name or ID (`viw...`) to read only the orgs in that view.
+- **Use a view:** set `AIRTABLE_MAPPING_VIEW` to the view RIL publishes (name or `viw...` ID). Only orgs in that view are read, so RIL controls what's published from Airtable without a deploy. Without it, every row of the table is read (including incomplete sign-ups).
 - **Read-only token:** if `AIRTABLE_MAPPING_READ_TOKEN` is set, every read uses it, so a bug in read code can't change RIL's data.
 - **Wrong column name?** Airtable answers `422 UNKNOWN_FIELD_NAME`. Fix the name in `fields.ts`.
 - **Writes:** test writes only go to a test base of your own, never to RIL's bases. Which table and columns RIL wants for connection requests is still to be confirmed.

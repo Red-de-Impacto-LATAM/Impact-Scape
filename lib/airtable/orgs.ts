@@ -1,5 +1,5 @@
 import "server-only";
-import { formulaString, getRecord, listRecords, type AirtableRecord } from "./client";
+import { formulaString, listRecords, type AirtableRecord } from "./client";
 import { mappingReadConnection, mappingTable, mappingView } from "./env";
 import { MEMBER_VALUE, ORG_FIELDS, ORG_PRIVATE_FIELDS } from "./fields";
 
@@ -97,12 +97,10 @@ export async function getMemberOrgs(): Promise<Org[]> {
   return (await getOrgs()).filter((org) => org.isMember);
 }
 
-/** One org by record ID, or null. Cached for an hour. */
+/** One org by record ID, or null. Uses the cached getOrgs() list, so it only sees public fields and the chosen view. */
 export async function getOrgById(id: string): Promise<Org | null> {
-  // Record IDs look like rec + 14 letters/numbers. Reject anything else before calling Airtable.
   if (!/^rec[a-zA-Z0-9]{14}$/.test(id)) return null;
-  const record = await getRecord(mappingReadConnection(), mappingTable(), id, ORGS_CACHE_SECONDS);
-  return record ? toOrg(record) : null;
+  return (await getOrgs()).find((org) => org.id === id) ?? null;
 }
 
 /**

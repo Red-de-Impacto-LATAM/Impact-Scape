@@ -131,25 +131,6 @@ export async function listRecords<F = Record<string, unknown>>(
   return records;
 }
 
-/** Reads one record by its ID (recXXXXXXXXXXXXXX). Returns null if it doesn't exist. */
-export async function getRecord<F = Record<string, unknown>>(
-  conn: AirtableConnection,
-  table: string,
-  recordId: string,
-  revalidateSeconds?: number,
-): Promise<AirtableRecord<F> | null> {
-  try {
-    return await request<AirtableRecord<F>>(
-      conn,
-      `${tablePath(table)}/${encodeURIComponent(recordId)}`,
-      revalidateSeconds === undefined ? { cache: "no-store" } : { next: { revalidate: revalidateSeconds } },
-    );
-  } catch (error) {
-    if (error instanceof AirtableError && error.status === 404) return null;
-    throw error;
-  }
-}
-
 /** Creates up to 10 records in one call. Never cached. */
 export async function createRecords<F extends Record<string, unknown>>(
   conn: AirtableConnection,
