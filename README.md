@@ -65,6 +65,26 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 | `lib/` | Shared code, such as the Airtable connection |
 | `prototype/` | The static HTML prototype. Reference only, don't build features in it |
 
+## Contact form setup
+
+The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) sends to Airtable, email, or both. Pick with `contact.target` in `lib/config.ts`.
+
+**Airtable.** The form writes to the "Getting started" table. Column names live only in `lib/contact/fields.ts`, so pointing at another table is a one-file change.
+
+| Form field | Column | Type |
+|---|---|---|
+| Name | `Name` | single line text (existing) |
+| Message | `Description` | long text (existing) |
+| What do you need? | `Section` | single select (existing). Options must be exactly: `Investment opportunities`, `Full ecosystem dataset`, `Custom report`, `Use RIL services`, `Something else` |
+| Email | `Email` | email (add) |
+| Organization | `Organization` | single line text (add) |
+| Language | `Language` | single select: `es`, `en`, `pt` (add) |
+| Source | `Source` | single select: `contact`, `data-request` (add) |
+
+Create a token with `data.records:write` on that base only, then set `AIRTABLE_MAPPING_BASE_ID` (just the `app…` ID, not the URL), `AIRTABLE_MAPPING_TOKEN` and `AIRTABLE_MAPPING_TABLE` in `.env.local`.
+
+**Email.** Uses [Resend](https://resend.com). Fill `RESEND_API_KEY`, `EMAIL_FROM` and `RIL_NOTIFY_EMAIL`. While testing, use `onboarding@resend.dev` as sender and your own Resend account email as recipient. For RIL's address, RIL must verify its domain in Resend (DNS records).
+
 ## Working together
 
 - Never work on `main`. Create a branch from `main` named `feature/<what-it-does>`, and open a pull request into `main` when it's ready.

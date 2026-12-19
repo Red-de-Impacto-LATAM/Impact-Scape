@@ -29,5 +29,55 @@
   "Members": {
     "title": "Vista de miembros",
     "placeholder": "Aquí irá el tablero de Power BI."
+  },
+  "Contact": {
+    "bannerTitle": "¿Quieres invertir o usar nuestros servicios?",
+    "bannerAccent": "Contáctanos para más detalles.",
+    "open": "Contáctanos",
+    "title": "Contáctanos",
+    "intro": "¿Quieres invertir o usar nuestros servicios? Cuéntale a RIL qué estás buscando y el equipo te responderá.",
+    "name": "Tu nombre",
+    "namePlaceholder": "Nombre completo",
+    "organization": "Organización",
+    "organizationPlaceholder": "Nombre de la organización",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "nombre@organizacion.org",
+    "need": "¿Qué necesitas?",
+    "needPlaceholder": "Selecciona una opción",
+    "needs": {
+      "investment": "Oportunidades de inversión",
+      "dataset": "Base de datos completa del ecosistema",
+      "report": "Informe personalizado",
+      "services": "Usar los servicios de RIL",
+      "other": "Otra cosa"
+    },
+    "message": "Cuéntanos más",
+    "messagePlaceholder": "¿Qué te gustaría saber y para qué lo usarás?",
+    "send": "Enviar solicitud",
+    "sending": "Enviando…",
+    "retry": "Intentar de nuevo",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "sentTitle": "Solicitud enviada",
+    "sentText": "Gracias. RIL revisará tu mensaje y te responderá.",
+    "errorSend": "No pudimos enviar tu mensaje. Inténtalo de nuevo en un momento.",
+    "errorInvalid": "Faltan campos o alguno no es válido. Revísalos e inténtalo de nuevo."
+  },
+  "ContactEmail": {
+    "heading": "Nueva solicitud de contacto",
+    "subject": "Solicitud de contacto de {organization}",
+    "name": "Nombre",
+    "organization": "Organización",
+    "email": "Correo electrónico",
+    "need": "Necesidad",
+    "language": "Idioma",
+    "message": "Mensaje"
+  },
+  "ContactPreview": {
+    "title": "Banner de contacto: dos versiones",
+    "airtableTitle": "Versión A: guarda en Airtable",
+    "airtableText": "Cada mensaje se convierte en una fila nueva en la tabla de Airtable de RIL.",
+    "emailTitle": "Versión B: envía un correo",
+    "emailText": "Cada mensaje llega a la bandeja de RIL. Al responder, se responde a quien escribió."
   }
 }
