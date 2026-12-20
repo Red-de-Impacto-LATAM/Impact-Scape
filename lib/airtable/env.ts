@@ -43,3 +43,20 @@ export function requestsConnection(): AirtableConnection {
 export function requestsTable(): string {
   return process.env.AIRTABLE_REQUESTS_TABLE || "Tasks";
 }
+
+/**
+ * Contact form submissions. Read AND write, so it uses the full token (not the read-only one).
+ * Same variables as the mapping base: to send submissions to RIL's table, change the values in
+ * .env / Vercel only. Careful: AIRTABLE_MAPPING_TABLE is then the contact table, not the orgs table.
+ */
+export function contactConnection(): AirtableConnection {
+  return {
+    baseId: required("AIRTABLE_MAPPING_BASE_ID"),
+    token: required("AIRTABLE_MAPPING_TOKEN"),
+  };
+}
+
+/** Name or ID of the table contact submissions are written to. */
+export function contactTable(): string {
+  return required("AIRTABLE_MAPPING_TABLE");
+}

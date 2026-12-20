@@ -48,3 +48,18 @@ export const REQUEST_FIELDS = {
 
 /** Status a new request gets. Must be an option that already exists in the Status column. */
 export const REQUEST_STATUS_NEW = "To do";
+
+/**
+ * "Contact us" form submissions. Currently RIL's "Getting started" table: Name, Description and
+ * Section already exist there; Email, Organization, Language and Source are added columns.
+ * Pointing the form at another table = change the text on the right (and the env table name).
+ */
+export const CONTACT_FIELDS = {
+  name: "Name",
+  message: "Description",
+  need: "Section",
+  email: "Email",
+  organization: "Organization",
+  language: "Language",
+  source: "Source",
+} as const;

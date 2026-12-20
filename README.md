@@ -69,7 +69,7 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 
 The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) sends to Airtable, email, or both. Pick with `contact.target` in `lib/config.ts`.
 
-**Airtable.** The form writes to the "Getting started" table. Column names live only in `lib/contact/fields.ts`, so pointing at another table is a one-file change.
+**Airtable.** The form writes to the "Getting started" table. Column names live only in `CONTACT_FIELDS` in `lib/airtable/fields.ts`, and the base, token and table come from the `AIRTABLE_MAPPING_*` variables, so pointing at RIL's table is an `.env` change (plus that one mapping if the columns differ).
 
 | Form field | Column | Type |
 |---|---|---|

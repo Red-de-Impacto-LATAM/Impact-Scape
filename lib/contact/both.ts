@@ -1,5 +1,5 @@
 import "server-only";
-import { saveToAirtable } from "./airtable";
+import { saveToAirtable } from "./save";
 import { sendContactEmail } from "./email";
 import type { ContactInput } from "./validate";
 

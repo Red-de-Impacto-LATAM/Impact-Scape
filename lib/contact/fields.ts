@@ -1,19 +1,5 @@
-// The ONE place that knows Airtable's column names for the contact form.
-// Switching to RIL's real table = edit the right-hand side (the strings) below. Nothing else.
-
-// Currently: RIL's "Getting started" table (Name, Description and Section already exist there;
-// Email, Organization, Language and Source are added columns).
-export const CONTACT_COLUMNS = {
-  name: "Name",
-  message: "Description",
-  need: "Section",
-  email: "Email",
-  organization: "Organization",
-  language: "Language",
-  source: "Source",
-} as const;
-
-export type ContactKey = keyof typeof CONTACT_COLUMNS;
+// Column names for the contact form live in lib/airtable/fields.ts (CONTACT_FIELDS).
+// This file only holds the choices a visitor can pick.
 
 // What the visitor needs. Key = id used in messages/*.json (Contact.needs.<key>) for the label.
 // Value = what is stored in the single-select column; it must match the Airtable option exactly
