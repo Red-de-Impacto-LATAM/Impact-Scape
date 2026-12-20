@@ -40,7 +40,7 @@ You need [Node.js](https://nodejs.org) 20.9 or newer.
 git clone https://github.com/Red-de-Impacto-LATAM/impact-scape.git
 cd impact-scape
 npm install
-cp .env.example .env.local   # then fill in the values (ask in Slack)
+cp .env.example .env         # then fill in the values (ask in Slack)
 npm run dev
 ```
 
@@ -90,5 +90,125 @@ Create a token with `data.records:write` on that base only, then set `AIRTABLE_M
 - Never work on `main`. Create a branch from `main` named `feature/<what-it-does>`, and open a pull request into `main` when it's ready.
 - One GitHub issue per task. Write `Closes #<issue>` in the PR so it closes the issue.
 - Fixed text goes in `messages/*.json`, never straight into a component.
-- Tokens only go in `.env.local` (never committed) and in the hosting settings. Never in code, issues, PRs or Slack channels.
+- Tokens only go in `.env` (never committed) and in the hosting settings. Never in code, issues, PRs or Slack channels.
 - There are two Airtable tokens: one for the mapping base (orgs) and one for the requests base (connection requests). Both can write, so only server code may use them, and only the code that creates records should call write functions.
+
+## Airtable connection (`lib/airtable/`)
+
+All Airtable code lives in `lib/airtable/`. Features (login, org pages, connection requests) import from `@/lib/airtable` and never call Airtable themselves. Every file is server-only, so the tokens can't end up in the browser: importing it from a client component fails the build.
+
+| File | What it does |
+|---|---|
+| `index.ts` | The only import you need: `import { getOrgs } from "@/lib/airtable"` |
+| `fields.ts` | The Spanish Airtable column names, in one place. If RIL renames a column, change it here only |
+| `orgs.ts` | Reads orgs from the mapping base and turns each record into a clean `Org` object |
+| `requests.ts` | Writes member connection requests to the requests base. The only file that writes |
+| `client.ts` | Low-level calls to the Airtable API (pages, retries, errors). Don't import it from features |
+| `env.ts` | Reads the tokens and base IDs from `.env` and says which one is missing |
+
+### Functions
+
+| Function | Returns | Notes |
+|---|---|---|
+| `getOrgs()` | every org as `Org[]` | Cached for 1 hour, so Airtable isn't called on every page view |
+| `getMemberOrgs()` | orgs where Miembro = Sí | Uses the same cache |
+| `getOrgById(id)` | one `Org`, or `null` | `id` is the Airtable record ID (`rec...`), used in `/orgs/[id]` |
+| `findMemberOrgByEmail(email)` | `{ id, name }` of the member org, or `null` | For sign-in. Ignores upper/lower case. Not cached. Never returns the emails |
+| `createConnectionRequest({...})` | the new record ID | Writes one row to the Tasks table (Task, Description, Status = To do) |
+
+Example in a server component:
+
+```tsx
+import { getOrgs } from "@/lib/airtable";
+
+export default async function Page() {
+  const orgs = await getOrgs();
+  return <p>{orgs.length} orgs</p>;
+}
+```
+
+### Things to know
+
+- **Private data stays out.** `Org` only has the columns listed in `ORG_FIELDS`, and we only ask Airtable for those columns. Contact emails are used for the sign-in check on the server and never returned.
+- **Logo links expire** after a few hours (Airtable does this). Don't save `logoUrl` anywhere; show it straight away.
+- **Rate limit:** Airtable allows 5 requests per second per base. If we go over, Airtable blocks for 30 seconds; the client waits and retries up to 3 times. The 1-hour cache keeps us far below the limit.
+- **Use a view:** set `AIRTABLE_MAPPING_VIEW` to the view RIL publishes (name or `viw...` ID). Only orgs in that view are read, so RIL controls what's published from Airtable without a deploy. Without it, every row of the table is read (including incomplete sign-ups).
+- **Read-only token:** if `AIRTABLE_MAPPING_READ_TOKEN` is set, every read uses it, so a bug in read code can't change RIL's data.
+- **Wrong column name?** Airtable answers `422 UNKNOWN_FIELD_NAME`. Fix the name in `fields.ts`.
+- **Writes:** test writes only go to a test base of your own, never to RIL's bases. Which table and columns RIL wants for connection requests is still to be confirmed.
+
+### Test it locally (Windows PowerShell)
+
+**1. Set up `.env`.** Run in the repo folder:
+
+```powershell
+Copy-Item .env.example .env
+notepad .env
+```
+
+If you already have a `.env`, skip `Copy-Item` (it would overwrite yours) and copy any lines you're missing from `.env.example` instead.
+
+Fill in these three (ask in Slack for the values):
+
+| Line | What goes there | Where to find it |
+|---|---|---|
+| `AIRTABLE_MAPPING_BASE_ID` | The mapping base, starts with `app` | First part of the Airtable URL: `airtable.com/appXXXX/...` |
+| `AIRTABLE_MAPPING_TOKEN` | The mapping token, starts with `pat` | Slack (privately). No quotes, no spaces |
+| `AIRTABLE_MAPPING_TABLE` | The orgs table, starts with `tbl` | The part of the Airtable URL that starts with `tbl`: `airtable.com/appXXXX/tblXXXX/...` |
+
+For the requests part, use **your own test base** (step 4), not RIL's. Save and close Notepad.
+
+Every time you change `.env`, stop the app (`Ctrl+C`) and start it again (`npm run dev`). It only reads `.env` when it starts.
+
+**2. Start the app** (leave this window open):
+
+```powershell
+npm install
+npm run dev
+```
+
+**3. Check the reads.** Open a second PowerShell window and run:
+
+```powershell
+Invoke-RestMethod http://localhost:3000/api/dev/airtable-check | ConvertTo-Json -Depth 5
+```
+
+You should see `"ok": true` under `mapping`. If you see `ok: false`, the `type` tells you why:
+
+| `type` | Meaning |
+|---|---|
+| `AUTHENTICATION_REQUIRED` | Token is wrong or empty |
+| `INVALID_PERMISSIONS_OR_MODEL_NOT_FOUND` | Wrong base ID or table name, or the token has no access to that base |
+| `UNKNOWN_FIELD_NAME` | A column name in `fields.ts` doesn't match Airtable |
+| `Missing AIRTABLE_...` | That line in `.env` is empty, or you didn't restart `npm run dev` after editing |
+
+To test the sign-in lookup, add an email (use one you know belongs to a member org, then a made-up one, which should give `null`):
+
+```powershell
+Invoke-RestMethod "http://localhost:3000/api/dev/airtable-check?email=someone@example.org" | ConvertTo-Json -Depth 5
+```
+
+**4. Make a test base for writes.** In your own Airtable account:
+
+1. Create a base with a table called `Tasks` and these columns: `Task` (single line text, the first column), `Description` (long text), `Status` (single select with an option `To do`).
+2. Create a personal access token at https://airtable.com/create/tokens with the scopes `data.records:read` and `data.records:write`, and give it access to this test base only.
+3. In `.env`, set `AIRTABLE_REQUESTS_BASE_ID` to your test base ID (starts with `app`, it's in the base URL), `AIRTABLE_REQUESTS_TOKEN` to your new token, and `AIRTABLE_ALLOW_TEST_WRITES=true`.
+4. Stop the app with `Ctrl+C` and run `npm run dev` again, so it reads the new values.
+
+**5. Check the write:**
+
+```powershell
+Invoke-RestMethod -Method Post http://localhost:3000/api/dev/airtable-check | ConvertTo-Json -Depth 5
+```
+
+You should see `"ok": true` and a `createdRecordId`, and a new row "Connection: Test Org A → Test Org B" in your test table. Delete it afterwards.
+
+**6. Before opening a PR,** set `AIRTABLE_ALLOW_TEST_WRITES=false` again and run:
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+```
+
+The check page `/api/dev/airtable-check` only works with `npm run dev`. In a production build it answers 404.
