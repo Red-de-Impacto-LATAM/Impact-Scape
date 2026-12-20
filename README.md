@@ -81,7 +81,7 @@ The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) s
 | Language | `Language` | single select: `es`, `en`, `pt` (add) |
 | Source | `Source` | single select: `contact`, `data-request` (add) |
 
-Create a token with `data.records:write` on that base only, then set `AIRTABLE_MAPPING_BASE_ID` (just the `app…` ID, not the URL), `AIRTABLE_MAPPING_TOKEN` and `AIRTABLE_MAPPING_TABLE` in `.env.local`.
+Create a token with `data.records:write` on that base only, then set `AIRTABLE_MAPPING_BASE_ID` (`app…`), `AIRTABLE_MAPPING_TOKEN` and `AIRTABLE_MAPPING_TABLE` (the table's `tbl…` ID) in `.env.local`. Both IDs are in the Airtable URL, `airtable.com/appXXXX/tblXXXX/...`; the code finds them even if you paste more of the URL.
 
 **Email.** Uses [Resend](https://resend.com). Fill `RESEND_API_KEY`, `EMAIL_FROM` and `RIL_NOTIFY_EMAIL`. While testing, use `onboarding@resend.dev` as sender and your own Resend account email as recipient. For RIL's address, RIL must verify its domain in Resend (DNS records).
 

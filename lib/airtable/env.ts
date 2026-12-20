@@ -45,18 +45,31 @@ export function requestsTable(): string {
 }
 
 /**
+ * Finds an Airtable ID (app..., tbl..., viw...) in a value that may be a bare ID or a pasted
+ * URL path like "appXXXX/tblXXXX/viwXXXX", so copying from the browser address bar just works.
+ */
+function airtableId(name: string, prefix: "app" | "tbl"): string {
+  const raw = required(name);
+  const match = raw.match(new RegExp(`${prefix}[A-Za-z0-9]{14}`));
+  if (!match) {
+    throw new Error(`${name} must contain an Airtable ${prefix}... ID (copy it from the Airtable URL: airtable.com/appXXXX/tblXXXX/...).`);
+  }
+  return match[0];
+}
+
+/**
  * Contact form submissions. Read AND write, so it uses the full token (not the read-only one).
  * Same variables as the mapping base: to send submissions to RIL's table, change the values in
  * .env / Vercel only. Careful: AIRTABLE_MAPPING_TABLE is then the contact table, not the orgs table.
  */
 export function contactConnection(): AirtableConnection {
   return {
-    baseId: required("AIRTABLE_MAPPING_BASE_ID"),
+    baseId: airtableId("AIRTABLE_MAPPING_BASE_ID", "app"),
     token: required("AIRTABLE_MAPPING_TOKEN"),
   };
 }
 
-/** Name or ID of the table contact submissions are written to. */
+/** ID of the table contact submissions are written to (tblXXXXXXXXXXXXXX, from the Airtable URL). */
 export function contactTable(): string {
-  return required("AIRTABLE_MAPPING_TABLE");
+  return airtableId("AIRTABLE_MAPPING_TABLE", "tbl");
 }
