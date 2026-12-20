@@ -5,7 +5,7 @@ import { validateContact, type ContactInput } from "./validate";
 // banner turns into a translated message.
 export async function handleContact(
   request: Request,
-  send: (input: ContactInput) => Promise<void>,
+  send: (input: ContactInput) => Promise<unknown>,
 ): Promise<Response> {
   // Testing aid, development only (ignored in production builds): open any page with
   // ?simulate=fail and the form shows the "couldn't send" error without sending anything.

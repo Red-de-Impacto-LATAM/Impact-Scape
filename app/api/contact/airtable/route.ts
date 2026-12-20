@@ -1,6 +1,6 @@
 import { handleContact } from "@/lib/contact/handler";
-import { saveToAirtable } from "@/lib/contact/save";
+import { createContactRecord } from "@/lib/airtable";
 
 export async function POST(request: Request) {
-  return handleContact(request, saveToAirtable);
+  return handleContact(request, createContactRecord);
 }
