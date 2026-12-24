@@ -23,8 +23,22 @@
     "placeholder": "Details for organization {id} go here."
   },
   "Login": {
-    "title": "Member sign-in",
-    "placeholder": "Email sign-in goes here."
+    "eyebrow": "Red de Impacto LATAM",
+    "title": "Impact Scape",
+    "intro": "Choose how you’d like to continue.",
+    "memberTitle": "Sign in as a member",
+    "memberDescription": "Use your member organization email to access the full dashboard.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@yourorganization.org",
+    "sendLink": "Continue with email",
+    "previewNotice": "Preview only: email delivery is not connected yet. A sign-in link would be sent to {email}.",
+    "guestTitle": "Continue as a guest",
+    "guestDescription": "Explore the ecosystem map without an account. The member dashboard stays locked.",
+    "continueGuest": "Continue as a guest",
+    "joinTitle": "Not a member?",
+    "joinDescription": "Join the Red de Impacto network and get your organization on the map.",
+    "joinAction": "Join our network",
+    "backHome": "Back to the home page"
   },
   "Members": {
     "title": "Member view",

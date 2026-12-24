@@ -23,8 +23,22 @@
     "placeholder": "Os detalhes da organização {id} ficarão aqui."
   },
   "Login": {
-    "title": "Entrar como membro",
-    "placeholder": "O login por e-mail ficará aqui."
+    "eyebrow": "Red de Impacto LATAM",
+    "title": "Impact Scape",
+    "intro": "Escolha como deseja continuar.",
+    "memberTitle": "Entrar como membro",
+    "memberDescription": "Use o e-mail da sua organização membro para acessar o painel completo.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "nome@suaorganizacao.org",
+    "sendLink": "Continuar com e-mail",
+    "previewNotice": "Prévia: o envio de e-mails ainda não está conectado. Um link de acesso seria enviado para {email}.",
+    "guestTitle": "Continuar como visitante",
+    "guestDescription": "Explore o mapa do ecossistema sem uma conta. O painel de membros continuará bloqueado.",
+    "continueGuest": "Continuar como visitante",
+    "joinTitle": "Ainda não é membro?",
+    "joinDescription": "Faça parte da Red de Impacto e inclua sua organização no mapa.",
+    "joinAction": "Faça parte da rede",
+    "backHome": "Voltar para a página inicial"
   },
   "Members": {
     "title": "Área de membros",
