@@ -1,0 +1,105 @@
+﻿Key,Spanish,English,Portuguese,Review status,Notes
+Metadata.title,Impact Scape | Red de Impacto LATAM,Impact Scape | Red de Impacto LATAM,Impact Scape | Red de Impacto LATAM,Draft — client/language review pending,
+Metadata.description,Mapeo del ecosistema de emprendimiento de impacto en América Latina y el Caribe.,Mapping the impact entrepreneurship ecosystem in Latin America and the Caribbean.,Mapeamento do ecossistema de empreendedorismo de impacto na América Latina e no Caribe.,Draft — client/language review pending,
+Header.brand,Red de Impacto LATAM,Red de Impacto LATAM,Red de Impacto LATAM,Draft — client/language review pending,
+Header.map,Mapeo,Mapping,Mapeamento,Draft — client/language review pending,
+Header.signIn,Iniciar sesión,Sign in,Entrar,Draft — client/language review pending,
+Header.language,Idioma,Language,Idioma,Draft — client/language review pending,
+Header.languageChanging,Cambiando idioma…,Changing language…,Alterando idioma…,Draft — client/language review pending,
+Home.title,Mapeo del ecosistema,Ecosystem mapping,Mapeamento do ecossistema,Draft — client/language review pending,
+Home.intro,Descubre las organizaciones que apoyan el emprendimiento de impacto en América Latina y el Caribe.,Discover the organizations supporting impact entrepreneurship in Latin America and the Caribbean.,Descubra as organizações que apoiam o empreendedorismo de impacto na América Latina e no Caribe.,Draft — client/language review pending,
+Home.explore,Explorar el mapa,Explore the map,Explorar o mapa,Draft — client/language review pending,
+Orgs.title,Organizaciones,Organizations,Organizações,Draft — client/language review pending,
+Orgs.placeholder,Aquí irán las vistas del mapa.,The map views go here.,As visualizações do mapa ficarão aqui.,Draft — client/language review pending,Starter placeholder; replace when feature is implemented.
+Orgs.search,Buscar organizaciones,Search organizations,Buscar organizações,Draft — client/language review pending,
+Orgs.country,País,Country,País,Draft — client/language review pending,
+Orgs.allCountries,Todos los países,All countries,Todos os países,Draft — client/language review pending,
+Orgs.sdg,Objetivo de Desarrollo Sostenible,Sustainable Development Goal,Objetivo de Desenvolvimento Sustentável,Draft — client/language review pending,
+Orgs.allSdgs,Todos los ODS,All SDGs,Todos os ODS,Draft — client/language review pending,
+Orgs.role,Rol,Role,Papel,Draft — client/language review pending,
+Orgs.allRoles,Todos los roles,All roles,Todos os papéis,Draft — client/language review pending,
+Orgs.clearFilters,Borrar todos los filtros,Clear all filters,Limpar todos os filtros,Draft — client/language review pending,
+Orgs.noResults,Ninguna organización coincide con estos filtros.,No organizations match these filters.,Nenhuma organização corresponde a estes filtros.,Draft — client/language review pending,
+Orgs.loadError,No pudimos cargar las organizaciones. Inténtalo de nuevo.,We could not load the organizations. Try again.,Não foi possível carregar as organizações. Tente novamente.,Draft — client/language review pending,
+Orgs.results,"{count, plural, one {# organización} other {# organizaciones}}","{count, plural, one {# organization} other {# organizations}}","{count, plural, one {# organização} other {# organizações}}",Draft — client/language review pending,
+OrgProfile.title,Perfil de la organización,Organization profile,Perfil da organização,Draft — client/language review pending,
+OrgProfile.placeholder,Aquí irán los detalles de la organización {id}.,Details for organization {id} go here.,Os detalhes da organização {id} ficarão aqui.,Draft — client/language review pending,Starter placeholder; replace when feature is implemented.
+OrgProfile.website,Sitio web,Website,Site,Draft — client/language review pending,
+OrgProfile.similar,Organizaciones similares,Similar organizations,Organizações semelhantes,Draft — client/language review pending,
+OrgProfile.contact,Solicitar una conexión,Request a connection,Solicitar uma conexão,Draft — client/language review pending,
+OrgProfile.locked,Inicia sesión como miembro para solicitar una conexión.,Sign in as a member to request a connection.,Entre como membro para solicitar uma conexão.,Draft — client/language review pending,
+OrgProfile.notFound,No se encontró la organización.,Organization not found.,Organização não encontrada.,Draft — client/language review pending,
+Login.title,Iniciar sesión como miembro,Member sign-in,Entrar como membro,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.placeholder,Aquí irá el inicio de sesión por correo.,Email sign-in goes here.,O login por e-mail ficará aqui.,Draft — client/language review pending,Starter placeholder; replace when feature is implemented. Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.choose,Elige cómo continuar,Choose how to continue,Escolha como continuar,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.memberIntro,Usa el correo de tu organización miembro para acceder al tablero de miembros.,Use your member organization email to access the member dashboard.,Use o e-mail da sua organização membro para acessar o painel de membros.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.email,Correo electrónico de la organización,Organization email,E-mail da organização,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.guest,Continuar como visitante,Continue as guest,Continuar como visitante,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.guestIntro,Explora el mapa del ecosistema sin una cuenta.,Explore the ecosystem map without an account.,Explore o mapa do ecossistema sem uma conta.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.notMember,¿No eres miembro?,Not a member?,Ainda não é membro?,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.join,Únete a nuestra red,Join our network,Faça parte da nossa rede,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.joinIntro,Únete a la red de Red de Impacto y añade tu organización al mapa.,Join the Red de Impacto network and add your organization to the map.,Faça parte da rede da Red de Impacto e adicione sua organização ao mapa.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.contact,Contáctanos,Contact us,Entre em contato,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.invalidEmail,Ingresa un correo electrónico válido.,Enter a valid email address.,Insira um endereço de e-mail válido.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.sendLink,Enviar enlace de acceso,Send sign-in link,Enviar link de acesso,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.checkEmail,Revisa tu correo para encontrar el enlace de acceso.,Check your email for the sign-in link.,Confira seu e-mail para encontrar o link de acesso.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.emailNotRecognized,No pudimos confirmar tu membresía. Prueba otro correo o contacta a RIL.,We could not confirm your membership. Try another email or contact RIL.,Não foi possível confirmar sua associação. Tente outro e-mail ou entre em contato com a RIL.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Login.signOut,Cerrar sesión,Sign out,Sair,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Members.title,Vista de miembros,Member view,Área de membros,Draft — client/language review pending,
+Members.placeholder,Aquí irá el tablero de Power BI.,The Power BI dashboard goes here.,O painel do Power BI ficará aqui.,Draft — client/language review pending,Starter placeholder; replace when feature is implemented.
+Members.dashboard,Tablero de miembros,Member dashboard,Painel de membros,Draft — client/language review pending,
+Members.ecosystem,Mapa del ecosistema,Ecosystem map,Mapa do ecossistema,Draft — client/language review pending,
+Members.locked,Este tablero está disponible para miembros de RIL.,This dashboard is available to RIL members.,Este painel está disponível para membros da RIL.,Draft — client/language review pending,
+Common.cancel,Cancelar,Cancel,Cancelar,Draft — client/language review pending,
+Common.close,Cerrar,Close,Fechar,Draft — client/language review pending,
+Common.backToMap,Volver al mapa,Back to the map,Voltar ao mapa,Draft — client/language review pending,
+Common.backToMapeo,Volver a Mapeo,Back to Mapeo,Voltar ao Mapeo,Draft — client/language review pending,
+Common.submit,Enviar solicitud,Send request,Enviar solicitação,Draft — client/language review pending,
+Common.loading,Cargando…,Loading…,Carregando…,Draft — client/language review pending,
+Common.retry,Intentar de nuevo,Try again,Tentar novamente,Draft — client/language review pending,
+Common.selectOne,Selecciona una opción,Select one,Selecione uma opção,Draft — client/language review pending,
+Common.optional,Opcional,Optional,Opcional,Draft — client/language review pending,
+Common.required,Obligatorio,Required,Obrigatório,Draft — client/language review pending,
+Views.landscape,Panorama por rol,Landscape by role,Panorama por papel,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Views.map,Mapa geográfico,Geographic map,Mapa geográfico,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Views.offering,Por oferta,By offering,Por oferta,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Views.lifecycle,Cobertura del ciclo de vida,Lifecycle coverage,Cobertura do ciclo de vida,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Views.sdg,ODS × rol,SDG × role,ODS × papel,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Views.belongs,Institución a la que pertenece,Parent institution,Instituição à qual pertence,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Views.list,Vista de lista,List view,Visualização em lista,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.name,Tu nombre,Your name,Seu nome,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.fullName,Nombre completo,Full name,Nome completo,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.organization,Organización,Organization,Organização,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.organizationName,Nombre de la organización,Organization name,Nome da organização,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.email,Correo electrónico,Email,E-mail,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.phone,Teléfono / WhatsApp (opcional),Phone / WhatsApp (optional),Telefone / WhatsApp (opcional),Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.need,¿Qué necesitas?,What do you need?,Do que você precisa?,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.message,Cuéntanos más,Tell us more,Conte-nos mais,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.connectionTitle,Solicitar una conexión,Request a connection,Solicitar uma conexão,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.connectionIntro,Tu solicitud se envía a RIL. El equipo contactará a la organización para coordinar una presentación.,Your request goes to RIL. The team will contact the organization to arrange an introduction.,Sua solicitação será enviada à RIL. A equipe entrará em contato com a organização para fazer a apresentação.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.targetOrganization,Organización que deseas contactar,Organization you want to reach,Organização com a qual deseja entrar em contato,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.reason,Motivo de la conexión,Reason for connecting,Motivo da conexão,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.partnership,Explorar una alianza,Explore a partnership,Explorar uma parceria,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.funding,Financiamiento o inversión,Funding or investment,Financiamento ou investimento,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.knowledge,Compartir conocimientos o investigaciones,Share knowledge or research,Compartilhar conhecimentos ou pesquisas,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.service,Ofrecer o solicitar un servicio,Offer or request a service,Oferecer ou solicitar um serviço,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.other,Otro,Other,Outro,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.when,¿Cuándo te gustaría reunirte?,When would you like to meet?,Quando gostaria de se reunir?,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.month,Durante el próximo mes,Within the next month,No próximo mês,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.threeMonths,En los próximos 3 meses,In the next 3 months,Nos próximos 3 meses,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.noRush,Sin prisa,No rush,Sem urgência,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.consent,Entiendo que RIL compartirá esta solicitud con {organization}.,I understand RIL will share this request with {organization}.,Entendo que a RIL compartilhará esta solicitação com {organization}.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.dataTitle,Solicitar más datos,Request more data,Solicitar mais dados,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.fullDataset,Conjunto completo de datos del ecosistema,Full ecosystem dataset,Conjunto completo de dados do ecossistema,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.customReport,Informe personalizado,Custom report,Relatório personalizado,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.specificData,Datos de un país o sector específico,Data for a specific country or sector,Dados de um país ou setor específico,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.investment,Oportunidades de inversión,Investment opportunities,Oportunidades de investimento,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.rilServices,Usar los servicios de RIL,Use RIL services,Usar os serviços da RIL,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.messagePlaceholder,¿Qué te gustaría saber y cómo lo usarás?,"What would you like to know, and how will you use it?",O que gostaria de saber e como usará essas informações?,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.sent,Solicitud enviada,Request sent,Solicitação enviada,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.confirmation,Gracias. RIL revisará tu solicitud y te contactará por correo electrónico.,Thank you. RIL will review your request and contact you by email.,Obrigado. A RIL analisará sua solicitação e entrará em contato por e-mail.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.error,No pudimos enviar tu solicitud. Inténtalo de nuevo.,We could not send your request. Please try again.,Não foi possível enviar sua solicitação. Tente novamente.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Forms.requiredError,Completa todos los campos obligatorios.,Complete all required fields.,Preencha todos os campos obrigatórios.,Draft — client/language review pending,Confirm RIL terminology and final flow; draft based on reference prototype.
+Languages.es,Español,Español,Español,Draft — client/language review pending,Language autonym; intentionally identical across locales.
+Languages.en,English,English,English,Draft — client/language review pending,Language autonym; intentionally identical across locales.
+Languages.pt,Português,Português,Português,Draft — client/language review pending,Language autonym; intentionally identical across locales.

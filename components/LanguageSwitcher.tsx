@@ -1,37 +1,50 @@
 "use client";
 
+import { useTransition } from "react";
+import styles from "./LanguageSwitcher.module.css";
 import { useLocale, useTranslations } from "next-intl";
-import { useParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 
-const labels: Record<Locale, string> = { es: "ES", en: "EN", pt: "PT" };
-
-// Switches language and stays on the same page. The translations task styles this.
+// Keep the current page, filters and section when changing language.
 export default function LanguageSwitcher() {
   const t = useTranslations("Header");
+  const languageName = useTranslations("Languages");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const params = useParams();
+  const [isPending, startTransition] = useTransition();
 
   return (
-    <select
-      aria-label={t("language")}
-      value={locale}
-      onChange={(e) =>
-        router.replace(
-          // @ts-expect-error -- pathname and params always match the current route
-          { pathname, params },
-          { locale: e.target.value as Locale }
-        )
-      }
-    >
-      {routing.locales.map((l) => (
-        <option key={l} value={l}>
-          {labels[l]}
-        </option>
-      ))}
-    </select>
+    <div className={styles.switcher}>
+      <label htmlFor="site-language">{t("language")}</label>
+      <select
+        id="site-language"
+        value={locale}
+        disabled={isPending}
+        aria-busy={isPending}
+        onChange={(event) => {
+          const nextLocale = event.target.value as Locale;
+          // A string href retains the complete query (including repeated keys)
+          // and hash; next-intl's object href only serializes pathname and query.
+          const href = pathname + window.location.search + window.location.hash;
+          startTransition(() => {
+            router.replace(
+              href,
+              { locale: nextLocale, scroll: false }
+            );
+          });
+        }}
+      >
+        {routing.locales.map((language) => (
+          <option key={language} value={language} lang={language}>
+            {languageName(language)}
+          </option>
+        ))}
+      </select>
+      <span className={styles.status} role="status">
+        {isPending ? t("languageChanging") : ""}
+      </span>
+    </div>
   );
 }

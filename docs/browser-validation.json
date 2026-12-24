@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "1f9d3dd4ed65cd8629dc435b787383d7656fb164",
+  "locales": [
+    "es",
+    "en",
+    "pt"
+  ],
+  "paths": [
+    "/",
+    "/login",
+    "/members",
+    "/orgs",
+    "/orgs/test-org"
+  ],
+  "widths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "checkedCases": 60,
+  "failedLayouts": [],
+  "browserErrors": [],
+  "keyboardFocus": {
+    "outline": "solid",
+    "height": 44
+  },
+  "switching": "ES → EN → PT → ES; dynamic route, repeated filters, encoded search text, hash preserved",
+  "finalProductionSmoke": "Passed after catalog autonym change: translated headings, native names, pending state, dynamic route, repeated parameters, encoded query and hash.",
+  "scope": "Current scaffold only. Finished login/forms/map/profile/Power BI workflows not implemented in the supplied main archive."
+}

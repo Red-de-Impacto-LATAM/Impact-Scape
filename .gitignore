@@ -17,6 +17,8 @@ next-env.d.ts
 /data/
 /exports/
 *.csv
+# Interface copy only; real Airtable exports remain ignored.
+!/docs/interface-translations.csv
 *.xlsx
 
 # Hosting, logs and test output
