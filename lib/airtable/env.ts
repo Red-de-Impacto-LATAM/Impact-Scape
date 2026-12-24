@@ -43,3 +43,16 @@ export function requestsConnection(): AirtableConnection {
 export function requestsTable(): string {
   return process.env.AIRTABLE_REQUESTS_TABLE || "Tasks";
 }
+
+/** Dedicated local connection. The allowlist prevents a misconfigured write to another base. */
+export function testRequestsDestination() {
+  const baseId = process.env.AIRTABLE_CONNECTION_TEST_BASE_ID;
+  const table = process.env.AIRTABLE_CONNECTION_TEST_TABLE_ID;
+  const token = process.env.AIRTABLE_CONNECTION_TEST_TOKEN?.trim();
+  if (process.env.NODE_ENV !== "development" || process.env.CONNECTION_REQUEST_TEST_ENABLED !== "true" ||
+      baseId !== "appL32uTNN3QQTPVe" || table !== "tblS9TNBy9FLN8vz7" || !token) {
+    return null;
+  }
+
+  return { connection: { baseId, token }, table };
+}

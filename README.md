@@ -117,6 +117,17 @@ export default async function Page() {
 - **Wrong column name?** Airtable answers `422 UNKNOWN_FIELD_NAME`. Fix the name in `fields.ts`.
 - **Writes:** test writes only go to a test base of your own, never to RIL's bases. Which table and columns RIL wants for connection requests is still to be confirmed.
 
+### Test the member connection form locally
+
+1. Create an Airtable personal access token with `data.records:write` and access only to the base that contains `Connection Requests (Test)`.
+2. In your private `.env.local`, set `AIRTABLE_CONNECTION_TEST_BASE_ID`, `AIRTABLE_CONNECTION_TEST_TABLE_ID`, and `AIRTABLE_CONNECTION_TEST_TOKEN`. Use the exact test base and table IDs. The app checks both before writing.
+3. Set `CONNECTION_REQUEST_TEST_REQUESTER_ORG` and `CONNECTION_REQUEST_TEST_TARGET_ORG` to two different test organization names. Set `CONNECTION_REQUEST_TEST_ENABLED=true`.
+4. Start the server with `npm run dev -- --hostname 127.0.0.1`. Open `http://127.0.0.1:3000/en/orgs/connection-request-test` and send a request using sample contact details. A successful request appears in Airtable with status **Pending**. Airtable fills in **Request ID** and **Submitted At** automatically.
+
+The test server remembers a submission for 10 minutes after a confirmed or uncertain save. This prevents a repeat of the same submission on the running server. If the form cannot confirm a save, check Airtable before starting another request.
+
+The test profile gets both organization names from local settings. When member login is ready, the production submission route will need to verify the session, look up the current member organization by the verified account, and resolve the destination from its organization ID. The email typed in the form is contact information. Production also needs to reject requests to the member's own organization and store submission IDs durably to prevent duplicate writes across server instances.
+
 ### Test it locally (Windows PowerShell)
 
 **1. Set up `.env`.** Run in the repo folder:

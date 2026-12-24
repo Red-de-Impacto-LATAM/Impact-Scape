@@ -22,6 +22,60 @@
     "title": "Perfil da organização",
     "placeholder": "Os detalhes da organização {id} ficarão aqui."
   },
+  "ConnectionRequest": {
+    "title": "Solicitar uma conexão",
+    "back": "Voltar à organização",
+    "close": "Fechar",
+    "description": "Conte à RIL com quem você gostaria de se reunir e por quê. A RIL faz a apresentação.",
+    "preview": "Modo de prévia. O formulário valida os dados no seu navegador.",
+    "testMode": "Modo de teste local. Este formulário salva o pedido na tabela de teste do Airtable.",
+    "requestingOrganization": "Sua organização",
+    "memberOrganizationHint": "Este campo será preenchido quando você entrar como membro.",
+    "testOrganizationHint": "Esta organização vem da sua configuração local de teste.",
+    "requesterName": "Seu nome",
+    "email": "Seu e-mail",
+    "targetOrganization": "Organização que você quer contatar",
+    "organizationUnavailable": "Nome da organização indisponível",
+    "phone": "Telefone / WhatsApp (opcional)",
+    "reason": "Motivo da conexão",
+    "meetingTime": "Quando você gostaria de se reunir?",
+    "selectOne": "Selecione uma opção",
+    "reasons": {
+      "partnership": "Explorar uma parceria",
+      "funding": "Financiamento ou investimento",
+      "research": "Compartilhar conhecimentos ou pesquisas",
+      "services": "Oferecer ou solicitar um serviço",
+      "other": "Outro"
+    },
+    "meetingTimes": {
+      "nextMonth": "Ao longo do próximo mês",
+      "nextThreeMonths": "Ao longo dos próximos 3 meses",
+      "noRush": "Sem pressa"
+    },
+    "details": "Conte um pouco mais",
+    "detailsPlaceholder": "O que você gostaria de conversar com essa organização?",
+    "consent": "Autorizo a RIL a compartilhar este pedido com a organização que quero contatar.",
+    "checkRequest": "Verificar pedido",
+    "sendTestRequest": "Enviar pedido de teste",
+    "cancel": "Cancelar",
+    "checked": "Os dados do formulário são válidos. Você pode fechar esta prévia.",
+    "saving": "Salvando na tabela de teste…",
+    "saved": "O pedido foi salvo na tabela de teste do Airtable.",
+    "saveFailed": "Não foi possível salvar o pedido de teste. Confira a configuração local do Airtable e tente novamente.",
+    "saveUnconfirmed": "Não foi possível confirmar o salvamento. Confira a tabela de teste do Airtable antes de enviar outro pedido.",
+    "errors": {
+      "requesterName": "Informe seu nome.",
+      "requesterNameLength": "Informe um nome com até {max} caracteres.",
+      "emailRequired": "Informe seu e-mail.",
+      "emailInvalid": "Informe um e-mail válido, como nome@example.com.",
+      "phone": "Informe um telefone de 7 a 15 dígitos. Você pode começar com + para indicar o código do país.",
+      "reason": "Selecione um motivo para a conexão.",
+      "meetingTime": "Selecione quando você gostaria de se reunir.",
+      "details": "Conte o que você gostaria de conversar.",
+      "detailsLength": "Informe até {max} caracteres.",
+      "consent": "Confirme que a RIL pode compartilhar seu pedido."
+    }
+  },
   "Login": {
     "title": "Entrar como membro",
     "placeholder": "O login por e-mail ficará aqui."

@@ -48,3 +48,21 @@ export const REQUEST_FIELDS = {
 
 /** Status a new request gets. Must be an option that already exists in the Status column. */
 export const REQUEST_STATUS_NEW = "To do";
+
+/** Dedicated fields in Connection Requests (Test). Airtable fills Request ID and Submitted At. */
+export const TEST_REQUEST_FIELDS = {
+  requesterOrganization: "Requester Organization",
+  targetOrganization: "Target Organization",
+  requesterName: "Requester Name",
+  email: "Requester Email",
+  phone: "Requester Phone",
+  reason: "Reason for Connection",
+  meetingTime: "Preferred Meeting Time",
+  details: "Additional Details",
+  consent: "Consent to Share Contact",
+  status: "Status",
+  language: "Language",
+} as const;
+
+export const TEST_REQUEST_STATUS_NEW = "Pending";
+export const TEST_REQUEST_LANGUAGES = { en: "English", es: "Spanish", pt: "Portuguese" } as const;

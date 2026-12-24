@@ -1,7 +1,8 @@
 import "server-only";
+import type { Locale } from "@/i18n/routing";
 import { createRecords } from "./client";
-import { requestsConnection, requestsTable } from "./env";
-import { REQUEST_FIELDS, REQUEST_STATUS_NEW } from "./fields";
+import { requestsConnection, requestsTable, testRequestsDestination } from "./env";
+import { REQUEST_FIELDS, REQUEST_STATUS_NEW, TEST_REQUEST_FIELDS, TEST_REQUEST_LANGUAGES, TEST_REQUEST_STATUS_NEW } from "./fields";
 
 // Writes member-to-member connection requests to RIL's requests base. Server only.
 // This is the only file that writes to Airtable.
@@ -37,4 +38,40 @@ export async function createConnectionRequest(request: ConnectionRequest): Promi
     },
   ]);
   return record.id;
+}
+
+type TestConnectionRequest = {
+  requesterOrganization: string;
+  targetOrganization: string;
+  requesterName: string;
+  email: string;
+  phone: string;
+  reason: string;
+  meetingTime: string;
+  details: string;
+  consent: true;
+  language: Locale;
+};
+
+export async function createTestConnectionRequest(request: TestConnectionRequest): Promise<boolean> {
+  const destination = testRequestsDestination();
+  if (!destination) return false;
+
+  const [record] = await createRecords(destination.connection, destination.table, [
+    {
+      [TEST_REQUEST_FIELDS.requesterOrganization]: request.requesterOrganization,
+      [TEST_REQUEST_FIELDS.targetOrganization]: request.targetOrganization,
+      [TEST_REQUEST_FIELDS.requesterName]: request.requesterName,
+      [TEST_REQUEST_FIELDS.email]: request.email,
+      ...(request.phone ? { [TEST_REQUEST_FIELDS.phone]: request.phone } : {}),
+      [TEST_REQUEST_FIELDS.reason]: request.reason,
+      [TEST_REQUEST_FIELDS.meetingTime]: request.meetingTime,
+      [TEST_REQUEST_FIELDS.details]: request.details,
+      [TEST_REQUEST_FIELDS.consent]: request.consent,
+      [TEST_REQUEST_FIELDS.status]: TEST_REQUEST_STATUS_NEW,
+      [TEST_REQUEST_FIELDS.language]: TEST_REQUEST_LANGUAGES[request.language],
+    },
+  ], { maxRetries: 0, signal: AbortSignal.timeout(10_000) });
+  if (typeof record?.id !== "string" || !record.id) throw new Error("Airtable did not confirm a created record.");
+  return true;
 }
