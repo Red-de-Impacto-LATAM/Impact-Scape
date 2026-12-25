@@ -1,5 +1,5 @@
 import { routing } from "@/i18n/routing";
-import { NEED_OPTIONS, type Need } from "@/lib/airtable/fields";
+import { NEED_OPTIONS, type Need } from "./options";
 
 export type ContactInput = {
   name: string;

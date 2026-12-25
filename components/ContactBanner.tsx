@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { NEEDS, type NeedKey } from "@/lib/airtable/fields";
+import { NEEDS, type NeedKey } from "@/lib/contact/options";
 import styles from "./ContactBanner.module.css";
 
 export type ContactTarget = "airtable" | "email" | "both";

@@ -57,19 +57,15 @@ function airtableId(name: string, prefix: "app" | "tbl"): string {
   return match[0];
 }
 
-/**
- * Contact form submissions. Read AND write, so it uses the full token (not the read-only one).
- * Same variables as the mapping base: to send submissions to RIL's table, change the values in
- * .env / Vercel only. Careful: AIRTABLE_MAPPING_TABLE is then the contact table, not the orgs table.
- */
+/** Contact form base. Read AND write. Has its own variables, separate from the orgs (mapping) base. */
 export function contactConnection(): AirtableConnection {
   return {
-    baseId: airtableId("AIRTABLE_MAPPING_BASE_ID", "app"),
-    token: required("AIRTABLE_MAPPING_TOKEN"),
+    baseId: airtableId("AIRTABLE_CONTACT_BASE_ID", "app"),
+    token: required("AIRTABLE_CONTACT_TOKEN"),
   };
 }
 
 /** ID of the table contact submissions are written to (tblXXXXXXXXXXXXXX, from the Airtable URL). */
 export function contactTable(): string {
-  return airtableId("AIRTABLE_MAPPING_TABLE", "tbl");
+  return airtableId("AIRTABLE_CONTACT_TABLE", "tbl");
 }

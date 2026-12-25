@@ -2,16 +2,36 @@ import "server-only";
 import { AirtableError, createRecords } from "./client";
 import { contactConnection, contactTable } from "./env";
 import { CONTACT_FIELDS } from "./fields";
-import type { ContactInput } from "@/lib/contact/validate";
 
 // Writes one "Contact us" submission to RIL's table. Server only.
 // With requests.ts, this is one of the only files that write to Airtable.
+
+/** One "Contact us" submission, already validated by the caller. */
+export type ContactRecord = {
+  name: string;
+  email: string;
+  organization: string;
+  /** Must match an option of the Section column exactly (typecast is off). */
+  need: string;
+  message: string;
+  /** Language the visitor used on the site: "es", "en" or "pt". */
+  language: string;
+  /** Which form it came from: "contact" or "data-request". */
+  source: string;
+};
 
 /**
  * Creates one row and returns its Airtable record ID. On failure the reason is logged on the
  * server (it can name columns or tokens) and the error is rethrown, never shown to the visitor.
  */
-export async function createContactRecord(input: ContactInput): Promise<string> {
+export async function createContactRecord(input: ContactRecord): Promise<string> {
+  // Same rule as the rest of the app: while developing, writes only happen when you say so,
+  // so a wrong .env can't put test rows in RIL's real base. Production always writes.
+  if (process.env.NODE_ENV !== "production" && process.env.AIRTABLE_ALLOW_TEST_WRITES !== "true") {
+    throw new Error(
+      "Test writes are off. Point AIRTABLE_CONTACT_* at YOUR test base, then set AIRTABLE_ALLOW_TEST_WRITES=true in .env.",
+    );
+  }
   try {
     const [record] = await createRecords(contactConnection(), contactTable(), [
       {
