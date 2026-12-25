@@ -70,7 +70,7 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 
 The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) sends to Airtable, email, or both. Pick with `contact.target` in `lib/config.ts`.
 
-**Airtable.** The form writes to the "Getting started" table. Column names live only in `CONTACT_FIELDS` in `lib/airtable/fields.ts`, and the base, token and table come from the `AIRTABLE_CONTACT_*` variables, so pointing at RIL's table is an `.env` change (plus that one mapping if the columns differ). The choices in the "What do you need?" list are in `lib/contact/options.ts`.
+**Airtable.** The form writes to the "Getting started" table. Column names live only in `CONTACT_FIELDS` in `lib/airtable/fields.ts`, and the base and token are the requests connection's (`AIRTABLE_REQUESTS_BASE_ID`, `AIRTABLE_REQUESTS_TOKEN`), with the table in `AIRTABLE_REQUESTS_CONTACT_TABLE`, so pointing at RIL's table is an `.env` change (plus that one mapping if the columns differ). The choices in the "What do you need?" list are in `lib/contact/options.ts`.
 
 | Form field | Column | Type |
 |---|---|---|
@@ -82,9 +82,9 @@ The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) s
 | Language | `Language` | single select: `es`, `en`, `pt` (add) |
 | Source | `Source` | single select: `contact`, `data-request` (add) |
 
-Create a token with `data.records:write` on that base only, then set `AIRTABLE_CONTACT_BASE_ID` (`app…`), `AIRTABLE_CONTACT_TOKEN` and `AIRTABLE_CONTACT_TABLE` (the table's `tbl…` ID) in `.env`. Both IDs are in the Airtable URL, `airtable.com/appXXXX/tblXXXX/...`; the code finds them even if you paste more of the URL. These are separate from the `AIRTABLE_MAPPING_*` variables, which belong to the org map.
+Use a token with `data.records:write` on that base only. In `.env`, set `AIRTABLE_REQUESTS_BASE_ID` (`app…`), `AIRTABLE_REQUESTS_TOKEN` and `AIRTABLE_REQUESTS_CONTACT_TABLE` (the table's `tbl…` ID). Both IDs are in the Airtable URL, `airtable.com/appXXXX/tblXXXX/...`; the code finds them even if you paste more of the URL. Going live is an `.env` change only: put RIL's values in those three variables.
 
-**Test writes.** While developing (`npm run dev`), the form only writes to Airtable when `AIRTABLE_ALLOW_TEST_WRITES=true`, and only to a test base of your own, never RIL's. A production build always writes. To see the error message without sending, add `?simulate=fail` to the page URL (development only).
+**Test writes.** While developing (`npm run dev`), the form only writes to Airtable when `AIRTABLE_ALLOW_TEST_WRITES=true`, and only when `AIRTABLE_REQUESTS_*` point at a test base of your own, never RIL's. A production build always writes. To see the error message without sending, add `?simulate=fail` to the page URL (development only).
 
 **Email.** Uses [Resend](https://resend.com). Fill `RESEND_API_KEY`, `EMAIL_FROM` and `RIL_NOTIFY_EMAIL`. While testing, use `onboarding@resend.dev` as sender and your own Resend account email as recipient. For RIL's address, RIL must verify its domain in Resend (DNS records).
 
@@ -94,7 +94,7 @@ Create a token with `data.records:write` on that base only, then set `AIRTABLE_C
 - One GitHub issue per task. Write `Closes #<issue>` in the PR so it closes the issue.
 - Fixed text goes in `messages/*.json`, never straight into a component.
 - Tokens only go in `.env` (never committed) and in the hosting settings. Never in code, issues, PRs or Slack channels.
-- There are three Airtable connections: the mapping base (orgs), the requests base (connection requests) and the contact form table. Each has its own token, plus an optional read-only token for the mapping base. Both can write, so only server code may use them, and only the code that creates records (`requests.ts` and `contact.ts`) should call write functions. The contact form has its own token and base (`AIRTABLE_CONTACT_*`, see "Contact form setup").
+- There are two Airtable tokens: one for the mapping base (orgs) and one for the requests base (connection requests and contact form submissions). Both can write, so only server code may use them, and only the code that creates records (`requests.ts` and `contact.ts`) should call write functions. The contact form reuses the requests connection and only adds a table setting (see "Contact form setup").
 
 ## Airtable connection (`lib/airtable/`)
 
@@ -140,7 +140,7 @@ export default async function Page() {
 - **Use a view:** set `AIRTABLE_MAPPING_VIEW` to the view RIL publishes (name or `viw...` ID). Only orgs in that view are read, so RIL controls what's published from Airtable without a deploy. Without it, every row of the table is read (including incomplete sign-ups).
 - **Read-only token:** if `AIRTABLE_MAPPING_READ_TOKEN` is set, every read uses it, so a bug in read code can't change RIL's data.
 - **Wrong column name?** Airtable answers `422 UNKNOWN_FIELD_NAME`. Fix the name in `fields.ts`.
-- **Writes:** test writes only go to a test base of your own, never to RIL's bases. Which table and columns RIL wants for connection requests is still to be confirmed. Contact form submissions follow the same rule: until RIL confirms its table, `AIRTABLE_CONTACT_*` must point at your test base.
+- **Writes:** test writes only go to a test base of your own, never to RIL's bases. Which table and columns RIL wants for connection requests is still to be confirmed. Contact form submissions follow the same rule: until RIL confirms its table, `AIRTABLE_REQUESTS_*` must point at your test base.
 
 ### Test it locally (Windows PowerShell)
 

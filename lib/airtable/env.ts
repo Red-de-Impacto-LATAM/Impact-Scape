@@ -57,15 +57,18 @@ function airtableId(name: string, prefix: "app" | "tbl"): string {
   return match[0];
 }
 
-/** Contact form base. Read AND write. Has its own variables, separate from the orgs (mapping) base. */
+/**
+ * Contact form submissions go to the requests base, with the same base ID and token as connection
+ * requests (read AND write). It is not a third connection: only the table differs.
+ */
 export function contactConnection(): AirtableConnection {
   return {
-    baseId: airtableId("AIRTABLE_CONTACT_BASE_ID", "app"),
-    token: required("AIRTABLE_CONTACT_TOKEN"),
+    baseId: airtableId("AIRTABLE_REQUESTS_BASE_ID", "app"),
+    token: required("AIRTABLE_REQUESTS_TOKEN"),
   };
 }
 
-/** ID of the table contact submissions are written to (tblXXXXXXXXXXXXXX, from the Airtable URL). */
+/** ID of the table in the requests base that contact submissions are written to (tblXXXXXXXXXXXXXX). */
 export function contactTable(): string {
-  return airtableId("AIRTABLE_CONTACT_TABLE", "tbl");
+  return airtableId("AIRTABLE_REQUESTS_CONTACT_TABLE", "tbl");
 }
