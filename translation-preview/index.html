@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact Scape Prototype Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0c84eb;--navy:#25004e;--soft:#f3f3fe;--line:#e5e5e5}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#333;background:var(--soft);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:56px 20px}
+h1,h2,a.go{font-family:"Lato",-apple-system,Arial,sans-serif}
+.wrap{width:min(920px,100%)}
+small.k{display:block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+h1{font-size:40px;font-weight:800;text-transform:uppercase;color:var(--navy);line-height:1.1;margin-bottom:10px}
+.lead{font-size:16px;color:#555;line-height:1.6;margin-bottom:34px}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.n{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font:800 18px/44px "Lato",Arial,sans-serif;text-align:center}
+.step h2{font-size:19px;font-weight:800;color:#0d0d0d;margin-bottom:3px}
+.step p{font-size:14px;color:#666;line-height:1.5}
+a.go{display:inline-block;text-decoration:none;background:var(--blue);color:#fff;font-weight:700;font-size:15px;padding:11px 26px;border-radius:20px;white-space:nowrap}
+a.go:hover{background:#0969c2}
+a.go.alt{background:#fff;color:var(--blue);border:1.5px solid var(--blue);padding:9.5px 24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.note{margin-top:26px;font-size:13px;color:#777;line-height:1.6}
+@media(max-width:700px){.step{grid-template-columns:44px 1fr}.btns{grid-column:1/-1;justify-content:flex-start}h1{font-size:28px}}
+</style>
+<script defer src="translations.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <small class="k">Red de Impacto · Prototype</small>
+  <h1>Impact Scape flow</h1>
+  <p class="lead">Three connected pages. Start at the public Mapeo page, then follow the member and guest paths. Every page links onward to the next one.</p>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h2>Mapeo page with the embedded map</h2><p>The public page on redimpacto.org. Category buttons, free map views, locked contact on org cards, Request more data and Sign in as member.</p></div><div class="btns"><a class="go" href="Mapeo%20Embed%20Prototype.html">Open</a></div></div>
+    <div class="step"><div class="n">2</div><div><h2>Impact Scape login</h2><p>Sign in with a member email, continue as guest, join the network, or contact RIL about investing or using services.</p></div><div class="btns"><a class="go" href="Impact%20Scape%20Login.html">Open</a></div></div>
+    <div class="step"><div class="n">3</div><div><h2>Impact Scape app</h2><p>The member view has the Power BI dashboard and the full ecosystem map with Contact. The guest view has a locked dashboard and the free map.</p></div><div class="btns"><a class="go" href="Impact%20Scape%20Prototype.html">Member view</a><a class="go alt" href="Impact%20Scape%20Prototype.html?mode=guest#guest">Guest view</a></div></div>
+  </div>
+
+  <p class="note"><b>Flow:</b> Mapeo → Sign in as member → Login → Sign in → App (member) &nbsp;·&nbsp; Login → Continue as guest → App (guest) &nbsp;·&nbsp; App → Sign out → Login &nbsp;·&nbsp; App or Login → Back to Mapeo.<br>Keep all the HTML files in this folder and open them in a regular browser so the links between them work.</p>
+</div>
+</body>
+</html>

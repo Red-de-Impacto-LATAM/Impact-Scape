@@ -1,28 +1,26 @@
 ## What this PR does
 
-Provide ES/EN/PT interface copy and improve the language switcher with native language names, visible labeling, pending state and responsive wrapping. Preserve the current route, all query values and section hash during a language change.
-
-Issue: add the actual translation issue number before opening the PR. No issue number has been invented.
+Adds ES/EN/PT interface catalogs and a translation sheet with source locations and review flags. Improves the app language switcher and adds a separate translated reference-prototype copy under `translation-preview/`. Original `prototype/` files are unchanged.
 
 ## How to test
 
-1. Run npm ci, npm run build, npm run typecheck, npm run lint and node scripts/check-translations.mjs.
-2. Run npm run dev; inspect /es, /en and /pt and their login, members, orgs and orgs/test-org routes at phone and desktop widths.
-3. Open /es/orgs/test-org?country=Chile&country=Peru&q=educaci%C3%B3n#details, switch EN → PT → ES, and verify both countries, search text, profile path and hash remain.
-4. Tab to the language menu; check focus visibility, translated labels and no clipping.
+1. Run `npm ci`, `node scripts/check-translations.mjs`, `npm run build`, `npm run lint`, and `npm run typecheck`.
+2. Run `npm run dev` and switch languages on the existing app pages.
+3. Open `translation-preview/index.html` in a browser. Follow the member/guest paths, switch languages, and inspect filters, map views and forms at wide and narrow widths.
+
+Validation passed locally: 439 keys per language, build, lint, typecheck, 12 reference page/language combinations, available map views, selected forms, filter retention and internal language navigation. Details: `docs/browser-validation.json`.
+
+## Notes
+
+Translations remain drafts with uncertain terminology flagged for RIL review. Original prototype paid-report wording is outdated and flagged. The current app still has placeholder pages; this PR does not implement production map/authentication features. Mapping CSVs are private deliverables and are excluded from the repository.
 
 ## Screenshots
 
-Capture the applied branch in ES, EN and PT before submitting the PR. No screenshot is claimed attached here.
-
-## Scope limits
-
-Main still contains placeholder screens. Of the 104 message keys per language, 21 are used in this scaffold; remaining keys are draft copy for planned screens. Full reference-prototype inventory, finished form/map layout testing and RIL language review remain outstanding. No private Mapping exports are included.
+Attach cropped app/preview screenshots here, without unrelated windows or real member data.
 
 ## Checklist
 
-- [ ] Applied on feature/translation and updated from main in the actual repository
-- [x] Local lint, build, typecheck and catalog checks pass
-- [x] No tokens, passwords or real member exports in this code package
-- [x] New fixed text is in all three message files
-- [ ] Actual GitHub issue linked and screenshots attached
+- [x] Feature branch updated from the supplied main snapshot before changes
+- [x] Build, lint, typecheck and catalog checks pass
+- [x] New fixed text included in ES/EN/PT catalogs and sheet
+- [x] No tokens, passwords or real Mapping records added

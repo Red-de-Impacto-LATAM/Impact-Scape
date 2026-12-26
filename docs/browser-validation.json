@@ -1,31 +1,100 @@
 {
-  "sourceCommit": "1f9d3dd4ed65cd8629dc435b787383d7656fb164",
-  "locales": [
-    "es",
-    "en",
-    "pt"
-  ],
-  "paths": [
-    "/",
-    "/login",
-    "/members",
-    "/orgs",
-    "/orgs/test-org"
-  ],
-  "widths": [
-    320,
-    375,
-    768,
-    1440
-  ],
-  "checkedCases": 60,
-  "failedLayouts": [],
-  "browserErrors": [],
-  "keyboardFocus": {
-    "outline": "solid",
-    "height": 44
+  "date": "2026-12-26",
+  "catalogKeysPerLanguage": 439,
+  "scaffoldValidation": {
+    "sourceCommit": "1f9d3dd4ed65cd8629dc435b787383d7656fb164",
+    "locales": [
+      "es",
+      "en",
+      "pt"
+    ],
+    "paths": [
+      "/",
+      "/login",
+      "/members",
+      "/orgs",
+      "/orgs/test-org"
+    ],
+    "widths": [
+      320,
+      375,
+      768,
+      1440
+    ],
+    "checkedCases": 60,
+    "failedLayouts": [],
+    "browserErrors": [],
+    "keyboardFocus": {
+      "outline": "solid",
+      "height": 44
+    },
+    "switching": "ES \u2192 EN \u2192 PT \u2192 ES; dynamic route, repeated filters, encoded search text, hash preserved",
+    "finalProductionSmoke": "Passed after catalog autonym change: translated headings, native names, pending state, dynamic route, repeated parameters, encoded query and hash.",
+    "scope": "Current scaffold only. Finished login/forms/map/profile/Power BI workflows not implemented in the supplied main archive."
   },
-  "switching": "ES → EN → PT → ES; dynamic route, repeated filters, encoded search text, hash preserved",
-  "finalProductionSmoke": "Passed after catalog autonym change: translated headings, native names, pending state, dynamic route, repeated parameters, encoded query and hash.",
-  "scope": "Current scaffold only. Finished login/forms/map/profile/Power BI workflows not implemented in the supplied main archive."
+  "referencePreview": {
+    "checks": [
+      {
+        "file": "index.html",
+        "lang": "es"
+      },
+      {
+        "file": "index.html",
+        "lang": "pt"
+      },
+      {
+        "file": "index.html",
+        "lang": "en"
+      },
+      {
+        "file": "Impact Scape Login.html",
+        "lang": "es"
+      },
+      {
+        "file": "Impact Scape Login.html",
+        "lang": "pt"
+      },
+      {
+        "file": "Impact Scape Login.html",
+        "lang": "en"
+      },
+      {
+        "file": "Impact Scape Prototype.html",
+        "lang": "es"
+      },
+      {
+        "file": "Impact Scape Prototype.html",
+        "lang": "pt"
+      },
+      {
+        "file": "Impact Scape Prototype.html",
+        "lang": "en"
+      },
+      {
+        "file": "Mapeo Embed Prototype.html",
+        "lang": "es"
+      },
+      {
+        "file": "Mapeo Embed Prototype.html",
+        "lang": "pt"
+      },
+      {
+        "file": "Mapeo Embed Prototype.html",
+        "lang": "en"
+      }
+    ],
+    "errors": [],
+    "untranslated": []
+  },
+  "referencePreviewInteractions": {
+    "filterPreserved": true,
+    "queryAndHashPreserved": true,
+    "linkLocalePreserved": true,
+    "layoutOverflow": []
+  },
+  "limitations": [
+    "External requests blocked during reference-preview tests: Power BI, external forms, web fonts and images not validated.",
+    "Screen-reader testing and RIL/native-language approval remain pending.",
+    "Reference UI uses illustrative generated records; no real Mapping records included."
+  ]
 }
