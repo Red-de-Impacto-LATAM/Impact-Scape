@@ -31,7 +31,7 @@ export function mappingView(): string | undefined {
   return process.env.AIRTABLE_MAPPING_VIEW || undefined;
 }
 
-/** Requests base (member connection requests). Read and write. */
+/** Requests base for the local Airtable diagnostic. Read and write. */
 export function requestsConnection(): AirtableConnection {
   return {
     baseId: required("AIRTABLE_REQUESTS_BASE_ID"),

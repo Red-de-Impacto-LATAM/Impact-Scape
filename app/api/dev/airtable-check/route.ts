@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AirtableError, createConnectionRequest, findMemberOrgByEmail, getOrgs } from "@/lib/airtable";
+import { AirtableError, createDiagnosticConnectionRequest, findMemberOrgByEmail, getOrgs } from "@/lib/airtable";
 import { listRecords } from "@/lib/airtable/client";
 import { requestsConnection, requestsTable } from "@/lib/airtable/env";
 
@@ -70,7 +70,7 @@ export async function POST() {
   }
 
   try {
-    const id = await createConnectionRequest({
+    const id = await createDiagnosticConnectionRequest({
       requesterName: "Test Person",
       requesterEmail: "test@example.com",
       requesterOrg: { id: "recTESTTESTTEST01", name: "Test Org A" },

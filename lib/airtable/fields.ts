@@ -36,10 +36,7 @@ export const ORG_PRIVATE_FIELDS = {
 /** Value of the Miembro column for member orgs. */
 export const MEMBER_VALUE = config.airtable.memberValue; // "Sí"
 
-/**
- * Connection requests in the requests base. RIL's base uses Airtable's project-tracker template,
- * so requests go in the Tasks table (mapping still to be confirmed with RIL).
- */
+/** Fields in the sample Tasks table used by the local Airtable diagnostic. */
 export const REQUEST_FIELDS = {
   title: "Task",
   description: "Description",

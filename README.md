@@ -52,6 +52,7 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 | `npm run build` | Production build (run before opening a PR) |
 | `npm run lint` | Checks code style |
 | `npm run typecheck` | Checks TypeScript types |
+| `npm test` | Checks the connection request flow with mocked Airtable responses |
 
 ## Where things go
 
@@ -71,7 +72,7 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 - One GitHub issue per task. Write `Closes #<issue>` in the PR so it closes the issue.
 - Fixed text goes in `messages/*.json`, never straight into a component.
 - Tokens only go in `.env` (never committed) and in the hosting settings. Never in code, issues, PRs or Slack channels.
-- There are two Airtable tokens: one for the mapping base (orgs) and one for the requests base (connection requests). Both can write, so only server code may use them, and only the code that creates records should call write functions.
+- Use separate server-only tokens for mapping reads, local test writes, and production connection requests. Limit each token to the base and access it needs.
 
 ## Airtable connection (`lib/airtable/`)
 
@@ -82,7 +83,8 @@ All Airtable code lives in `lib/airtable/`. Features (login, org pages, connecti
 | `index.ts` | The only import you need: `import { getOrgs } from "@/lib/airtable"` |
 | `fields.ts` | The Spanish Airtable column names, in one place. If RIL renames a column, change it here only |
 | `orgs.ts` | Reads orgs from the mapping base and turns each record into a clean `Org` object |
-| `requests.ts` | Writes member connection requests to the requests base. The only file that writes |
+| `requests.ts` | Writes to the local form test table and the local diagnostic table |
+| `production-requests.ts` | Writes to the configured production table from the server |
 | `client.ts` | Low-level calls to the Airtable API (pages, retries, errors). Don't import it from features |
 | `env.ts` | Reads the tokens and base IDs from `.env` and says which one is missing |
 
@@ -94,7 +96,7 @@ All Airtable code lives in `lib/airtable/`. Features (login, org pages, connecti
 | `getMemberOrgs()` | orgs where Miembro = Sí | Uses the same cache |
 | `getOrgById(id)` | one `Org`, or `null` | `id` is the Airtable record ID (`rec...`), used in `/orgs/[id]` |
 | `findMemberOrgByEmail(email)` | `{ id, name }` of the member org, or `null` | For sign-in. Ignores upper/lower case. Not cached. Never returns the emails |
-| `createConnectionRequest({...})` | the new record ID | Writes one row to the Tasks table (Task, Description, Status = To do) |
+| `createProductionConnectionRequest({...})` | the new record ID, or `null` for incomplete configuration | Writes one row using the configured fields and values |
 
 Example in a server component:
 
@@ -126,7 +128,22 @@ export default async function Page() {
 
 The test server remembers a submission for 10 minutes after a confirmed or uncertain save. This prevents a repeat of the same submission on the running server. If the form cannot confirm a save, check Airtable before starting another request.
 
-The test profile gets both organization names from local settings. When member login is ready, the production submission route will need to verify the session, look up the current member organization by the verified account, and resolve the destination from its organization ID. The email typed in the form is contact information. Production also needs to reject requests to the member's own organization and store submission IDs durably to prevent duplicate writes across server instances.
+The loopback test gets both organization names from local settings. `npm test` uses fake credentials and mocked Airtable responses, so it can run without any Airtable setup.
+
+### Production member connection requests
+
+Production submissions are disabled. As reviewed at `426b6d9`, `feature/email-login` contains a sign-in preview. The production route denies submissions until it has a server-side session verifier. Keep `CONNECTION_REQUESTS_ENABLED=false` until login, duplicate protection, and RIL's configuration are ready.
+
+The verifier must return the verified account email and the organization ID bound to that account. The submission route checks the current Airtable membership for that exact email and organization. It resolves the target by ID from the mapping directory and rejects requests to the member's own organization. The form email is used as contact information. The route also checks the browser origin against `CONNECTION_REQUESTS_ORIGIN`.
+
+Set the production base, table, and scoped write token with `AIRTABLE_CONNECTION_REQUESTS_BASE_ID`, `AIRTABLE_CONNECTION_REQUESTS_TABLE`, and `AIRTABLE_CONNECTION_REQUESTS_TOKEN` in the hosting environment. Put the full public site origin, with no path or trailing slash, in `CONNECTION_REQUESTS_ORIGIN`.
+
+- `AIRTABLE_CONNECTION_REQUESTS_FIELDS` is a single-line JSON object. Each value is an Airtable field ID or exact name. The keys are `requesterOrganization`, `targetOrganization`, `requesterName`, `email`, `phone`, `reason`, `meetingTime`, `details`, `consent`, and `language`. `status` and `submissionId` are optional mappings. A blank phone number is omitted from the row.
+- `AIRTABLE_CONNECTION_REQUESTS_VALUES` is a single-line JSON object. `requesterOrganization` and `targetOrganization` each specify `name` for name text, `recordId` for ID text, or `linkedRecord` when the mapping record IDs are valid in the linked table. If the linked table uses different IDs, an organization-to-record lookup is needed. The `reason` object maps `partnership`, `funding`, `research`, `services`, and `other` to their exact Airtable values. The `meetingTime` object maps `nextMonth`, `nextThreeMonths`, and `noRush`. The `language` object maps `es`, `en`, and `pt`. If `status` is mapped to a field, include its initial value here too.
+
+**Duplicate protection before launch.** The 10-minute local cache only covers a single running process. A production retry may hit another instance or arrive after a restart. Use shared persistent storage to claim a submission ID atomically, scoped to the verified member, and save the outcome and Airtable record ID. Replay the saved outcome when the same request is retried and reject reuse of the same ID with different content. A timeout can happen after Airtable saves a row. Keep that outcome pending for reconciliation and agree with RIL on a searchable submission ID or another way to match the row before any retry. The writer sends each create call once.
+
+**Confirm with Mikael at RIL.** Ask for the production base and table IDs, exact writable fields and types, allowed option values and initial status, and any fields Airtable fills automatically. Confirm how to match organization records if the requests table uses linked fields, how login binds accounts with access to multiple organizations, and who can receive requests. Agree on the duplicate storage and reconciliation process. Have the scoped token installed through the hosting secret settings.
 
 ### Test it locally (Windows PowerShell)
 

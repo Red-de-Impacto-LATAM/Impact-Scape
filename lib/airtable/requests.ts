@@ -4,10 +4,9 @@ import { createRecords } from "./client";
 import { requestsConnection, requestsTable, testRequestsDestination } from "./env";
 import { REQUEST_FIELDS, REQUEST_STATUS_NEW, TEST_REQUEST_FIELDS, TEST_REQUEST_LANGUAGES, TEST_REQUEST_STATUS_NEW } from "./fields";
 
-// Writes member-to-member connection requests to RIL's requests base. Server only.
-// This is the only file that writes to Airtable.
+// Writers used by the local Airtable diagnostic and the loopback form test.
 
-export type ConnectionRequest = {
+type DiagnosticConnectionRequest = {
   requesterName: string;
   requesterEmail: string;
   requesterOrg: { id: string; name: string };
@@ -17,9 +16,8 @@ export type ConnectionRequest = {
   language: string;
 };
 
-/** Creates one row in the requests table and returns its Airtable record ID. */
-export async function createConnectionRequest(request: ConnectionRequest): Promise<string> {
-  // Until RIL adds proper columns, everything goes in Task + Description (see fields.ts).
+/** Writes one sample row for the local Airtable diagnostic. */
+export async function createDiagnosticConnectionRequest(request: DiagnosticConnectionRequest): Promise<string> {
   const description = [
     `Requester: ${request.requesterName} <${request.requesterEmail}>`,
     `From org: ${request.requesterOrg.name} (${request.requesterOrg.id})`,

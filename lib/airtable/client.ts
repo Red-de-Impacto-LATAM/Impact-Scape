@@ -145,6 +145,7 @@ export async function createRecords<F extends Record<string, unknown>>(
   const body = await request<{ records: AirtableRecord<F>[] }>(conn, tablePath(table), {
     method: "POST",
     cache: "no-store",
+    redirect: "error",
     signal: options?.signal,
     // typecast stays off: a typo in a select value should fail loudly, not add a new option to RIL's base.
     body: JSON.stringify({ records: rows.map((fields) => ({ fields })), typecast: false }),
