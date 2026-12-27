@@ -32,14 +32,25 @@ function JoinIcon() {
   );
 }
 
-export default function LoginExperience() {
+export default function LoginExperience({ locale, status }: { locale: string; status?: string }) {
   const t = useTranslations("Login");
   const [email, setEmail] = useState("");
-  const [previewShown, setPreviewShown] = useState(false);
+  const [notice, setNotice] = useState(status ? t(status in { "invalid-link": 1, "signed-out": 1 } ? status : "signed-out") : "");
+  const [pending, setPending] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setPreviewShown(true);
+    setPending(true);
+    setNotice("");
+    try {
+      const response = await fetch("/api/auth/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, locale }) });
+      const result = await response.json() as { status: string };
+      setNotice(t(result.status));
+    } catch {
+      setNotice(t("unavailable"));
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -67,16 +78,12 @@ export default function LoginExperience() {
                 value={email}
                 onChange={(event) => {
                   setEmail(event.target.value);
-                  setPreviewShown(false);
+                  setNotice("");
                 }}
                 required
               />
-              <button className={styles.primaryButton} type="submit">{t("sendLink")}</button>
-              {previewShown && (
-                <p className={styles.previewMessage} role="status">
-                  {t("previewNotice", { email })}
-                </p>
-              )}
+              <button className={styles.primaryButton} type="submit" disabled={pending}>{pending ? t("sending") : t("sendLink")}</button>
+              {notice && <p className={styles.previewMessage} role="status">{notice}</p>}
             </form>
           </section>
 

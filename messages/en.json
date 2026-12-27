@@ -31,7 +31,15 @@
     "emailLabel": "Email address",
     "emailPlaceholder": "name@yourorganization.org",
     "sendLink": "Continue with email",
-    "previewNotice": "Preview only: email delivery is not connected yet. A sign-in link would be sent to {email}.",
+    "verification_sent": "If the address is eligible, a sign-in link is ready. Check the local mock mailbox during development.",
+    "guest": "We could not grant member access with that email. You can continue as a guest.",
+    "approval_pending": "Your request is waiting for RIL approval. Check back after they review it.",
+    "invalid_email": "Enter a valid email address.",
+    "unavailable": "Sign-in is temporarily unavailable. Please try again.",
+    "sending": "Checking…",
+    "invalid-link": "That sign-in link is invalid, expired, or already used.",
+    "signed-out": "You have signed out.",
+    "unauthorized": "Sign in with an eligible member email to access this page.",
     "guestTitle": "Continue as a guest",
     "guestDescription": "Explore the ecosystem map without an account. The member dashboard stays locked.",
     "continueGuest": "Continue as a guest",
@@ -42,6 +50,7 @@
   },
   "Members": {
     "title": "Member view",
-    "placeholder": "The Power BI dashboard goes here."
+    "placeholder": "The Power BI dashboard goes here.",
+    "signOut": "Sign out"
   }
 }

@@ -109,14 +109,19 @@ export async function getOrgById(id: string): Promise<Org | null> {
  * RIL just added (or removed) is seen right away.
  */
 export async function findMemberOrgByEmail(email: string): Promise<{ id: string; name: string } | null> {
+  const match = await findOrgByEmail(email);
+  return match?.isMember ? { id: match.id, name: match.name } : null;
+}
+
+/** Finds an exact contact email and returns membership separately from existence. */
+export async function findOrgByEmail(email: string): Promise<{ id: string; name: string; isMember: boolean } | null> {
   const wanted = email.trim().toLowerCase();
   if (!wanted.includes("@")) return null;
 
   const emailField = ORG_PRIVATE_FIELDS.contactEmails;
-  // Airtable narrows it down (member + email appears somewhere in the list)...
-  const formula = `AND({${ORG_FIELDS.isMember}} = ${formulaString(MEMBER_VALUE)}, FIND(${formulaString(wanted)}, LOWER(ARRAYJOIN({${emailField}}, ","))))`;
+  const formula = `FIND(${formulaString(wanted)}, LOWER(ARRAYJOIN({${emailField}}, ",")))`;
   const records = await listRecords(mappingReadConnection(), mappingTable(), {
-    fields: [ORG_FIELDS.name, emailField],
+    fields: [ORG_FIELDS.name, emailField, ORG_FIELDS.isMember],
     filterByFormula: formula,
   });
 
@@ -126,5 +131,11 @@ export async function findMemberOrgByEmail(email: string): Promise<{ id: string;
       value.split(/[,;\s]+/).some((part) => part.toLowerCase() === wanted),
     ),
   );
-  return match ? { id: match.id, name: asText(match.fields[ORG_FIELDS.name]) ?? "" } : null;
+  if (!match) return null;
+  const rawMember = match.fields[ORG_FIELDS.isMember];
+  const isMember = rawMember === true || asList(rawMember).some((value) => {
+    const normalized = value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+    return normalized === "si" || normalized === "true" || normalized === "1" || normalized === "member";
+  });
+  return { id: match.id, name: asText(match.fields[ORG_FIELDS.name]) ?? "", isMember };
 }

@@ -9,6 +9,14 @@ export const config = {
     // "auto": member signs in right away, RIL gets an email with a revoke button.
     // "manual": RIL gets the email first and approves before the member can sign in.
     confirmationMode: "auto" as "auto" | "manual",
+    provider: "mock" as "mock" | "airtable",
+    emailProvider: "mock" as "mock" | "resend",
+  },
+  development: {
+    // Local-only fixture. Never use an organization/member address as a mock identity.
+    mockMemberEmails: ["member@example.org"],
+    mockNonMemberEmails: ["guest@example.org"],
+    mockRilEmail: "ril@example.org",
   },
   airtable: {
     // Field names exactly as they appear in Airtable (filled in by the Airtable backend task).

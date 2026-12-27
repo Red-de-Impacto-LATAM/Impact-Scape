@@ -31,7 +31,15 @@
     "emailLabel": "Correo electrónico",
     "emailPlaceholder": "nombre@tuorganizacion.org",
     "sendLink": "Continuar con correo",
-    "previewNotice": "Solo vista previa: el envío de correos aún no está conectado. Se enviaría un enlace de acceso a {email}.",
+    "verification_sent": "Si el correo puede acceder, el enlace está listo. Revisa el buzón simulado local durante el desarrollo.",
+    "guest": "No pudimos conceder acceso de miembro con ese correo. Puedes continuar como invitado.",
+    "approval_pending": "Tu solicitud espera la aprobación de RIL. Vuelve después de que la revisen.",
+    "invalid_email": "Ingresa un correo electrónico válido.",
+    "unavailable": "El acceso no está disponible temporalmente. Inténtalo de nuevo.",
+    "sending": "Verificando…",
+    "invalid-link": "El enlace no es válido, venció o ya se utilizó.",
+    "signed-out": "Sesión cerrada.",
+    "unauthorized": "Inicia sesión con el correo de una organización miembro para acceder.",
     "guestTitle": "Continuar como invitado",
     "guestDescription": "Explora el mapa del ecosistema sin una cuenta. El panel de miembros seguirá bloqueado.",
     "continueGuest": "Continuar como invitado",
@@ -42,6 +50,7 @@
   },
   "Members": {
     "title": "Vista de miembros",
-    "placeholder": "Aquí irá el tablero de Power BI."
+    "placeholder": "Aquí irá el tablero de Power BI.",
+    "signOut": "Cerrar sesión"
   }
 }

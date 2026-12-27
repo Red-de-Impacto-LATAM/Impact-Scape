@@ -117,6 +117,23 @@ export default async function Page() {
 - **Wrong column name?** Airtable answers `422 UNKNOWN_FIELD_NAME`. Fix the name in `fields.ts`.
 - **Writes:** test writes only go to a test base of your own, never to RIL's bases. Which table and columns RIL wants for connection requests is still to be confirmed.
 
+## Member email sign-in (MVP)
+
+The login screen keeps the prototype's member, guest, and join choices. Member access uses a server-side `MemberRepository`; `config.auth.provider` in `lib/config.ts` selects the local mock or Airtable. The mock fixtures are `member@example.org` and `guest@example.org`; any other address is unknown. The Airtable adapter looks up `E-mail (from Contactos)` and evaluates `Miembro` separately (checkbox and single-select values are accepted).
+
+The local email provider writes messages to a private `.data/auth-state.json` outbox. Open `http://localhost:3000/api/dev/mailbox` while running `npm run dev` to inspect verification, RIL notification, approval, and revoke links. Mock messages are not delivered. Set `config.auth.confirmationMode` to `"auto"` for email verification plus RIL revoke, or `"manual"` for RIL approval followed by member email verification. `config.auth.sessionDays` defaults to 14 and `config.auth.linkExpiryMinutes` defaults to 15.
+
+Local flow check:
+
+1. Start `npm run dev`, then open `/en/login`.
+2. Submit `member@example.org`; inspect the mock mailbox. Follow its verification URL to reach `/en/members`.
+3. Submit `guest@example.org` and an unknown address; neither gets a member verification email or session.
+4. Copy the verification URL, wait past `linkExpiryMinutes` (or edit the stored expiry locally), and confirm it returns to login. Used links also fail on a second click.
+5. In a separate browser profile, sign in as the mock member. Follow the RIL revoke URL, confirm revoke, then reload `/en/members`; the server redirects to login.
+6. For manual mode, set `confirmationMode` to `"manual"`, restart, submit the member fixture, use the approval URL in the mock RIL email, then follow the verification email. Restore `"auto"` afterwards.
+
+The session store is a local filesystem adapter so the zero-cost MVP can persist sessions and revocations across a local server restart. Production deployment must replace `lib/auth/store.ts` with shared durable storage before using multiple instances or ephemeral/serverless filesystems. The production Airtable provider needs the mapping credentials above. Production email delivery is not wired yet; `"resend"` intentionally reports unavailable until a transport is added. Set `RIL_NOTIFY_EMAIL` and `AUTH_PUBLIC_URL` for deployment.
+
 ### Test it locally (Windows PowerShell)
 
 **1. Set up `.env`.** Run in the repo folder:
