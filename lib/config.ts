@@ -16,6 +16,11 @@ export const config = {
     memberValue: "Sí",
     contactEmailField: "E-mail (from Contactos)",
   },
+  contact: {
+    // Where the "Contact us" form goes: "airtable", "email", or "both" (what RIL asked for).
+    // We compare the first two with RIL at /contact-preview, then settle on one value here.
+    target: "both" as "airtable" | "email" | "both",
+  },
   // Which Airtable fields each role may see. Placeholder until RIL confirms the list in writing.
   fields: {
     guest: [] as string[],

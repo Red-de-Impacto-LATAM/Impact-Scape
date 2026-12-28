@@ -43,3 +43,32 @@ export function requestsConnection(): AirtableConnection {
 export function requestsTable(): string {
   return process.env.AIRTABLE_REQUESTS_TABLE || "Tasks";
 }
+
+/**
+ * Finds an Airtable ID (app..., tbl..., viw...) in a value that may be a bare ID or a pasted
+ * URL path like "appXXXX/tblXXXX/viwXXXX", so copying from the browser address bar just works.
+ */
+function airtableId(name: string, prefix: "app" | "tbl"): string {
+  const raw = required(name);
+  const match = raw.match(new RegExp(`${prefix}[A-Za-z0-9]{14}`));
+  if (!match) {
+    throw new Error(`${name} must contain an Airtable ${prefix}... ID (copy it from the Airtable URL: airtable.com/appXXXX/tblXXXX/...).`);
+  }
+  return match[0];
+}
+
+/**
+ * Contact form submissions go to the requests base, with the same base ID and token as connection
+ * requests (read AND write). It is not a third connection: only the table differs.
+ */
+export function contactConnection(): AirtableConnection {
+  return {
+    baseId: airtableId("AIRTABLE_REQUESTS_BASE_ID", "app"),
+    token: required("AIRTABLE_REQUESTS_TOKEN"),
+  };
+}
+
+/** ID of the table in the requests base that contact submissions are written to (tblXXXXXXXXXXXXXX). */
+export function contactTable(): string {
+  return airtableId("AIRTABLE_REQUESTS_CONTACT_TABLE", "tbl");
+}
