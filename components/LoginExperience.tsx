@@ -32,7 +32,7 @@ function JoinIcon() {
   );
 }
 
-export default function LoginExperience({ locale, status }: { locale: string; status?: string }) {
+export default function LoginExperience({ locale, status, showMockMailbox }: { locale: string; status?: string; showMockMailbox: boolean }) {
   const t = useTranslations("Login");
   const [email, setEmail] = useState("");
   const [notice, setNotice] = useState(status ? t(status in { "invalid-link": 1, "signed-out": 1 } ? status : "signed-out") : "");
@@ -84,6 +84,11 @@ export default function LoginExperience({ locale, status }: { locale: string; st
               />
               <button className={styles.primaryButton} type="submit" disabled={pending}>{pending ? t("sending") : t("sendLink")}</button>
               {notice && <p className={styles.previewMessage} role="status">{notice}</p>}
+              {showMockMailbox && (
+                <p className={styles.mailboxLink}>
+                  {t("mailboxHelp")} <a href="/api/dev/mailbox" target="_blank" rel="noopener noreferrer">{t("openMailbox")}</a>
+                </p>
+              )}
             </form>
           </section>
 

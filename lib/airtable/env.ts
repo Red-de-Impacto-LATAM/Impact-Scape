@@ -21,9 +21,23 @@ export function mappingReadConnection(): AirtableConnection {
   };
 }
 
+/** Login table may live in a separate test base; otherwise reuse the mapping base credentials. */
+export function membersReadConnection(): AirtableConnection {
+  const baseId = process.env.AIRTABLE_MEMBERS_BASE_ID || process.env.AIRTABLE_MAPPING_BASE_ID;
+  const token = process.env.AIRTABLE_MEMBERS_READ_TOKEN || process.env.AIRTABLE_MEMBERS_TOKEN || process.env.AIRTABLE_MAPPING_READ_TOKEN || process.env.AIRTABLE_MAPPING_TOKEN;
+  if (!baseId) throw new Error("Missing AIRTABLE_MEMBERS_BASE_ID (or AIRTABLE_MAPPING_BASE_ID).");
+  if (!token) throw new Error("Missing Airtable member read token.");
+  return { baseId, token };
+}
+
 /** Name or ID (tblXXXXXXXXXXXXXX) of the orgs table in the mapping base. */
 export function mappingTable(): string {
   return required("AIRTABLE_MAPPING_TABLE");
+}
+
+/** Login table can be separate from the ecosystem mapping table. */
+export function membersTable(): string {
+  return process.env.AIRTABLE_MEMBERS_TABLE || process.env.AIRTABLE_TABLE_NAME || mappingTable();
 }
 
 /** Optional view in the orgs table. When set, only orgs in that view are read (same filters and order as in Airtable). */

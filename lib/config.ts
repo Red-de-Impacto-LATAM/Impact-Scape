@@ -9,7 +9,15 @@ export const config = {
     // "auto": member signs in right away, RIL gets an email with a revoke button.
     // "manual": RIL gets the email first and approves before the member can sign in.
     confirmationMode: "auto" as "auto" | "manual",
-    provider: "mock" as "mock" | "airtable",
+    // An explicit AUTH_MEMBER_PROVIDER wins; otherwise use Airtable when configured,
+    // and keep the zero-config local mock available when credentials are absent.
+    provider: (process.env.AUTH_MEMBER_PROVIDER === "mock"
+      ? "mock"
+      : process.env.AUTH_MEMBER_PROVIDER === "airtable" || (
+        Boolean(process.env.AIRTABLE_MEMBERS_BASE_ID || process.env.AIRTABLE_MAPPING_BASE_ID) &&
+        Boolean(process.env.AIRTABLE_MEMBERS_READ_TOKEN || process.env.AIRTABLE_MEMBERS_TOKEN || process.env.AIRTABLE_MAPPING_READ_TOKEN || process.env.AIRTABLE_MAPPING_TOKEN) &&
+        Boolean(process.env.AIRTABLE_MEMBERS_TABLE || process.env.AIRTABLE_TABLE_NAME || process.env.AIRTABLE_MAPPING_TABLE)
+      ) ? "airtable" : "mock") as "mock" | "airtable",
     emailProvider: "mock" as "mock" | "resend",
   },
   development: {
@@ -23,6 +31,11 @@ export const config = {
     memberField: "Miembro",
     memberValue: "Sí",
     contactEmailField: "E-mail (from Contactos)",
+  },
+  memberAirtable: {
+    // Dedicated login table. This is separate from the Spanish ecosystem mapping fields above.
+    emailField: "email",
+    memberField: "member",
   },
   // Which Airtable fields each role may see. Placeholder until RIL confirms the list in writing.
   fields: {

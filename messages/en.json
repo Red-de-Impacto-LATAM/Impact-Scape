@@ -37,6 +37,8 @@
     "invalid_email": "Enter a valid email address.",
     "unavailable": "Sign-in is temporarily unavailable. Please try again.",
     "sending": "Checking…",
+    "mailboxHelp": "Local test email?",
+    "openMailbox": "Open the mock mailbox",
     "invalid-link": "That sign-in link is invalid, expired, or already used.",
     "signed-out": "You have signed out.",
     "unauthorized": "Sign in with an eligible member email to access this page.",

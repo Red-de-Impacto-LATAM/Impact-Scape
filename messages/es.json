@@ -37,6 +37,8 @@
     "invalid_email": "Ingresa un correo electrónico válido.",
     "unavailable": "El acceso no está disponible temporalmente. Inténtalo de nuevo.",
     "sending": "Verificando…",
+    "mailboxHelp": "¿Correo de prueba local?",
+    "openMailbox": "Abrir el buzón simulado",
     "invalid-link": "El enlace no es válido, venció o ya se utilizó.",
     "signed-out": "Sesión cerrada.",
     "unauthorized": "Inicia sesión con el correo de una organización miembro para acceder.",

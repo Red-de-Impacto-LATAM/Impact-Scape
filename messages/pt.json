@@ -37,6 +37,8 @@
     "invalid_email": "Informe um e-mail válido.",
     "unavailable": "O acesso está temporariamente indisponível. Tente novamente.",
     "sending": "Verificando…",
+    "mailboxHelp": "E-mail de teste local?",
+    "openMailbox": "Abrir a caixa de e-mail simulada",
     "invalid-link": "O link não é válido, expirou ou já foi usado.",
     "signed-out": "Você saiu da sessão.",
     "unauthorized": "Entre com o e-mail de uma organização membro para acessar esta página.",

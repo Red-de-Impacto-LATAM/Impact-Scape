@@ -212,6 +212,21 @@
   line-height: 1.5;
 }
 
+.mailboxLink {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mailboxLink a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .backLink {
   margin-top: 24px;
   color: var(--muted);

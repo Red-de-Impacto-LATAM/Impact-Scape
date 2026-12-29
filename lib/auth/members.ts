@@ -1,6 +1,6 @@
 import "server-only";
 import { config } from "@/lib/config";
-import { findOrgByEmail } from "@/lib/airtable";
+import { findAirtableMemberByEmail } from "./airtable-members";
 import type { Member, MemberRepository } from "./types";
 
 class MockMemberRepository implements MemberRepository {
@@ -14,8 +14,7 @@ class MockMemberRepository implements MemberRepository {
 
 class AirtableMemberRepository implements MemberRepository {
   async findByEmail(email: string): Promise<Member | null> {
-    const record = await findOrgByEmail(email);
-    return record ? { ...record, email: email.trim().toLowerCase() } : null;
+    return findAirtableMemberByEmail(email);
   }
 }
 
