@@ -217,3 +217,7 @@ npm run build
 ```
 
 The check page `/api/dev/airtable-check` only works with `npm run dev`. In a production build it answers 404.
+
+## License
+
+Impact Scape is open source under the [MIT License](LICENSE). 
