@@ -14,6 +14,7 @@ const jiti = createJiti(import.meta.url, {
 });
 
 const { POST } = jiti("../app/api/connection-requests/route.ts");
+const { POST: contactAirtablePOST } = jiti("../app/api/contact/airtable/route.ts");
 const { POST: diagnosticPOST } = jiti("../app/api/dev/airtable-check/route.ts");
 const { POST: localPOST } = jiti("../app/api/dev/connection-requests/route.ts");
 const { getConnectionRequestTestProfile } = jiti("../lib/connection-request-test.ts");
@@ -133,6 +134,17 @@ function localRequest(overrides = {}, headers = {}) {
 function diagnosticRequest(headers = {}) {
   return new Request(`${localOrigin}/api/dev/airtable-check`, {
     method: "POST", headers: { host: localHost, origin: localOrigin, ...headers },
+  });
+}
+
+function contactRequest() {
+  return new Request(`${localOrigin}/api/contact/airtable`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      name: values.requesterName, email: values.email, organization: "Local A",
+      need: "Something else", message: values.details, language: "en",
+    }),
   });
 }
 
@@ -292,6 +304,39 @@ test("both local routes fail closed for a missing, empty, or malformed protected
     assert.equal((await diagnosticPOST(diagnosticRequest())).status, 503);
   }
   assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("the contact writer also blocks protected and unknown destinations in development", async () => {
+  Object.assign(process.env, localEnvironment, { AIRTABLE_REQUESTS_CONTACT_TABLE: testTableId });
+  mock.method(console, "error", () => {});
+
+  process.env.AIRTABLE_REQUESTS_BASE_ID = `https://airtable.com/${protectedRilBaseIds[0]}/${testTableId}`;
+  assert.equal((await contactAirtablePOST(contactRequest())).status, 502);
+
+  process.env.AIRTABLE_REQUESTS_BASE_ID = testBaseId;
+  delete process.env.AIRTABLE_PROTECTED_RIL_BASE_IDS;
+  assert.equal((await contactAirtablePOST(contactRequest())).status, 502);
+
+  process.env.AIRTABLE_PROTECTED_RIL_BASE_IDS = localEnvironment.AIRTABLE_PROTECTED_RIL_BASE_IDS;
+  process.env.AIRTABLE_ALLOW_TEST_WRITES = "false";
+  assert.equal((await contactAirtablePOST(contactRequest())).status, 502);
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("the contact writer keeps PR #9's table and fields for an allowed test base", async () => {
+  Object.assign(process.env, localEnvironment, {
+    AIRTABLE_REQUESTS_BASE_ID: `https://airtable.com/${testBaseId}/${testTableId}`,
+    AIRTABLE_REQUESTS_CONTACT_TABLE: `https://airtable.com/${testBaseId}/${testTableId}`,
+  });
+  const response = await contactAirtablePOST(contactRequest());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(writes.length, 1);
+  assert.equal(writes[0].url, `https://api.airtable.com/v0/${testBaseId}/${testTableId}`);
+  assert.deepEqual(writes[0].body.records[0].fields, {
+    Name: values.requesterName, Email: values.email, Organization: "Local A",
+    Section: "Something else", Description: values.details, Language: "en", Source: "contact",
+  });
 });
 
 test("the local form skips writes for missing or invalid destination settings", async () => {

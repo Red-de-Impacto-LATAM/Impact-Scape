@@ -83,5 +83,55 @@
   "Members": {
     "title": "Member view",
     "placeholder": "The Power BI dashboard goes here."
+  },
+  "Contact": {
+    "bannerTitle": "Looking to invest or use our services?",
+    "bannerAccent": "Contact us for details.",
+    "open": "Contact us",
+    "title": "Contact us",
+    "intro": "Looking to invest or use our services? Tell RIL what you are looking for and the team will get back to you.",
+    "name": "Your name",
+    "namePlaceholder": "Full name",
+    "organization": "Organization",
+    "organizationPlaceholder": "Organization name",
+    "email": "Email",
+    "emailPlaceholder": "name@organization.org",
+    "need": "What do you need?",
+    "needPlaceholder": "Select one",
+    "needs": {
+      "investment": "Investment opportunities",
+      "dataset": "Full ecosystem dataset",
+      "report": "Custom report",
+      "services": "Use RIL services",
+      "other": "Something else"
+    },
+    "message": "Tell us more",
+    "messagePlaceholder": "What would you like to know, and what will you use it for?",
+    "send": "Send request",
+    "sending": "Sending…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "close": "Close",
+    "sentTitle": "Request sent",
+    "sentText": "Thank you. RIL will review your message and get back to you.",
+    "errorSend": "We couldn't send your message. Please try again in a moment.",
+    "errorInvalid": "Some fields are missing or not valid. Please check them and try again."
+  },
+  "ContactEmail": {
+    "heading": "New contact request",
+    "subject": "Contact request from {organization}",
+    "name": "Name",
+    "organization": "Organization",
+    "email": "Email",
+    "need": "Need",
+    "language": "Language",
+    "message": "Message"
+  },
+  "ContactPreview": {
+    "title": "Contact banner: two versions",
+    "airtableTitle": "Version A: saves to Airtable",
+    "airtableText": "Each message becomes a new row in RIL's Airtable table.",
+    "emailTitle": "Version B: sends an email",
+    "emailText": "Each message arrives in RIL's inbox. Replying answers the visitor."
   }
 }

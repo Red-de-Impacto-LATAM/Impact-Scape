@@ -63,8 +63,31 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 | `messages/` | All fixed text, one file per language (`es.json`, `en.json`, `pt.json`). Same keys in each |
 | `i18n/` | Language setup. Use `Link` and `useRouter` from `@/i18n/navigation`, not from `next/link` |
 | `lib/config.ts` | Settings RIL hasn't decided yet (session length, login mode, visible fields) |
-| `lib/` | Shared code, such as the Airtable connection |
+| `lib/` | Shared code, such as the Airtable connection (`lib/airtable/`) and the contact form's validation and email (`lib/contact/`) |
+| `app/api/` | Server endpoints. `api/contact/` receives the "Contact us" form; `api/dev/` is for local testing only |
 | `prototype/` | The static HTML prototype. Reference only, don't build features in it |
+
+## Contact form setup
+
+The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) sends to Airtable, email, or both. Pick with `contact.target` in `lib/config.ts`.
+
+**Airtable.** The form writes to the "Getting started" table. Column names live only in `CONTACT_FIELDS` in `lib/airtable/fields.ts`, and the base and token are the requests connection's (`AIRTABLE_REQUESTS_BASE_ID`, `AIRTABLE_REQUESTS_TOKEN`), with the table in `AIRTABLE_REQUESTS_CONTACT_TABLE`, so pointing at RIL's table is an `.env` change (plus that one mapping if the columns differ). The choices in the "What do you need?" list are in `lib/contact/options.ts`.
+
+| Form field | Column | Type |
+|---|---|---|
+| Name | `Name` | single line text (existing) |
+| Message | `Description` | long text (existing) |
+| What do you need? | `Section` | single select (existing). Options must be exactly: `Investment opportunities`, `Full ecosystem dataset`, `Custom report`, `Use RIL services`, `Something else` |
+| Email | `Email` | email (add) |
+| Organization | `Organization` | single line text (add) |
+| Language | `Language` | single select: `es`, `en`, `pt` (add) |
+| Source | `Source` | single select: `contact`, `data-request` (add) |
+
+Use a token with `data.records:write` on that base only. In `.env`, set `AIRTABLE_REQUESTS_BASE_ID` (`app…`), `AIRTABLE_REQUESTS_TOKEN` and `AIRTABLE_REQUESTS_CONTACT_TABLE` (the table's `tbl…` ID). Both IDs are in the Airtable URL, `airtable.com/appXXXX/tblXXXX/...`; the code finds them even if you paste more of the URL. Going live is an `.env` change only: put RIL's values in those three variables.
+
+**Test writes.** In development, set `AIRTABLE_ALLOW_TEST_WRITES=true` only with your own test base and a complete [protected base list](#protect-rils-airtable-bases-during-local-testing). To see the error message without sending, add `?simulate=fail` to the page URL in development.
+
+**Email.** Uses [Resend](https://resend.com). Fill `RESEND_API_KEY`, `EMAIL_FROM` and `RIL_NOTIFY_EMAIL`. While testing, use `onboarding@resend.dev` as sender and your own Resend account email as recipient. For RIL's address, RIL must verify its domain in Resend (DNS records).
 
 ## Working together
 
@@ -72,7 +95,7 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 - One GitHub issue per task. Write `Closes #<issue>` in the PR so it closes the issue.
 - Fixed text goes in `messages/*.json`, never straight into a component.
 - Tokens only go in `.env` (never committed) and in the hosting settings. Never in code, issues, PRs or Slack channels.
-- Use separate server-only tokens for mapping reads, local test writes, and production connection requests. Limit each token to the base and access it needs.
+- Use separate server-only tokens for mapping reads, local test writes, and production connection requests. Limit each token to the base and access it needs. Contact submissions use the `AIRTABLE_REQUESTS_*` credentials and their own table setting.
 
 ## Airtable connection (`lib/airtable/`)
 
@@ -85,6 +108,7 @@ All Airtable code lives in `lib/airtable/`. Features (login, org pages, connecti
 | `orgs.ts` | Reads orgs from the mapping base and turns each record into a clean `Org` object |
 | `requests.ts` | Writes to the local form test table and the local diagnostic table |
 | `production-requests.ts` | Writes to the configured production table from the server |
+| `contact.ts` | Writes "Contact us" form submissions to the contact table (see "Contact form setup") |
 | `client.ts` | Low-level calls to the Airtable API (pages, retries, errors). Don't import it from features |
 | `env.ts` | Reads the tokens and base IDs from `.env` and says which one is missing |
 
@@ -97,6 +121,7 @@ All Airtable code lives in `lib/airtable/`. Features (login, org pages, connecti
 | `getOrgById(id)` | one `Org`, or `null` | `id` is the Airtable record ID (`rec...`), used in `/orgs/[id]` |
 | `findMemberOrgByEmail(email)` | `{ id, name }` of the member org, or `null` | For sign-in. Ignores upper/lower case. Not cached. Never returns the emails |
 | `createProductionConnectionRequest({...})` | the new record ID, or `null` for incomplete configuration | Writes one row using the configured fields and values |
+| `createContactRecord({...})` | the new record ID | Writes one "Contact us" row (Name, Email, Organization, Section, Description, Language, Source) |
 
 Example in a server component:
 
@@ -117,13 +142,13 @@ export default async function Page() {
 - **Use a view:** set `AIRTABLE_MAPPING_VIEW` to the view RIL publishes (name or `viw...` ID). Only orgs in that view are read, so RIL controls what's published from Airtable without a deploy. Without it, every row of the table is read (including incomplete sign-ups).
 - **Read-only token:** if `AIRTABLE_MAPPING_READ_TOKEN` is set, every read uses it, so a bug in read code can't change RIL's data.
 - **Wrong column name?** Airtable answers `422 UNKNOWN_FIELD_NAME`. Fix the name in `fields.ts`.
-- **Writes:** both local write routes require a valid list of protected RIL base IDs. Use a token scoped to your own test base. RIL's production table and field mappings still need confirmation.
+- **Writes:** local Airtable writes require a valid list of protected RIL base IDs. Use a token scoped to your own test base. The production connection request table and field mappings still need confirmation.
 
 ### Protect RIL's Airtable bases during local testing
 
 Get the complete, current list of RIL base IDs from the project team through a private channel. In `.env.local`, set `AIRTABLE_PROTECTED_RIL_BASE_IDS` to those base IDs separated by commas. Use the full `app…` IDs without a trailing comma. Keep the list and credentials in your private environment file.
 
-Both local write routes block every base in that list and any base set as `AIRTABLE_MAPPING_BASE_ID` or `AIRTABLE_CONNECTION_REQUESTS_BASE_ID`. A missing, empty, or malformed list blocks all local writes. Keep local writes disabled if the project team cannot confirm the complete list. You can still run `npm test` with mocked Airtable responses.
+The member request form, Airtable diagnostic, and Contact Us form block local Airtable writes to every base in that list and any base set as `AIRTABLE_MAPPING_BASE_ID` or `AIRTABLE_CONNECTION_REQUESTS_BASE_ID`. A missing, empty, or malformed list blocks all local Airtable writes. Keep local writes disabled if the project team cannot confirm the complete list. You can still run `npm test` with mocked Airtable responses.
 
 ### Test the member connection form locally
 
@@ -226,3 +251,7 @@ npm run build
 ```
 
 The check page `/api/dev/airtable-check` only works with `npm run dev`. In a production build it answers 404.
+
+## License
+
+Impact Scape is open source under the [MIT License](LICENSE).

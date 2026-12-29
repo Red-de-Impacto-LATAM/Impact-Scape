@@ -86,3 +86,40 @@ export function diagnosticWriteDestination() {
   const connection = localWriteConnection(process.env.AIRTABLE_REQUESTS_BASE_ID, process.env.AIRTABLE_REQUESTS_TOKEN);
   return connection ? { connection, table } : null;
 }
+
+/**
+ * Finds an Airtable ID (app..., tbl..., viw...) in a value that may be a bare ID or a pasted
+ * URL path like "appXXXX/tblXXXX/viwXXXX", so copying from the browser address bar just works.
+ */
+function airtableId(name: string, prefix: "app" | "tbl"): string {
+  const raw = required(name);
+  const match = raw.match(new RegExp(`${prefix}[A-Za-z0-9]{14}`));
+  if (!match) {
+    throw new Error(`${name} must contain an Airtable ${prefix}... ID (copy it from the Airtable URL: airtable.com/appXXXX/tblXXXX/...).`);
+  }
+  return match[0];
+}
+
+/**
+ * Contact uses the requests settings shared with the diagnostic. Development writes require
+ * explicit opt-in and use the same protected-base check as the other local writers.
+ */
+export function contactConnection(): AirtableConnection {
+  const production = process.env.NODE_ENV === "production";
+  if (!production && (process.env.NODE_ENV !== "development" || process.env.AIRTABLE_ALLOW_TEST_WRITES !== "true")) {
+    throw new Error("Contact test writes are off. Configure your test base and enable AIRTABLE_ALLOW_TEST_WRITES in development.");
+  }
+
+  const baseId = airtableId("AIRTABLE_REQUESTS_BASE_ID", "app");
+  const token = required("AIRTABLE_REQUESTS_TOKEN");
+  if (production) return { baseId, token };
+
+  const connection = localWriteConnection(baseId, token);
+  if (!connection) throw new Error("Contact test write blocked. Check the test destination and protected base list.");
+  return connection;
+}
+
+/** ID of the table in the requests base that contact submissions are written to (tblXXXXXXXXXXXXXX). */
+export function contactTable(): string {
+  return airtableId("AIRTABLE_REQUESTS_CONTACT_TABLE", "tbl");
+}
