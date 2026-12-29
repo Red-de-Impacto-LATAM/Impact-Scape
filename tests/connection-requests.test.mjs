@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, mock, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { createJiti } from "jiti";
@@ -13,7 +14,9 @@ const jiti = createJiti(import.meta.url, {
 });
 
 const { POST } = jiti("../app/api/connection-requests/route.ts");
+const { POST: diagnosticPOST } = jiti("../app/api/dev/airtable-check/route.ts");
 const { POST: localPOST } = jiti("../app/api/dev/connection-requests/route.ts");
+const { getConnectionRequestTestProfile } = jiti("../lib/connection-request-test.ts");
 const { submitConnectionRequest } = jiti("../lib/connection-request-submission.ts");
 const { createProductionConnectionRequest } = jiti("../lib/airtable/index.ts");
 const { ORG_FIELDS, ORG_PRIVATE_FIELDS } = jiti("../lib/airtable/fields.ts");
@@ -27,6 +30,27 @@ const values = {
   requesterName: "Test Member", email: "contact@example.org", phone: "", reason: "partnership",
   meetingTime: "noRush", details: "A sample request.", consent: true, language: "en",
   targetId: targetOrganization.id, submissionId: "11111111-1111-4111-8111-111111111111",
+};
+
+const localHost = "127.0.0.1:3000";
+const localOrigin = `http://${localHost}`;
+const testBaseId = "app55555555555555";
+const testTableId = "tbl55555555555555";
+const protectedRilBaseIds = ["app77777777777777", "appAAAAAAAAAAAAAA"];
+const localEnvironment = {
+  NODE_ENV: "development",
+  __NEXT_PRIVATE_ORIGIN: localOrigin,
+  CONNECTION_REQUEST_TEST_ENABLED: "true",
+  CONNECTION_REQUEST_TEST_REQUESTER_ORG: "Local A",
+  CONNECTION_REQUEST_TEST_TARGET_ORG: "Local B",
+  AIRTABLE_CONNECTION_TEST_BASE_ID: testBaseId,
+  AIRTABLE_CONNECTION_TEST_TABLE_ID: testTableId,
+  AIRTABLE_CONNECTION_TEST_TOKEN: "fake-local-token",
+  AIRTABLE_PROTECTED_RIL_BASE_IDS: protectedRilBaseIds.join(", "),
+  AIRTABLE_ALLOW_TEST_WRITES: "true",
+  AIRTABLE_REQUESTS_BASE_ID: testBaseId,
+  AIRTABLE_REQUESTS_TABLE: "Tasks",
+  AIRTABLE_REQUESTS_TOKEN: "fake-diagnostic-token",
 };
 
 const fieldMap = {
@@ -57,6 +81,7 @@ const environment = {
 const writes = [];
 let fetchMock;
 let memberOrgId;
+let localSubmissionId;
 let respondToWrite;
 let savedEnvironment;
 
@@ -64,6 +89,7 @@ beforeEach(() => {
   savedEnvironment = process.env;
   process.env = { ...savedEnvironment, ...environment };
   writes.length = 0;
+  localSubmissionId = randomUUID();
   memberOrgId = requesterOrganization.id;
   respondToWrite = () => Response.json({ records: [{ id: "rec33333333333333" }] });
   fetchMock = mock.method(globalThis, "fetch", async (url, init) => {
@@ -98,7 +124,20 @@ function request(body = values, headers = {}) {
   });
 }
 
+function localRequest(overrides = {}, headers = {}) {
+  return request({ ...values, targetId: "connection-request-test", submissionId: localSubmissionId, ...overrides }, {
+    host: localHost, origin: localOrigin, ...headers,
+  });
+}
+
+function diagnosticRequest(headers = {}) {
+  return new Request(`${localOrigin}/api/dev/airtable-check`, {
+    method: "POST", headers: { host: localHost, origin: localOrigin, ...headers },
+  });
+}
+
 test("the public route stays closed with credentials, and spoofed session data cannot open it", async () => {
+  Object.assign(process.env, localEnvironment, { NODE_ENV: "production" });
   const forged = request({ ...values, verifiedEmail: session.verifiedEmail, organizationId: session.organizationId }, {
     cookie: "session=fake", "x-member-email": session.verifiedEmail,
   });
@@ -188,29 +227,108 @@ test("handles Airtable rejection, timeout, server failure, and unconfirmed write
 });
 
 test("the local route keeps its loopback guard, test table mapping, and duplicate protection", async () => {
-  Object.assign(process.env, {
-    NODE_ENV: "production", CONNECTION_REQUEST_TEST_ENABLED: "true",
-    __NEXT_PRIVATE_ORIGIN: "http://127.0.0.1:3000", CONNECTION_REQUEST_TEST_REQUESTER_ORG: "Local A",
-    CONNECTION_REQUEST_TEST_TARGET_ORG: "Local B", AIRTABLE_CONNECTION_TEST_BASE_ID: "appL32uTNN3QQTPVe",
-    AIRTABLE_CONNECTION_TEST_TABLE_ID: "tblS9TNBy9FLN8vz7", AIRTABLE_CONNECTION_TEST_TOKEN: "fake-local-token",
-  });
-  const host = "127.0.0.1:3000";
-  const localRequest = (requestOrigin = `http://${host}`, details = values.details) => {
-    return request({ ...values, details, targetId: "connection-request-test" }, { host, origin: requestOrigin });
-  };
+  Object.assign(process.env, localEnvironment, { NODE_ENV: "production" });
   assert.equal((await localPOST(localRequest())).status, 404);
+  assert.equal((await diagnosticPOST(diagnosticRequest())).status, 404);
   process.env.NODE_ENV = "development";
-  assert.equal((await localPOST(localRequest(origin))).status, 403);
+  assert.equal((await localPOST(localRequest({}, { host: "example.org" }))).status, 404);
+  assert.equal((await localPOST(localRequest({}, { origin }))).status, 403);
+  assert.equal((await diagnosticPOST(diagnosticRequest({ origin }))).status, 403);
   assert.equal(writes.length, 0);
   const responses = await Promise.all([localPOST(localRequest()), localPOST(localRequest())]);
   assert.deepEqual(responses.map(({ status }) => status), [201, 201]);
-  assert.equal((await localPOST(localRequest(undefined, "Different details"))).status, 409);
+  assert.equal((await localPOST(localRequest({ details: "Different details" }))).status, 409);
   assert.equal(writes.length, 1);
-  assert.equal(writes[0].url, "https://api.airtable.com/v0/appL32uTNN3QQTPVe/tblS9TNBy9FLN8vz7");
+  assert.equal(writes[0].url, `https://api.airtable.com/v0/${testBaseId}/${testTableId}`);
   assert.equal(writes[0].init.headers.Authorization, "Bearer fake-local-token");
   assert.deepEqual(writes[0].body.records[0].fields, {
     "Requester Organization": "Local A", "Target Organization": "Local B", "Requester Name": values.requesterName,
     "Requester Email": values.email, "Reason for Connection": "Explore a partnership", "Preferred Meeting Time": "No rush",
     "Additional Details": values.details, "Consent to Share Contact": true, Status: "Pending", Language: "English",
   });
+});
+
+test("developers can use different test base IDs, table IDs, and scoped credentials", async () => {
+  Object.assign(process.env, localEnvironment);
+  const destinations = [
+    [testBaseId, testTableId, "fake-local-token"],
+    ["app66666666666666", "tbl66666666666666", "fake-second-developer-token"],
+  ];
+  for (const [baseId, tableId, token] of destinations) {
+    Object.assign(process.env, {
+      AIRTABLE_CONNECTION_TEST_BASE_ID: ` ${baseId} `,
+      AIRTABLE_CONNECTION_TEST_TABLE_ID: ` ${tableId} `,
+      AIRTABLE_CONNECTION_TEST_TOKEN: token,
+    });
+    const response = await localPOST(localRequest({ submissionId: randomUUID() }));
+    assert.equal(response.status, 201);
+    assert.equal(await response.text(), "");
+    assert.equal(response.headers.has("Authorization"), false);
+    assert.equal(writes.at(-1).url, `https://api.airtable.com/v0/${baseId}/${tableId}`);
+    assert.equal(writes.at(-1).init.headers.Authorization, `Bearer ${token}`);
+    assert.equal(JSON.stringify(writes.at(-1).body).includes(token), false);
+  }
+  assert.equal(writes.length, destinations.length);
+});
+
+test("neither local write route reaches Airtable for a protected base", async () => {
+  Object.assign(process.env, localEnvironment);
+  const blocked = [protectedRilBaseIds[0], "appaaaaaaaaaaaaaa", environment.AIRTABLE_MAPPING_BASE_ID, environment.AIRTABLE_CONNECTION_REQUESTS_BASE_ID];
+  for (const baseId of blocked) {
+    process.env.AIRTABLE_CONNECTION_TEST_BASE_ID = baseId;
+    process.env.AIRTABLE_REQUESTS_BASE_ID = baseId;
+    assert.equal((await localPOST(localRequest())).status, 503);
+    assert.equal((await diagnosticPOST(diagnosticRequest())).status, 503);
+  }
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("both local routes fail closed for a missing, empty, or malformed protected-base list", async () => {
+  Object.assign(process.env, localEnvironment);
+  for (const list of [undefined, "", "  ", "not-an-id", `${protectedRilBaseIds[0]},not-an-id`, `${protectedRilBaseIds[0]},`]) {
+    if (list === undefined) delete process.env.AIRTABLE_PROTECTED_RIL_BASE_IDS;
+    else process.env.AIRTABLE_PROTECTED_RIL_BASE_IDS = list;
+    assert.equal((await localPOST(localRequest())).status, 503);
+    assert.equal((await diagnosticPOST(diagnosticRequest())).status, 503);
+  }
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("the local form skips writes for missing or invalid destination settings", async () => {
+  for (const [name, invalidValue] of [
+    ["AIRTABLE_CONNECTION_TEST_BASE_ID", "app55555555555555/other"],
+    ["AIRTABLE_CONNECTION_TEST_TABLE_ID", "a table name"],
+    ["AIRTABLE_CONNECTION_TEST_TOKEN", "invalid\nheader"],
+  ]) {
+    Object.assign(process.env, localEnvironment);
+    delete process.env[name];
+    assert.equal((await localPOST(localRequest())).status, 503, name);
+    process.env[name] = invalidValue;
+    assert.equal((await localPOST(localRequest())).status, 503, name);
+  }
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("local profiles and responses keep credentials server-side, including on Airtable errors", async () => {
+  Object.assign(process.env, localEnvironment);
+  assert.deepEqual(getConnectionRequestTestProfile(localHost), {
+    targetId: "connection-request-test", requesterOrganization: "Local A", targetOrganization: "Local B",
+  });
+
+  const diagnosticToken = localEnvironment.AIRTABLE_REQUESTS_TOKEN;
+  const response = await diagnosticPOST(diagnosticRequest());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true, createdRecordId: "rec33333333333333", table: "Tasks" });
+  assert.equal(writes[0].init.headers.Authorization, `Bearer ${diagnosticToken}`);
+
+  respondToWrite = () => Response.json({ error: { type: diagnosticToken, message: diagnosticToken } }, { status: 401 });
+  const diagnosticError = await diagnosticPOST(diagnosticRequest());
+  assert.equal(diagnosticError.status, 502);
+  assert.deepEqual(await diagnosticError.json(), { ok: false, status: 401, type: "AIRTABLE_ERROR" });
+
+  const formToken = localEnvironment.AIRTABLE_CONNECTION_TEST_TOKEN;
+  respondToWrite = () => Response.json({ error: { type: formToken, message: formToken } }, { status: 401 });
+  const formError = await localPOST(localRequest());
+  assert.equal(formError.status, 503);
+  assert.equal(await formError.text(), "");
 });

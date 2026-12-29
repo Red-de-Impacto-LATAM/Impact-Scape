@@ -117,14 +117,20 @@ export default async function Page() {
 - **Use a view:** set `AIRTABLE_MAPPING_VIEW` to the view RIL publishes (name or `viw...` ID). Only orgs in that view are read, so RIL controls what's published from Airtable without a deploy. Without it, every row of the table is read (including incomplete sign-ups).
 - **Read-only token:** if `AIRTABLE_MAPPING_READ_TOKEN` is set, every read uses it, so a bug in read code can't change RIL's data.
 - **Wrong column name?** Airtable answers `422 UNKNOWN_FIELD_NAME`. Fix the name in `fields.ts`.
-- **Writes:** test writes only go to a test base of your own, never to RIL's bases. Which table and columns RIL wants for connection requests is still to be confirmed.
+- **Writes:** both local write routes require a valid list of protected RIL base IDs. Use a token scoped to your own test base. RIL's production table and field mappings still need confirmation.
+
+### Protect RIL's Airtable bases during local testing
+
+Get the complete, current list of RIL base IDs from the project team through a private channel. In `.env.local`, set `AIRTABLE_PROTECTED_RIL_BASE_IDS` to those base IDs separated by commas. Use the full `app…` IDs without a trailing comma. Keep the list and credentials in your private environment file.
+
+Both local write routes block every base in that list and any base set as `AIRTABLE_MAPPING_BASE_ID` or `AIRTABLE_CONNECTION_REQUESTS_BASE_ID`. A missing, empty, or malformed list blocks all local writes. Keep local writes disabled if the project team cannot confirm the complete list. You can still run `npm test` with mocked Airtable responses.
 
 ### Test the member connection form locally
 
-1. Create an Airtable personal access token with `data.records:write` and access only to the base that contains `Connection Requests (Test)`.
-2. In your private `.env.local`, set `AIRTABLE_CONNECTION_TEST_BASE_ID`, `AIRTABLE_CONNECTION_TEST_TABLE_ID`, and `AIRTABLE_CONNECTION_TEST_TOKEN`. Use the exact test base and table IDs. The app checks both before writing.
+1. In a base you control, set up `Connection Requests (Test)` using `TEST_REQUEST_FIELDS` in [the Airtable fields file](lib/airtable/fields.ts). Use a checkbox for consent and add **Pending** as a status option. If you use select fields for reason, meeting time, or language, use the exact [English form labels](messages/en.json) and language values from the fields file. Create a personal access token with `data.records:write` scoped only to this test base. [Airtable token setup](https://support.airtable.com/articles/9934989703-creating-personal-access-tokens)
+2. In your private `.env.local`, set `AIRTABLE_CONNECTION_TEST_BASE_ID` to your `app…` ID, `AIRTABLE_CONNECTION_TEST_TABLE_ID` to your `tbl…` ID, and `AIRTABLE_CONNECTION_TEST_TOKEN` to that test token. Set `AIRTABLE_PROTECTED_RIL_BASE_IDS` as described above. [Finding Airtable IDs](https://support.airtable.com/articles/4688931572-Finding-Airtable-IDs)
 3. Set `CONNECTION_REQUEST_TEST_REQUESTER_ORG` and `CONNECTION_REQUEST_TEST_TARGET_ORG` to two different test organization names. Set `CONNECTION_REQUEST_TEST_ENABLED=true`.
-4. Start the server with `npm run dev -- --hostname 127.0.0.1`. Open `http://127.0.0.1:3000/en/orgs/connection-request-test` and send a request using sample contact details. A successful request appears in Airtable with status **Pending**. Airtable fills in **Request ID** and **Submitted At** automatically.
+4. Start the server with `npm run dev -- --hostname 127.0.0.1`. Open `http://127.0.0.1:3000/en/orgs/connection-request-test` and send a request using sample contact details. A successful request appears in Airtable with status **Pending**. Airtable fills in **Request ID** and **Submitted At** automatically if you configure those fields in your test table.
 
 The test server remembers a submission for 10 minutes after a confirmed or uncertain save. This prevents a repeat of the same submission on the running server. If the form cannot confirm a save, check Airtable before starting another request.
 
@@ -143,7 +149,7 @@ Set the production base, table, and scoped write token with `AIRTABLE_CONNECTION
 
 **Duplicate protection before launch.** The 10-minute local cache only covers a single running process. A production retry may hit another instance or arrive after a restart. Use shared persistent storage to claim a submission ID atomically, scoped to the verified member, and save the outcome and Airtable record ID. Replay the saved outcome when the same request is retried and reject reuse of the same ID with different content. A timeout can happen after Airtable saves a row. Keep that outcome pending for reconciliation and agree with RIL on a searchable submission ID or another way to match the row before any retry. The writer sends each create call once.
 
-**Confirm with Mikael at RIL.** Ask for the production base and table IDs, exact writable fields and types, allowed option values and initial status, and any fields Airtable fills automatically. Confirm how to match organization records if the requests table uses linked fields, how login binds accounts with access to multiple organizations, and who can receive requests. Agree on the duplicate storage and reconciliation process. Have the scoped token installed through the hosting secret settings.
+**Confirm with Mikael (Develop for Good project team).** Ask for the production base and table IDs, exact writable fields and types, allowed option values and initial status, and any fields Airtable fills automatically. Confirm how to match organization records if the requests table uses linked fields, how login binds accounts with access to multiple organizations, and who can receive requests. Agree on the duplicate storage and reconciliation process. Have the scoped token installed through the hosting secret settings.
 
 ### Test it locally (Windows PowerShell)
 
@@ -200,13 +206,13 @@ Invoke-RestMethod "http://localhost:3000/api/dev/airtable-check?email=someone@ex
 
 1. Create a base with a table called `Tasks` and these columns: `Task` (single line text, the first column), `Description` (long text), `Status` (single select with an option `To do`).
 2. Create a personal access token at https://airtable.com/create/tokens with the scopes `data.records:read` and `data.records:write`, and give it access to this test base only.
-3. In `.env`, set `AIRTABLE_REQUESTS_BASE_ID` to your test base ID (starts with `app`, it's in the base URL), `AIRTABLE_REQUESTS_TOKEN` to your new token, and `AIRTABLE_ALLOW_TEST_WRITES=true`.
-4. Stop the app with `Ctrl+C` and run `npm run dev` again, so it reads the new values.
+3. In your private `.env.local`, set `AIRTABLE_REQUESTS_BASE_ID` to your test base ID, `AIRTABLE_REQUESTS_TOKEN` to your new test token, and `AIRTABLE_ALLOW_TEST_WRITES=true`. Set `AIRTABLE_PROTECTED_RIL_BASE_IDS` as described above.
+4. Stop the app with `Ctrl+C` and run `npm run dev -- --hostname 127.0.0.1` so it reads the new values and only accepts local connections.
 
 **5. Check the write:**
 
 ```powershell
-Invoke-RestMethod -Method Post http://localhost:3000/api/dev/airtable-check | ConvertTo-Json -Depth 5
+Invoke-RestMethod -Method Post http://127.0.0.1:3000/api/dev/airtable-check -Headers @{ Origin = 'http://127.0.0.1:3000' } | ConvertTo-Json -Depth 5
 ```
 
 You should see `"ok": true` and a `createdRecordId`, and a new row "Connection: Test Org A → Test Org B" in your test table. Delete it afterwards.

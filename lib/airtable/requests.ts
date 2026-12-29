@@ -1,7 +1,7 @@
 import "server-only";
 import type { Locale } from "@/i18n/routing";
 import { createRecords } from "./client";
-import { requestsConnection, requestsTable, testRequestsDestination } from "./env";
+import { diagnosticWriteDestination, testRequestsDestination } from "./env";
 import { REQUEST_FIELDS, REQUEST_STATUS_NEW, TEST_REQUEST_FIELDS, TEST_REQUEST_LANGUAGES, TEST_REQUEST_STATUS_NEW } from "./fields";
 
 // Writers used by the local Airtable diagnostic and the loopback form test.
@@ -17,7 +17,10 @@ type DiagnosticConnectionRequest = {
 };
 
 /** Writes one sample row for the local Airtable diagnostic. */
-export async function createDiagnosticConnectionRequest(request: DiagnosticConnectionRequest): Promise<string> {
+export async function createDiagnosticConnectionRequest(request: DiagnosticConnectionRequest): Promise<string | null> {
+  const destination = diagnosticWriteDestination();
+  if (!destination) return null;
+
   const description = [
     `Requester: ${request.requesterName} <${request.requesterEmail}>`,
     `From org: ${request.requesterOrg.name} (${request.requesterOrg.id})`,
@@ -28,7 +31,7 @@ export async function createDiagnosticConnectionRequest(request: DiagnosticConne
     request.message,
   ].join("\n");
 
-  const [record] = await createRecords(requestsConnection(), requestsTable(), [
+  const [record] = await createRecords(destination.connection, destination.table, [
     {
       [REQUEST_FIELDS.title]: `Connection: ${request.requesterOrg.name} → ${request.targetOrg.name}`,
       [REQUEST_FIELDS.description]: description,

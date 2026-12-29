@@ -5,10 +5,16 @@ import type { AirtableConnection } from "./client";
 // Tokens never leave the server: this file imports "server-only", so using it in a client
 // component fails the build.
 
+export class MissingAirtableSettingError extends Error {
+  constructor(name: string) {
+    super(`Missing ${name}. Copy .env.example to .env and fill it in (ask in Slack).`);
+  }
+}
+
 function required(name: string): string {
   const value = process.env[name];
   if (!value) {
-    throw new Error(`Missing ${name}. Copy .env.example to .env and fill it in (ask in Slack).`);
+    throw new MissingAirtableSettingError(name);
   }
   return value;
 }
@@ -31,7 +37,7 @@ export function mappingView(): string | undefined {
   return process.env.AIRTABLE_MAPPING_VIEW || undefined;
 }
 
-/** Requests base for the local Airtable diagnostic. Read and write. */
+/** Requests base for reads from the local Airtable diagnostic. */
 export function requestsConnection(): AirtableConnection {
   return {
     baseId: required("AIRTABLE_REQUESTS_BASE_ID"),
@@ -44,15 +50,39 @@ export function requestsTable(): string {
   return process.env.AIRTABLE_REQUESTS_TABLE || "Tasks";
 }
 
-/** Dedicated local connection. The allowlist prevents a misconfigured write to another base. */
-export function testRequestsDestination() {
-  const baseId = process.env.AIRTABLE_CONNECTION_TEST_BASE_ID;
-  const table = process.env.AIRTABLE_CONNECTION_TEST_TABLE_ID;
-  const token = process.env.AIRTABLE_CONNECTION_TEST_TOKEN?.trim();
-  if (process.env.NODE_ENV !== "development" || process.env.CONNECTION_REQUEST_TEST_ENABLED !== "true" ||
-      baseId !== "appL32uTNN3QQTPVe" || table !== "tblS9TNBy9FLN8vz7" || !token) {
+const baseIdPattern = /^app[a-zA-Z0-9]{14}$/;
+
+function localWriteConnection(baseIdSetting: string | undefined, tokenSetting: string | undefined): AirtableConnection | null {
+  const baseId = baseIdSetting?.trim();
+  const token = tokenSetting?.trim();
+  const protectedIds = process.env.AIRTABLE_PROTECTED_RIL_BASE_IDS?.split(",").map((id) => id.trim());
+  if (!baseId || !baseIdPattern.test(baseId) || !token || !/^[!-~]+$/.test(token) ||
+      !protectedIds?.length || protectedIds.some((id) => !baseIdPattern.test(id))) {
     return null;
   }
 
-  return { connection: { baseId, token }, table };
+  // Protect known project destinations even if they are missing from the separately maintained list.
+  const projectBaseIds = [...protectedIds, process.env.AIRTABLE_MAPPING_BASE_ID, process.env.AIRTABLE_CONNECTION_REQUESTS_BASE_ID];
+  if (projectBaseIds.some((id) => id?.trim().toLowerCase() === baseId.toLowerCase())) return null;
+  return { baseId, token };
+}
+
+/** Dedicated local form test destination. */
+export function testRequestsDestination() {
+  if (process.env.NODE_ENV !== "development" || process.env.CONNECTION_REQUEST_TEST_ENABLED !== "true") return null;
+  const table = process.env.AIRTABLE_CONNECTION_TEST_TABLE_ID?.trim();
+  if (!table || !/^tbl[a-zA-Z0-9]{14}$/.test(table)) return null;
+
+  const connection = localWriteConnection(process.env.AIRTABLE_CONNECTION_TEST_BASE_ID, process.env.AIRTABLE_CONNECTION_TEST_TOKEN);
+  return connection ? { connection, table } : null;
+}
+
+/** Sample Tasks table used by the diagnostic write check. */
+export function diagnosticWriteDestination() {
+  if (process.env.NODE_ENV !== "development" || process.env.AIRTABLE_ALLOW_TEST_WRITES !== "true") return null;
+  const table = requestsTable().trim();
+  if (!table || table === "." || table === "..") return null;
+
+  const connection = localWriteConnection(process.env.AIRTABLE_REQUESTS_BASE_ID, process.env.AIRTABLE_REQUESTS_TOKEN);
+  return connection ? { connection, table } : null;
 }
