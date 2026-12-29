@@ -54,5 +54,29 @@
     "title": "Vista de miembros",
     "placeholder": "Aquí irá el tablero de Power BI.",
     "signOut": "Cerrar sesión"
+  },
+  "AuthActions": {
+    "approvalTitle": "Solicitud de acceso de miembro",
+    "approvalPrompt": "¿Apruebas esta solicitud de acceso a Impact Scape?",
+    "approvalApprove": "Aprobar y enviar enlace de acceso",
+    "approvalDeny": "Rechazar solicitud",
+    "approvalApproved": "Aprobado. Se envió el enlace de acceso por correo.",
+    "approvalDenied": "Solicitud rechazada.",
+    "approvalExpired": "Este enlace de aprobación no es válido o venció.",
+    "revokeTitle": "Revocar acceso a Impact Scape",
+    "revokePrompt": "Las sesiones activas de este acceso dejarán de funcionar.",
+    "revokeButton": "Revocar acceso",
+    "revokeDone": "Acceso revocado. Las sesiones de miembro ya no son válidas.",
+    "revokeInvalid": "El enlace de revocación no es válido o el acceso ya fue revocado."
+  },
+  "AuthEmail": {
+    "memberVerificationSubject": "Tu enlace de acceso a Impact Scape",
+    "memberVerificationBody": "Usa este enlace para iniciar sesión. Vence en {minutes} minutos y solo se puede usar una vez.",
+    "approvalSubject": "Aprobación de acceso de miembro: {organization}",
+    "approvalBody": "Aprueba o rechaza la solicitud de acceso de {organization} ({email}).",
+    "rilSignInSubject": "Acceso de miembro a Impact Scape: {organization}",
+    "rilSignInBody": "{organization} ({email}) solicitó acceso de miembro. Revoca este acceso si es necesario.",
+    "approvedVerificationSubject": "Tu enlace de acceso a Impact Scape",
+    "approvedVerificationBody": "RIL aprobó tu acceso. Usa el enlace dentro de {minutes} minutos."
   }
 }

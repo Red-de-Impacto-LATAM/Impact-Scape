@@ -54,5 +54,29 @@
     "title": "Member view",
     "placeholder": "The Power BI dashboard goes here.",
     "signOut": "Sign out"
+  },
+  "AuthActions": {
+    "approvalTitle": "Member access request",
+    "approvalPrompt": "Approve this member's Impact Scape sign-in request?",
+    "approvalApprove": "Approve and send sign-in link",
+    "approvalDeny": "Deny request",
+    "approvalApproved": "Approved. A sign-in email was queued.",
+    "approvalDenied": "Request denied.",
+    "approvalExpired": "This approval link is invalid or expired.",
+    "revokeTitle": "Revoke Impact Scape access",
+    "revokePrompt": "All active sessions for this sign-in will stop working.",
+    "revokeButton": "Revoke access",
+    "revokeDone": "Access revoked. Existing member sessions are now invalid.",
+    "revokeInvalid": "This revoke link is invalid or access was already revoked."
+  },
+  "AuthEmail": {
+    "memberVerificationSubject": "Your Impact Scape sign-in link",
+    "memberVerificationBody": "Use this link to sign in. It expires in {minutes} minutes and can only be used once.",
+    "approvalSubject": "Member access approval: {organization}",
+    "approvalBody": "Approve or deny the member sign-in request for {organization} ({email}).",
+    "rilSignInSubject": "Impact Scape member sign-in: {organization}",
+    "rilSignInBody": "{organization} ({email}) requested member access. Revoke this access if needed.",
+    "approvedVerificationSubject": "Your Impact Scape sign-in link",
+    "approvedVerificationBody": "RIL approved your access. Use the link within {minutes} minutes."
   }
 }

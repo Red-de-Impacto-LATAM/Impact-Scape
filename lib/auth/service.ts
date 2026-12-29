@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import { config } from "@/lib/config";
 import { emailService } from "./email";
 import { memberRepository } from "./members";
@@ -22,6 +23,7 @@ export function normalizeEmail(email: unknown): string | null {
 export async function requestMemberAccess(email: string, origin: string, locale: string) {
   const member = await memberRepository().findByEmail(email);
   if (!member?.isMember) return { status: "guest" as const };
+  const t = await getTranslations({ locale, namespace: "AuthEmail" });
 
   const id = randomUUID();
   const revokeToken = randomToken();
@@ -37,7 +39,7 @@ export async function requestMemberAccess(email: string, origin: string, locale:
     record.approvalExpiresAt = expiry();
     await updateState((state) => { Object.assign(state.accesses.find((access) => access.id === id)!, record); });
     const approvalUrl = `${origin}/api/auth/approve/${approvalToken}?locale=${encodeURIComponent(locale)}`;
-    await emailService().send(rilEmail(), `Member access approval: ${member.name}`, `Approve or deny the member sign-in request for ${member.name} (${member.email}).`, { approvalUrl });
+    await emailService().send(rilEmail(), t("approvalSubject", { organization: member.name }), t("approvalBody", { organization: member.name, email: member.email }), { approvalUrl });
     return { status: "approval_pending" as const };
   }
 
@@ -47,8 +49,8 @@ export async function requestMemberAccess(email: string, origin: string, locale:
   await updateState((state) => { Object.assign(state.accesses.find((access) => access.id === id)!, record); });
   const verificationUrl = `${origin}/api/auth/verify?token=${verificationToken}&locale=${encodeURIComponent(locale)}`;
   const revokeUrl = `${origin}/api/auth/revoke/${revokeToken}?locale=${encodeURIComponent(locale)}`;
-  await emailService().send(member.email, "Your Impact Scape sign-in link", `Use this link to sign in. It expires in ${config.auth.linkExpiryMinutes} minutes and can only be used once.`, { verificationUrl });
-  await emailService().send(rilEmail(), `Impact Scape member sign-in: ${member.name}`, `${member.name} (${member.email}) requested member access. Revoke this access if needed.`, { revokeUrl });
+  await emailService().send(member.email, t("memberVerificationSubject"), t("memberVerificationBody", { minutes: config.auth.linkExpiryMinutes }), { verificationUrl });
+  await emailService().send(rilEmail(), t("rilSignInSubject", { organization: member.name }), t("rilSignInBody", { organization: member.name, email: member.email }), { revokeUrl });
   return { status: "verification_sent" as const };
 }
 
@@ -85,7 +87,8 @@ export async function approveAccess(token: string, approve: boolean, origin: str
     return { status: "approved" as const, email: access.email, verificationUrl: `${origin}/api/auth/verify?token=${verificationToken}&locale=${locale}` };
   });
   if (typeof result === "string") return result;
-  await emailService().send(result.email, "Your Impact Scape sign-in link", `RIL approved your access. Use the link within ${config.auth.linkExpiryMinutes} minutes.`, { verificationUrl: result.verificationUrl });
+  const t = await getTranslations({ locale, namespace: "AuthEmail" });
+  await emailService().send(result.email, t("approvedVerificationSubject"), t("approvedVerificationBody", { minutes: config.auth.linkExpiryMinutes }), { verificationUrl: result.verificationUrl });
   return result.status;
 }
 
