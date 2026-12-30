@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {IntlMessageFormat} from 'intl-messageformat';
 const locales = ['es', 'en', 'pt'];
-const flatten = (catalog) => Object.fromEntries(Object.entries(catalog).flatMap(([ns, entries]) => Object.entries(entries).map(([key, value]) => [`${ns}.${key}`, value])));
+const flatten = (obj, prefix = '') => Object.fromEntries(Object.entries(obj).flatMap(([key, value]) => typeof value === 'string' ? [[prefix + key, value]] : Object.entries(flatten(value, `${prefix}${key}.`))));
 const catalogs = Object.fromEntries(locales.map(locale => [locale, flatten(JSON.parse(fs.readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8')))]));
 for (const locale of locales) {
   assert.deepEqual(Object.keys(catalogs[locale]).sort(), Object.keys(catalogs.es).sort(), `Missing keys: ${locale}`);

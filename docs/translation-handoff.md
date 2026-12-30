@@ -2,7 +2,7 @@
 
 ## Deliverables and scope
 
-Prepared from the supplied main snapshot (1f9d3dd4ed65cd8629dc435b787383d7656fb164) and the tested 104-key translation patch. This supplement adds 335 reference-prototype entries: 439 matching keys per language in total. The 21 active fixed strings in the current Next.js scaffold remain translated. Additional keys cover reference navigation, categories, view descriptions, profile labels, form options, tooltips, dynamic fragments, and messages. The interface sheet includes source locations and draft-review notes.
+Prepared from the supplied main snapshot (1f9d3dd4ed65cd8629dc435b787383d7656fb164) and the tested 104-key translation patch. The app's `messages/*.json` files now have 146 matching keys per language, including the contact form text added in PR #9. The interface sheet has 439 rows: 104 for the app and 335 used only by the reference preview. It does not include the contact form text yet. The 21 active fixed strings in the current Next.js scaffold remain translated. Additional keys cover reference navigation, categories, view descriptions, profile labels, form options, tooltips, dynamic fragments, and messages. The interface sheet includes source locations and draft-review notes.
 
 The original `prototype/` files are unchanged. `translation-preview/` is a separate, localized copy for layout and interaction review, as requested by the task. Open its `index.html` in a browser and use the visible language selector. This copy does not implement authentication, emails, real data writes, or new production map features. The original illustrative organization names and generated record values remain unchanged; visible country/category labels are localized.
 
@@ -28,7 +28,7 @@ The supplied Figma Research takeaways call for visible controls, understandable 
 
 ## Validation on 2026-12-26
 
-- 439 nonempty matching keys per language; ICU syntax and variable consistency pass.
+- 146 nonempty matching keys per language in `messages/*.json` (rechecked on 2026-12-30 after merging `main`); ICU syntax and variable consistency pass.
 - Production build, ESLint and TypeScript checks pass.
 - Four copied HTML pages checked in ES/EN/PT (12 page/language combinations), plus each available map view and selected modal/form interactions. No JavaScript page errors detected.
 - Language control checked at widths 320, 375, 768 and 1440. No page horizontal overflow detected on the initial reference states tested at those widths. This is not a complete audit of every chart or modal combination.
