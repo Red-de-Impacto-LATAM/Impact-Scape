@@ -55,6 +55,7 @@ async function request<T>(
   conn: AirtableConnection,
   path: string,
   init: RequestInit & { next?: { revalidate?: number | false } } = {},
+  maxRetries = MAX_RETRIES,
 ): Promise<T> {
   const url = `${API_URL}/${conn.baseId}/${path}`;
 
@@ -72,7 +73,7 @@ async function request<T>(
 
     // 429 = too many requests. Airtable asks us to wait 30 seconds. 5xx = Airtable is having a moment.
     const retryable = res.status === 429 || res.status >= 500;
-    if (retryable && attempt < MAX_RETRIES) {
+    if (retryable && attempt < maxRetries) {
       await sleep(res.status === 429 ? RATE_LIMIT_WAIT_MS : 1000 * 2 ** attempt);
       continue;
     }
@@ -136,6 +137,7 @@ export async function createRecords<F extends Record<string, unknown>>(
   conn: AirtableConnection,
   table: string,
   rows: F[],
+  options?: { maxRetries?: number; signal?: AbortSignal },
 ): Promise<AirtableRecord<F>[]> {
   if (rows.length === 0) return [];
   if (rows.length > 10) throw new Error("Airtable accepts at most 10 records per create call.");
@@ -143,9 +145,11 @@ export async function createRecords<F extends Record<string, unknown>>(
   const body = await request<{ records: AirtableRecord<F>[] }>(conn, tablePath(table), {
     method: "POST",
     cache: "no-store",
+    redirect: "error",
+    signal: options?.signal,
     // typecast stays off: a typo in a select value should fail loudly, not add a new option to RIL's base.
     body: JSON.stringify({ records: rows.map((fields) => ({ fields })), typecast: false }),
-  });
+  }, options?.maxRetries);
   return body.records;
 }
 

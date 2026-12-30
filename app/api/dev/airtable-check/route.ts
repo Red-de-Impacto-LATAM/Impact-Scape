@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
-import { AirtableError, createConnectionRequest, findMemberOrgByEmail, getOrgs } from "@/lib/airtable";
+import { AirtableError, createDiagnosticConnectionRequest, findMemberOrgByEmail, getOrgs } from "@/lib/airtable";
 import { listRecords } from "@/lib/airtable/client";
-import { requestsConnection, requestsTable } from "@/lib/airtable/env";
+import { MissingAirtableSettingError, requestsConnection, requestsTable } from "@/lib/airtable/env";
+import { isLoopbackDevelopmentHost } from "@/lib/connection-request-test";
 
 // DEVELOPMENT ONLY: checks that the Airtable tokens and field names work.
 // Returns 404 in production, so it never exists on the live site.
 //   GET  /api/dev/airtable-check                    -> reads both bases (no writes)
 //   GET  /api/dev/airtable-check?email=a@b.org      -> also tests the member email lookup
-//   POST /api/dev/airtable-check                    -> writes ONE test request (only if AIRTABLE_ALLOW_TEST_WRITES=true)
+//   POST /api/dev/airtable-check                    -> writes a sample request from loopback if explicitly enabled
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -16,9 +17,14 @@ function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
 }
 
+const diagnosticTypes = new Set(["AUTHENTICATION_REQUIRED", "INVALID_PERMISSIONS_OR_MODEL_NOT_FOUND", "UNKNOWN_FIELD_NAME"]);
+
 function describe(error: unknown) {
-  if (error instanceof AirtableError) return { ok: false, status: error.status, type: error.type, message: error.message };
-  return { ok: false, message: error instanceof Error ? error.message : String(error) };
+  if (error instanceof AirtableError) {
+    return { ok: false, status: error.status, type: diagnosticTypes.has(error.type) ? error.type : "AIRTABLE_ERROR" };
+  }
+  if (error instanceof MissingAirtableSettingError) return { ok: false, message: error.message };
+  return { ok: false, message: "Airtable connection failed." };
 }
 
 export async function GET(request: Request) {
@@ -60,8 +66,10 @@ export async function GET(request: Request) {
   return json(result);
 }
 
-export async function POST() {
-  if (isProduction) return new NextResponse(null, { status: 404 });
+export async function POST(request: Request) {
+  const host = request.headers.get("host");
+  if (!isLoopbackDevelopmentHost(host)) return new NextResponse(null, { status: 404 });
+  if (request.headers.get("origin") !== "http://" + host) return new NextResponse(null, { status: 403 });
   if (process.env.AIRTABLE_ALLOW_TEST_WRITES !== "true") {
     return json(
       { ok: false, message: "Test writes are off. Point AIRTABLE_REQUESTS_* at YOUR test base, then set AIRTABLE_ALLOW_TEST_WRITES=true in .env." },
@@ -70,7 +78,7 @@ export async function POST() {
   }
 
   try {
-    const id = await createConnectionRequest({
+    const id = await createDiagnosticConnectionRequest({
       requesterName: "Test Person",
       requesterEmail: "test@example.com",
       requesterOrg: { id: "recTESTTESTTEST01", name: "Test Org A" },
@@ -78,8 +86,9 @@ export async function POST() {
       message: "Test connection request from /api/dev/airtable-check. Safe to delete.",
       language: "en",
     });
+    if (!id) return json({ ok: false, message: "Test write blocked. Check the local test destination and protected base list in .env.local." }, 503);
     return json({ ok: true, createdRecordId: id, table: requestsTable() });
   } catch (error) {
-    return json(describe(error));
+    return json(describe(error), 502);
   }
 }

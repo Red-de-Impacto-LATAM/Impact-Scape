@@ -99,16 +99,20 @@ export async function getMemberOrgs(): Promise<Org[]> {
 
 /** One org by record ID, or null. Uses the cached getOrgs() list, so it only sees public fields and the chosen view. */
 export async function getOrgById(id: string): Promise<Org | null> {
-  if (!/^rec[a-zA-Z0-9]{14}$/.test(id)) return null;
+  if (!isOrganizationId(id)) return null;
   return (await getOrgs()).find((org) => org.id === id) ?? null;
 }
 
+export function isOrganizationId(id: string) {
+  return /^rec[a-zA-Z0-9]{14}$/.test(id);
+}
+
 /**
- * For sign-in: finds the MEMBER org that has this email among its contacts.
+ * Finds the member org that has this email among its contacts. A verified session can restrict the lookup to its org ID.
  * Returns only the org's id and name, never the emails. Not cached, so a member
  * RIL just added (or removed) is seen right away.
  */
-export async function findMemberOrgByEmail(email: string): Promise<{ id: string; name: string } | null> {
+export async function findMemberOrgByEmail(email: string, organizationId?: string): Promise<{ id: string; name: string } | null> {
   const wanted = email.trim().toLowerCase();
   if (!wanted.includes("@")) return null;
 
@@ -122,7 +126,7 @@ export async function findMemberOrgByEmail(email: string): Promise<{ id: string;
 
   // ...then we check for an exact match, so "ana@x.org" doesn't match "juliana@x.org".
   const match = records.find((record) =>
-    asList(record.fields[emailField]).some((value) =>
+    (!organizationId || record.id === organizationId) && asList(record.fields[emailField]).some((value) =>
       value.split(/[,;\s]+/).some((part) => part.toLowerCase() === wanted),
     ),
   );

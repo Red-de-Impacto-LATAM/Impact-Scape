@@ -5,10 +5,16 @@ import type { AirtableConnection } from "./client";
 // Tokens never leave the server: this file imports "server-only", so using it in a client
 // component fails the build.
 
+export class MissingAirtableSettingError extends Error {
+  constructor(name: string) {
+    super(`Missing ${name}. Copy .env.example to .env and fill it in (ask in Slack).`);
+  }
+}
+
 function required(name: string): string {
   const value = process.env[name];
   if (!value) {
-    throw new Error(`Missing ${name}. Copy .env.example to .env and fill it in (ask in Slack).`);
+    throw new MissingAirtableSettingError(name);
   }
   return value;
 }
@@ -31,7 +37,7 @@ export function mappingView(): string | undefined {
   return process.env.AIRTABLE_MAPPING_VIEW || undefined;
 }
 
-/** Requests base (member connection requests). Read and write. */
+/** Requests base for reads from the local Airtable diagnostic. */
 export function requestsConnection(): AirtableConnection {
   return {
     baseId: required("AIRTABLE_REQUESTS_BASE_ID"),
@@ -42,6 +48,43 @@ export function requestsConnection(): AirtableConnection {
 /** Name or ID of the table connection requests are written to. Defaults to the template's "Tasks". */
 export function requestsTable(): string {
   return process.env.AIRTABLE_REQUESTS_TABLE || "Tasks";
+}
+
+const baseIdPattern = /^app[a-zA-Z0-9]{14}$/;
+
+function localWriteConnection(baseIdSetting: string | undefined, tokenSetting: string | undefined): AirtableConnection | null {
+  const baseId = baseIdSetting?.trim();
+  const token = tokenSetting?.trim();
+  const protectedIds = process.env.AIRTABLE_PROTECTED_RIL_BASE_IDS?.split(",").map((id) => id.trim());
+  if (!baseId || !baseIdPattern.test(baseId) || !token || !/^[!-~]+$/.test(token) ||
+      !protectedIds?.length || protectedIds.some((id) => !baseIdPattern.test(id))) {
+    return null;
+  }
+
+  // Protect known project destinations even if they are missing from the separately maintained list.
+  const projectBaseIds = [...protectedIds, process.env.AIRTABLE_MAPPING_BASE_ID, process.env.AIRTABLE_CONNECTION_REQUESTS_BASE_ID];
+  if (projectBaseIds.some((id) => id?.trim().toLowerCase() === baseId.toLowerCase())) return null;
+  return { baseId, token };
+}
+
+/** Dedicated local form test destination. */
+export function testRequestsDestination() {
+  if (process.env.NODE_ENV !== "development" || process.env.CONNECTION_REQUEST_TEST_ENABLED !== "true") return null;
+  const table = process.env.AIRTABLE_CONNECTION_TEST_TABLE_ID?.trim();
+  if (!table || !/^tbl[a-zA-Z0-9]{14}$/.test(table)) return null;
+
+  const connection = localWriteConnection(process.env.AIRTABLE_CONNECTION_TEST_BASE_ID, process.env.AIRTABLE_CONNECTION_TEST_TOKEN);
+  return connection ? { connection, table } : null;
+}
+
+/** Sample Tasks table used by the diagnostic write check. */
+export function diagnosticWriteDestination() {
+  if (process.env.NODE_ENV !== "development" || process.env.AIRTABLE_ALLOW_TEST_WRITES !== "true") return null;
+  const table = requestsTable().trim();
+  if (!table || table === "." || table === "..") return null;
+
+  const connection = localWriteConnection(process.env.AIRTABLE_REQUESTS_BASE_ID, process.env.AIRTABLE_REQUESTS_TOKEN);
+  return connection ? { connection, table } : null;
 }
 
 /**
@@ -58,14 +101,22 @@ function airtableId(name: string, prefix: "app" | "tbl"): string {
 }
 
 /**
- * Contact form submissions go to the requests base, with the same base ID and token as connection
- * requests (read AND write). It is not a third connection: only the table differs.
+ * Contact uses the requests settings shared with the diagnostic. Development writes require
+ * explicit opt-in and use the same protected-base check as the other local writers.
  */
 export function contactConnection(): AirtableConnection {
-  return {
-    baseId: airtableId("AIRTABLE_REQUESTS_BASE_ID", "app"),
-    token: required("AIRTABLE_REQUESTS_TOKEN"),
-  };
+  const production = process.env.NODE_ENV === "production";
+  if (!production && (process.env.NODE_ENV !== "development" || process.env.AIRTABLE_ALLOW_TEST_WRITES !== "true")) {
+    throw new Error("Contact test writes are off. Configure your test base and enable AIRTABLE_ALLOW_TEST_WRITES in development.");
+  }
+
+  const baseId = airtableId("AIRTABLE_REQUESTS_BASE_ID", "app");
+  const token = required("AIRTABLE_REQUESTS_TOKEN");
+  if (production) return { baseId, token };
+
+  const connection = localWriteConnection(baseId, token);
+  if (!connection) throw new Error("Contact test write blocked. Check the test destination and protected base list.");
+  return connection;
 }
 
 /** ID of the table in the requests base that contact submissions are written to (tblXXXXXXXXXXXXXX). */

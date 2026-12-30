@@ -52,6 +52,7 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 | `npm run build` | Production build (run before opening a PR) |
 | `npm run lint` | Checks code style |
 | `npm run typecheck` | Checks TypeScript types |
+| `npm test` | Checks the connection request flow with mocked Airtable responses |
 
 ## Where things go
 
@@ -84,7 +85,7 @@ The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) s
 
 Use a token with `data.records:write` on that base only. In `.env`, set `AIRTABLE_REQUESTS_BASE_ID` (`app…`), `AIRTABLE_REQUESTS_TOKEN` and `AIRTABLE_REQUESTS_CONTACT_TABLE` (the table's `tbl…` ID). Both IDs are in the Airtable URL, `airtable.com/appXXXX/tblXXXX/...`; the code finds them even if you paste more of the URL. Going live is an `.env` change only: put RIL's values in those three variables.
 
-**Test writes.** While developing (`npm run dev`), the form only writes to Airtable when `AIRTABLE_ALLOW_TEST_WRITES=true`, and only when `AIRTABLE_REQUESTS_*` point at a test base of your own, never RIL's. A production build always writes. To see the error message without sending, add `?simulate=fail` to the page URL (development only).
+**Test writes.** In development, set `AIRTABLE_ALLOW_TEST_WRITES=true` only with your own test base and a complete [protected base list](#protect-rils-airtable-bases-during-local-testing). To see the error message without sending, add `?simulate=fail` to the page URL in development.
 
 **Email.** Uses [Resend](https://resend.com). Fill `RESEND_API_KEY`, `EMAIL_FROM` and `RIL_NOTIFY_EMAIL`. While testing, use `onboarding@resend.dev` as sender and your own Resend account email as recipient. For RIL's address, RIL must verify its domain in Resend (DNS records).
 
@@ -94,7 +95,7 @@ Use a token with `data.records:write` on that base only. In `.env`, set `AIRTABL
 - One GitHub issue per task. Write `Closes #<issue>` in the PR so it closes the issue.
 - Fixed text goes in `messages/*.json`, never straight into a component.
 - Tokens only go in `.env` (never committed) and in the hosting settings. Never in code, issues, PRs or Slack channels.
-- There are two Airtable tokens: one for the mapping base (orgs) and one for the requests base (connection requests and contact form submissions). Both can write, so only server code may use them, and only the code that creates records (`requests.ts` and `contact.ts`) should call write functions. The contact form reuses the requests connection and only adds a table setting (see "Contact form setup").
+- Use separate server-only tokens for mapping reads, local test writes, and production connection requests. Limit each token to the base and access it needs. Contact submissions use the `AIRTABLE_REQUESTS_*` credentials and their own table setting.
 
 ## Airtable connection (`lib/airtable/`)
 
@@ -105,7 +106,8 @@ All Airtable code lives in `lib/airtable/`. Features (login, org pages, connecti
 | `index.ts` | The only import you need: `import { getOrgs } from "@/lib/airtable"` |
 | `fields.ts` | The Spanish Airtable column names, in one place. If RIL renames a column, change it here only |
 | `orgs.ts` | Reads orgs from the mapping base and turns each record into a clean `Org` object |
-| `requests.ts` | Writes member connection requests to the requests base |
+| `requests.ts` | Writes to the local form test table and the local diagnostic table |
+| `production-requests.ts` | Writes to the configured production table from the server |
 | `contact.ts` | Writes "Contact us" form submissions to the contact table (see "Contact form setup") |
 | `client.ts` | Low-level calls to the Airtable API (pages, retries, errors). Don't import it from features |
 | `env.ts` | Reads the tokens and base IDs from `.env` and says which one is missing |
@@ -118,7 +120,7 @@ All Airtable code lives in `lib/airtable/`. Features (login, org pages, connecti
 | `getMemberOrgs()` | orgs where Miembro = Sí | Uses the same cache |
 | `getOrgById(id)` | one `Org`, or `null` | `id` is the Airtable record ID (`rec...`), used in `/orgs/[id]` |
 | `findMemberOrgByEmail(email)` | `{ id, name }` of the member org, or `null` | For sign-in. Ignores upper/lower case. Not cached. Never returns the emails |
-| `createConnectionRequest({...})` | the new record ID | Writes one row to the Tasks table (Task, Description, Status = To do) |
+| `createProductionConnectionRequest({...})` | the new record ID, or `null` for incomplete configuration | Writes one row using the configured fields and values |
 | `createContactRecord({...})` | the new record ID | Writes one "Contact us" row (Name, Email, Organization, Section, Description, Language, Source) |
 
 Example in a server component:
@@ -140,7 +142,39 @@ export default async function Page() {
 - **Use a view:** set `AIRTABLE_MAPPING_VIEW` to the view RIL publishes (name or `viw...` ID). Only orgs in that view are read, so RIL controls what's published from Airtable without a deploy. Without it, every row of the table is read (including incomplete sign-ups).
 - **Read-only token:** if `AIRTABLE_MAPPING_READ_TOKEN` is set, every read uses it, so a bug in read code can't change RIL's data.
 - **Wrong column name?** Airtable answers `422 UNKNOWN_FIELD_NAME`. Fix the name in `fields.ts`.
-- **Writes:** test writes only go to a test base of your own, never to RIL's bases. Which table and columns RIL wants for connection requests is still to be confirmed. Contact form submissions follow the same rule: until RIL confirms its table, `AIRTABLE_REQUESTS_*` must point at your test base.
+- **Writes:** local Airtable writes require a valid list of protected RIL base IDs. Use a token scoped to your own test base. The production connection request table and field mappings still need confirmation.
+
+### Protect RIL's Airtable bases during local testing
+
+Get the complete, current list of RIL base IDs from the project team through a private channel. In `.env.local`, set `AIRTABLE_PROTECTED_RIL_BASE_IDS` to those base IDs separated by commas. Use the full `app…` IDs without a trailing comma. Keep the list and credentials in your private environment file.
+
+The member request form, Airtable diagnostic, and Contact Us form block local Airtable writes to every base in that list and any base set as `AIRTABLE_MAPPING_BASE_ID` or `AIRTABLE_CONNECTION_REQUESTS_BASE_ID`. A missing, empty, or malformed list blocks all local Airtable writes. Keep local writes disabled if the project team cannot confirm the complete list. You can still run `npm test` with mocked Airtable responses.
+
+### Test the member connection form locally
+
+1. In a base you control, set up `Connection Requests (Test)` using `TEST_REQUEST_FIELDS` in [the Airtable fields file](lib/airtable/fields.ts). Use a checkbox for consent and add **Pending** as a status option. If you use select fields for reason, meeting time, or language, use the exact [English form labels](messages/en.json) and language values from the fields file. Create a personal access token with `data.records:write` scoped only to this test base. [Airtable token setup](https://support.airtable.com/articles/9934989703-creating-personal-access-tokens)
+2. In your private `.env.local`, set `AIRTABLE_CONNECTION_TEST_BASE_ID` to your `app…` ID, `AIRTABLE_CONNECTION_TEST_TABLE_ID` to your `tbl…` ID, and `AIRTABLE_CONNECTION_TEST_TOKEN` to that test token. Set `AIRTABLE_PROTECTED_RIL_BASE_IDS` as described above. [Finding Airtable IDs](https://support.airtable.com/articles/4688931572-Finding-Airtable-IDs)
+3. Set `CONNECTION_REQUEST_TEST_REQUESTER_ORG` and `CONNECTION_REQUEST_TEST_TARGET_ORG` to two different test organization names. Set `CONNECTION_REQUEST_TEST_ENABLED=true`.
+4. Start the server with `npm run dev -- --hostname 127.0.0.1`. Open `http://127.0.0.1:3000/en/orgs/connection-request-test` and send a request using sample contact details. A successful request appears in Airtable with status **Pending**. Airtable fills in **Request ID** and **Submitted At** automatically if you configure those fields in your test table.
+
+The test server remembers a submission for 10 minutes after a confirmed or uncertain save. This prevents a repeat of the same submission on the running server. If the form cannot confirm a save, check Airtable before starting another request.
+
+The loopback test gets both organization names from local settings. `npm test` uses fake credentials and mocked Airtable responses, so it can run without any Airtable setup.
+
+### Production member connection requests
+
+Production submissions are disabled. As reviewed at `426b6d9`, `feature/email-login` contains a sign-in preview. The production route denies submissions until it has a server-side session verifier. Keep `CONNECTION_REQUESTS_ENABLED=false` until login, duplicate protection, and RIL's configuration are ready.
+
+The verifier must return the verified account email and the organization ID bound to that account. The submission route checks the current Airtable membership for that exact email and organization. It resolves the target by ID from the mapping directory and rejects requests to the member's own organization. The form email is used as contact information. The route also checks the browser origin against `CONNECTION_REQUESTS_ORIGIN`.
+
+Set the production base, table, and scoped write token with `AIRTABLE_CONNECTION_REQUESTS_BASE_ID`, `AIRTABLE_CONNECTION_REQUESTS_TABLE`, and `AIRTABLE_CONNECTION_REQUESTS_TOKEN` in the hosting environment. Put the full public site origin, with no path or trailing slash, in `CONNECTION_REQUESTS_ORIGIN`.
+
+- `AIRTABLE_CONNECTION_REQUESTS_FIELDS` is a single-line JSON object. Each value is an Airtable field ID or exact name. The keys are `requesterOrganization`, `targetOrganization`, `requesterName`, `email`, `phone`, `reason`, `meetingTime`, `details`, `consent`, and `language`. `status` and `submissionId` are optional mappings. A blank phone number is omitted from the row.
+- `AIRTABLE_CONNECTION_REQUESTS_VALUES` is a single-line JSON object. `requesterOrganization` and `targetOrganization` each specify `name` for name text, `recordId` for ID text, or `linkedRecord` when the mapping record IDs are valid in the linked table. If the linked table uses different IDs, an organization-to-record lookup is needed. The `reason` object maps `partnership`, `funding`, `research`, `services`, and `other` to their exact Airtable values. The `meetingTime` object maps `nextMonth`, `nextThreeMonths`, and `noRush`. The `language` object maps `es`, `en`, and `pt`. If `status` is mapped to a field, include its initial value here too.
+
+**Duplicate protection before launch.** The 10-minute local cache only covers a single running process. A production retry may hit another instance or arrive after a restart. Use shared persistent storage to claim a submission ID atomically, scoped to the verified member, and save the outcome and Airtable record ID. Replay the saved outcome when the same request is retried and reject reuse of the same ID with different content. A timeout can happen after Airtable saves a row. Keep that outcome pending for reconciliation and agree with RIL on a searchable submission ID or another way to match the row before any retry. The writer sends each create call once.
+
+**Confirm with Mikael (Develop for Good project team).** Ask for the production base and table IDs, exact writable fields and types, allowed option values and initial status, and any fields Airtable fills automatically. Confirm how to match organization records if the requests table uses linked fields, how login binds accounts with access to multiple organizations, and who can receive requests. Agree on the duplicate storage and reconciliation process. Have the scoped token installed through the hosting secret settings.
 
 ### Test it locally (Windows PowerShell)
 
@@ -197,13 +231,13 @@ Invoke-RestMethod "http://localhost:3000/api/dev/airtable-check?email=someone@ex
 
 1. Create a base with a table called `Tasks` and these columns: `Task` (single line text, the first column), `Description` (long text), `Status` (single select with an option `To do`).
 2. Create a personal access token at https://airtable.com/create/tokens with the scopes `data.records:read` and `data.records:write`, and give it access to this test base only.
-3. In `.env`, set `AIRTABLE_REQUESTS_BASE_ID` to your test base ID (starts with `app`, it's in the base URL), `AIRTABLE_REQUESTS_TOKEN` to your new token, and `AIRTABLE_ALLOW_TEST_WRITES=true`.
-4. Stop the app with `Ctrl+C` and run `npm run dev` again, so it reads the new values.
+3. In your private `.env.local`, set `AIRTABLE_REQUESTS_BASE_ID` to your test base ID, `AIRTABLE_REQUESTS_TOKEN` to your new test token, and `AIRTABLE_ALLOW_TEST_WRITES=true`. Set `AIRTABLE_PROTECTED_RIL_BASE_IDS` as described above.
+4. Stop the app with `Ctrl+C` and run `npm run dev -- --hostname 127.0.0.1` so it reads the new values and only accepts local connections.
 
 **5. Check the write:**
 
 ```powershell
-Invoke-RestMethod -Method Post http://localhost:3000/api/dev/airtable-check | ConvertTo-Json -Depth 5
+Invoke-RestMethod -Method Post http://127.0.0.1:3000/api/dev/airtable-check -Headers @{ Origin = 'http://127.0.0.1:3000' } | ConvertTo-Json -Depth 5
 ```
 
 You should see `"ok": true` and a `createdRecordId`, and a new row "Connection: Test Org A → Test Org B" in your test table. Delete it afterwards.
@@ -220,4 +254,4 @@ The check page `/api/dev/airtable-check` only works with `npm run dev`. In a pro
 
 ## License
 
-Impact Scape is open source under the [MIT License](LICENSE). 
+Impact Scape is open source under the [MIT License](LICENSE).
