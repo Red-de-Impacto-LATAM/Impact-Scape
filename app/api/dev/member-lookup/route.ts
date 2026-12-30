@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { normalizeEmail } from "@/lib/auth/service";
 import { memberRepository } from "@/lib/auth/members";
 import { config } from "@/lib/config";
+import { findOrgByEmail } from "@/lib/airtable";
 
 export async function GET(request: Request) {
   if (process.env.NODE_ENV === "production") return new NextResponse(null, { status: 404 });
@@ -9,6 +10,10 @@ export async function GET(request: Request) {
   if (!email) return NextResponse.json({ ok: false, message: "Provide a valid email query parameter." }, { status: 400 });
 
   try {
+    if (config.auth.provider === "airtable") {
+      const record = await findOrgByEmail(email);
+      return NextResponse.json({ ok: true, provider: config.auth.provider, found: Boolean(record), isMember: record?.isMember === true });
+    }
     const member = await memberRepository().findByEmail(email);
     return NextResponse.json({ ok: true, provider: config.auth.provider, found: Boolean(member), isMember: member?.isMember === true });
   } catch {
