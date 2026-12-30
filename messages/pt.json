@@ -7,7 +7,8 @@
     "brand": "Red de Impacto LATAM",
     "map": "Mapeamento",
     "signIn": "Entrar",
-    "language": "Idioma"
+    "language": "Idioma",
+    "languageChanging": "Alterando idioma…"
   },
   "Home": {
     "title": "Mapeamento do ecossistema",
@@ -16,19 +17,52 @@
   },
   "Orgs": {
     "title": "Organizações",
-    "placeholder": "As visualizações do mapa ficarão aqui."
+    "placeholder": "As visualizações do mapa ficarão aqui.",
+    "search": "Buscar organizações",
+    "country": "País",
+    "allCountries": "Todos os países",
+    "sdg": "Objetivo de Desenvolvimento Sustentável",
+    "allSdgs": "Todos os ODS",
+    "role": "Papel",
+    "allRoles": "Todos os papéis",
+    "clearFilters": "Limpar todos os filtros",
+    "noResults": "Nenhuma organização corresponde a estes filtros.",
+    "loadError": "Não foi possível carregar as organizações. Tente novamente.",
+    "results": "{count, plural, one {# organização} other {# organizações}}"
   },
   "OrgProfile": {
     "title": "Perfil da organização",
-    "placeholder": "Os detalhes da organização {id} ficarão aqui."
+    "placeholder": "Os detalhes da organização {id} ficarão aqui.",
+    "website": "Site",
+    "similar": "Organizações semelhantes",
+    "contact": "Solicitar uma conexão",
+    "locked": "Entre como membro para solicitar uma conexão.",
+    "notFound": "Organização não encontrada."
   },
   "Login": {
     "title": "Entrar como membro",
-    "placeholder": "O login por e-mail ficará aqui."
+    "placeholder": "O login por e-mail ficará aqui.",
+    "choose": "Escolha como continuar",
+    "memberIntro": "Use o e-mail da sua organização membro para acessar o painel de membros.",
+    "email": "E-mail da organização",
+    "guest": "Continuar como visitante",
+    "guestIntro": "Explore o mapa do ecossistema sem uma conta.",
+    "notMember": "Ainda não é membro?",
+    "join": "Faça parte da nossa rede",
+    "joinIntro": "Faça parte da rede da Red de Impacto e adicione sua organização ao mapa.",
+    "contact": "Entre em contato",
+    "invalidEmail": "Insira um endereço de e-mail válido.",
+    "sendLink": "Enviar link de acesso",
+    "checkEmail": "Confira seu e-mail para encontrar o link de acesso.",
+    "emailNotRecognized": "Não foi possível confirmar sua associação. Tente outro e-mail ou entre em contato com a RIL.",
+    "signOut": "Sair"
   },
   "Members": {
     "title": "Área de membros",
-    "placeholder": "O painel do Power BI ficará aqui."
+    "placeholder": "O painel do Power BI ficará aqui.",
+    "dashboard": "Painel de membros",
+    "ecosystem": "Mapa do ecossistema",
+    "locked": "Este painel está disponível para membros da RIL."
   },
   "Contact": {
     "bannerTitle": "Quer investir ou usar nossos serviços?",
@@ -79,5 +113,66 @@
     "airtableText": "Cada mensagem vira uma nova linha na tabela do Airtable da RIL.",
     "emailTitle": "Versão B: envia um e-mail",
     "emailText": "Cada mensagem chega à caixa de entrada da RIL. Ao responder, responde-se a quem escreveu."
+  },
+  "Common": {
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "backToMap": "Voltar ao mapa",
+    "backToMapeo": "Voltar ao Mapeo",
+    "submit": "Enviar solicitação",
+    "loading": "Carregando…",
+    "retry": "Tentar novamente",
+    "selectOne": "Selecione uma opção",
+    "optional": "Opcional",
+    "required": "Obrigatório"
+  },
+  "Views": {
+    "landscape": "Panorama por papel",
+    "map": "Mapa geográfico",
+    "offering": "Por oferta",
+    "lifecycle": "Cobertura do ciclo de vida",
+    "sdg": "ODS × papel",
+    "belongs": "Instituição à qual pertence",
+    "list": "Visualização em lista"
+  },
+  "Forms": {
+    "name": "Seu nome",
+    "fullName": "Nome completo",
+    "organization": "Organização",
+    "organizationName": "Nome da organização",
+    "email": "E-mail",
+    "phone": "Telefone / WhatsApp (opcional)",
+    "need": "Do que você precisa?",
+    "message": "Conte-nos mais",
+    "connectionTitle": "Solicitar uma conexão",
+    "connectionIntro": "Sua solicitação será enviada à RIL. A equipe entrará em contato com a organização para fazer a apresentação.",
+    "targetOrganization": "Organização com a qual deseja entrar em contato",
+    "reason": "Motivo da conexão",
+    "partnership": "Explorar uma parceria",
+    "funding": "Financiamento ou investimento",
+    "knowledge": "Compartilhar conhecimentos ou pesquisas",
+    "service": "Oferecer ou solicitar um serviço",
+    "other": "Outro",
+    "when": "Quando gostaria de se reunir?",
+    "month": "No próximo mês",
+    "threeMonths": "Nos próximos 3 meses",
+    "noRush": "Sem urgência",
+    "consent": "Entendo que a RIL compartilhará esta solicitação com {organization}.",
+    "dataTitle": "Solicitar mais dados",
+    "fullDataset": "Conjunto completo de dados do ecossistema",
+    "customReport": "Relatório personalizado",
+    "specificData": "Dados de um país ou setor específico",
+    "investment": "Oportunidades de investimento",
+    "rilServices": "Usar os serviços da RIL",
+    "messagePlaceholder": "O que gostaria de saber e como usará essas informações?",
+    "sent": "Solicitação enviada",
+    "confirmation": "Obrigado. A RIL analisará sua solicitação e entrará em contato por e-mail.",
+    "error": "Não foi possível enviar sua solicitação. Tente novamente.",
+    "requiredError": "Preencha todos os campos obrigatórios."
+  },
+  "Languages": {
+    "es": "Español",
+    "en": "English",
+    "pt": "Português"
   }
 }
