@@ -4,6 +4,8 @@ A multilingual (Spanish, English, Portuguese), open-source web app that maps the
 
 **Status:** planning and design. This README describes the plan, not finished features.
 
+**Live site:** https://impact-scape.vercel.app (deploys automatically from `main`). Every pull request also gets its own preview link from Vercel, shown in the PR's checks and in a comment from the Vercel bot.
+
 ## What we're building
 
 - **Ecosystem map views** with filters such as country, SDG and role
