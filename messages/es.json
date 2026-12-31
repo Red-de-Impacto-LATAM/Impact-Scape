@@ -149,7 +149,14 @@
     "sentTitle": "Solicitud enviada",
     "sentText": "Gracias. RIL revisará tu mensaje y te responderá.",
     "errorSend": "No pudimos enviar tu mensaje. Inténtalo de nuevo en un momento.",
-    "errorInvalid": "Faltan campos o alguno no es válido. Revísalos e inténtalo de nuevo."
+    "errorInvalid": "Faltan campos o alguno no es válido. Revísalos e inténtalo de nuevo.",
+    "fieldErrors": {
+      "required": "Este campo es obligatorio.",
+      "nameInvalid": "Escribe tu nombre real (al menos 2 caracteres, con letras).",
+      "emailInvalid": "Escribe un correo válido, como nombre@organizacion.org.",
+      "tooLong": "Es demasiado largo. Acórtalo, por favor.",
+      "needRequired": "Elige qué necesitas."
+    }
   },
   "ContactEmail": {
     "heading": "Nueva solicitud de contacto",

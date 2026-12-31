@@ -149,7 +149,14 @@
     "sentTitle": "Request sent",
     "sentText": "Thank you. RIL will review your message and get back to you.",
     "errorSend": "We couldn't send your message. Please try again in a moment.",
-    "errorInvalid": "Some fields are missing or not valid. Please check them and try again."
+    "errorInvalid": "Some fields are missing or not valid. Please check them and try again.",
+    "fieldErrors": {
+      "required": "This field is required.",
+      "nameInvalid": "Enter your real name (at least 2 characters, with letters).",
+      "emailInvalid": "Enter a valid email, like name@organization.org.",
+      "tooLong": "This is too long. Please shorten it.",
+      "needRequired": "Choose what you need."
+    }
   },
   "ContactEmail": {
     "heading": "New contact request",
