@@ -159,13 +159,45 @@ export default async function OrgsPage({
                   />
                   {panel.role || t("title")}
                 </h2>
-                <span>{panel.organizations.length}</span>
+                
+                <div className={styles.panelActions}>
+                  <span>{panel.organizations.length}</span>
+                  {!selectedRole && panel.role && (
+                    <Link
+                      href={{
+                        pathname: "/orgs",
+                        query: { ...(search ? { q: search } : {}), role: panel.role },
+                      }}
+                      aria-label={t("viewRole", { role: panel.role })}
+                    >
+                      {t("viewAll")}
+                    </Link>
+                  )}
+                </div>
               </div>
 
               <div className={styles.organizations}>
-                {panel.organizations.map((org) => (
-                  <OrganizationCard key={org.id} organization={org} />
-                ))}
+                
+                {panel.organizations
+                  .slice(0, selectedRole || !panel.role ? undefined : 8)
+                  .map((org) => (
+                    <OrganizationCard key={org.id} organization={org} />
+                  ))}
+                {!selectedRole && panel.role && panel.organizations.length > 8 && (
+                  <Link
+                    href={{
+                      pathname: "/orgs",
+                      query: { ...(search ? { q: search } : {}), role: panel.role },
+                    }}
+                    className={styles.moreTile}
+                    aria-label={t("moreInRole", {
+                      count: panel.organizations.length - 8,
+                      role: panel.role,
+                    })}
+                  >
+                    +{panel.organizations.length - 8}
+                  </Link>
+                )}
               </div>
             </section>
           ))}

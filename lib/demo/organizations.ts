@@ -52,3 +52,18 @@ export const demoOrganizations: Org[] = groups.flatMap((group, groupIndex) =>
     isMember: false,
   }))
 );
+
+// Extra fictional records to preview panel overflow.
+const investorTemplate = demoOrganizations.find(
+  (org) => org.id === "demo-2-0"
+);
+
+if (investorTemplate) {
+  for (let index = 1; index <= 7; index++) {
+    demoOrganizations.push({
+      ...investorTemplate,
+      id: `demo-investor-extra-${index}`,
+      name: `Demo Investor ${index}`,
+    });
+  }
+}

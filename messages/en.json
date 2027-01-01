@@ -30,7 +30,10 @@
     "loadError": "We could not load the organizations. Try again.",
     "results": "{count, plural, one {# organization} other {# organizations}}",
     "landscapeTitle": "Who is in the ecosystem",
-    "landscapeDescription": "Explore organizations by role. Select an organization to open its profile."
+    "landscapeDescription": "Explore organizations by role. Select an organization to open its profile.",
+    "viewAll": "View all",
+    "viewRole": "View all organizations in {role}",
+    "moreInRole": "View {count} more organizations in {role}"
   },
   "OrgProfile": {
     "title": "Organization profile",

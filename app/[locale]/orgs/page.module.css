@@ -296,3 +296,41 @@
     flex: 1 1 100%;
   }
 }
+
+.panelActions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.panelActions > span {
+  color: var(--muted);
+}
+
+.panelActions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #470080;
+  font-weight: 700;
+}
+
+.panelActions a:hover {
+  text-decoration: underline;
+}
+
+.moreTile {
+  display: grid;
+  place-items: center;
+  min-height: 76px;
+  border-radius: 6px;
+  background: #efe6f7;
+  color: #470080;
+  font-weight: 700;
+}
+
+.moreTile:hover {
+  text-decoration: underline;
+}

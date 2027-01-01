@@ -30,7 +30,10 @@
     "loadError": "No pudimos cargar las organizaciones. Inténtalo de nuevo.",
     "results": "{count, plural, one {# organización} other {# organizaciones}}",
     "landscapeTitle": "Quiénes integran el ecosistema",
-    "landscapeDescription": "Explora las organizaciones por rol. Selecciona una organización para ver su perfil."
+    "landscapeDescription": "Explora las organizaciones por rol. Selecciona una organización para ver su perfil.",
+    "viewAll": "Ver todas",
+    "viewRole": "Ver todas las organizaciones de {role}",
+    "moreInRole": "Ver {count} organizaciones más de {role}"
   },
   "OrgProfile": {
     "title": "Perfil de la organización",
