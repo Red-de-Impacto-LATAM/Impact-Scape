@@ -1,3 +1,4 @@
+import Button from "./Button";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import styles from "./OrganizationFilters.module.css";
@@ -37,9 +38,9 @@ export default function OrganizationFilters({
 
         {selectedRole && <input type="hidden" name="role" value={selectedRole} />}
 
-        <button className={styles.button} type="submit">
+        <Button type="submit">
           {t("search")}
-        </button>
+        </Button>
 
         {(search || selectedRole) && (
           <Link href="/orgs" className={styles.clear}>
