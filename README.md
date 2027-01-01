@@ -178,6 +178,23 @@ Set the production base, table, and scoped write token with `AIRTABLE_CONNECTION
 
 **Confirm with Mikael (Develop for Good project team).** Ask for the production base and table IDs, exact writable fields and types, allowed option values and initial status, and any fields Airtable fills automatically. Confirm how to match organization records if the requests table uses linked fields, how login binds accounts with access to multiple organizations, and who can receive requests. Agree on the duplicate storage and reconciliation process. Have the scoped token installed through the hosting secret settings.
 
+## Member email sign-in (MVP)
+
+The login screen keeps the prototype's member, guest, and join choices. Member access uses a server-side `MemberRepository`; `config.auth.provider` in `lib/config.ts` honors `AUTH_MEMBER_PROVIDER=mock|airtable`, and otherwise selects Airtable when the mapping base, token, and table are configured. The mock fixtures are `member@example.org` and `guest@example.org`; any other address is unknown. Airtable login uses `findMemberOrgByEmail` and the mapping table's `E-mail (from Contactos)` and `Miembro` fields, with only the existing mapping base credentials.
+
+The local email provider writes messages to a private `.data/auth-state.json` outbox. Open `http://localhost:3000/api/dev/mailbox` while running `npm run dev` to inspect verification, RIL notification, approval, and revoke links. Mock messages are not delivered. To inspect the configured member provider without sending email, call `/api/dev/member-lookup?email=person%40example.org`; it returns only `found` and `isMember`. Set `config.auth.confirmationMode` to `"auto"` for email verification plus RIL revoke, or `"manual"` for RIL approval followed by member email verification. `config.auth.sessionDays` defaults to 14 and `config.auth.linkExpiryMinutes` defaults to 15.
+
+Local flow check:
+
+1. Start `npm run dev`, then open `/en/login`.
+2. Submit `member@example.org`; inspect the mock mailbox. Follow its verification URL to reach `/en/members`.
+3. Submit `guest@example.org` and an unknown address; neither gets a member verification email or session.
+4. Copy the verification URL, wait past `linkExpiryMinutes` (or edit the stored expiry locally), and confirm it returns to login. Used links also fail on a second click.
+5. In a separate browser profile, sign in as the mock member. Follow the RIL revoke URL, confirm revoke, then reload `/en/members`; the server redirects to login.
+6. For manual mode, set `confirmationMode` to `"manual"`, restart, submit the member fixture, use the approval URL in the mock RIL email, then follow the verification email. Restore `"auto"` afterwards.
+
+The session store is a local filesystem adapter so the zero-cost MVP can persist sessions and revocations across a local server restart. Production deployment must replace `lib/auth/store.ts` with shared durable storage before using multiple instances or ephemeral/serverless filesystems. The production Airtable provider needs the mapping credentials above. Production email delivery is not wired yet; `"resend"` intentionally reports unavailable until a transport is added. Set `RIL_NOTIFY_EMAIL` and `AUTH_PUBLIC_URL` for deployment.
+
 ### Test it locally (Windows PowerShell)
 
 **1. Set up `.env`.** Run in the repo folder:

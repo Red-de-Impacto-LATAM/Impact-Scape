@@ -9,6 +9,22 @@ export const config = {
     // "auto": member signs in right away, RIL gets an email with a revoke button.
     // "manual": RIL gets the email first and approves before the member can sign in.
     confirmationMode: "auto" as "auto" | "manual",
+    // An explicit AUTH_MEMBER_PROVIDER wins; otherwise use Airtable when configured,
+    // and keep the zero-config local mock available when credentials are absent.
+    provider: (process.env.AUTH_MEMBER_PROVIDER === "mock"
+      ? "mock"
+      : process.env.AUTH_MEMBER_PROVIDER === "airtable" || (
+        Boolean(process.env.AIRTABLE_MAPPING_BASE_ID) &&
+        Boolean(process.env.AIRTABLE_MAPPING_READ_TOKEN || process.env.AIRTABLE_MAPPING_TOKEN) &&
+        Boolean(process.env.AIRTABLE_MAPPING_TABLE)
+      ) ? "airtable" : "mock") as "mock" | "airtable",
+    emailProvider: "mock" as "mock" | "resend",
+  },
+  development: {
+    // Local-only fixture. Never use an organization/member address as a mock identity.
+    mockMemberEmails: ["member@example.org"],
+    mockNonMemberEmails: ["guest@example.org"],
+    mockRilEmail: "ril@example.org",
   },
   airtable: {
     // Field names exactly as they appear in Airtable (filled in by the Airtable backend task).

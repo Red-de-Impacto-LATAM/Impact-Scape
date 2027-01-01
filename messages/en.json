@@ -94,29 +94,53 @@
     }
   },
   "Login": {
-    "title": "Member sign-in",
+    "title": "Impact Scape",
     "placeholder": "Email sign-in goes here.",
     "choose": "Choose how to continue",
     "memberIntro": "Use your member organization email to access the member dashboard.",
     "email": "Organization email",
-    "guest": "Continue as guest",
+    "guest": "We could not grant member access with that email. You can continue as a guest.",
     "guestIntro": "Explore the ecosystem map without an account.",
     "notMember": "Not a member?",
     "join": "Join our network",
     "joinIntro": "Join the Red de Impacto network and add your organization to the map.",
     "contact": "Contact us",
     "invalidEmail": "Enter a valid email address.",
-    "sendLink": "Send sign-in link",
+    "sendLink": "Continue with email",
     "checkEmail": "Check your email for the sign-in link.",
     "emailNotRecognized": "We could not confirm your membership. Try another email or contact RIL.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "eyebrow": "Red de Impacto LATAM",
+    "intro": "Choose how you’d like to continue.",
+    "memberTitle": "Sign in as a member",
+    "memberDescription": "Use your member organization email to access the full dashboard.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@yourorganization.org",
+    "verification_sent": "If the address is eligible, a sign-in link is ready. Check the local mock mailbox during development.",
+    "approval_pending": "Your request is waiting for RIL approval. Check back after they review it.",
+    "invalid_email": "Enter a valid email address.",
+    "unavailable": "Sign-in is temporarily unavailable. Please try again.",
+    "sending": "Checking…",
+    "mailboxHelp": "Local test email?",
+    "openMailbox": "Open the mock mailbox",
+    "invalid-link": "That sign-in link is invalid, expired, or already used.",
+    "signed-out": "You have signed out.",
+    "unauthorized": "Sign in with an eligible member email to access this page.",
+    "guestTitle": "Continue as a guest",
+    "guestDescription": "Explore the ecosystem map without an account. The member dashboard stays locked.",
+    "continueGuest": "Continue as a guest",
+    "joinTitle": "Not a member?",
+    "joinDescription": "Join the Red de Impacto network and get your organization on the map.",
+    "joinAction": "Join our network",
+    "backHome": "Back to the home page"
   },
   "Members": {
     "title": "Member view",
     "placeholder": "The Power BI dashboard goes here.",
     "dashboard": "Member dashboard",
     "ecosystem": "Ecosystem map",
-    "locked": "This dashboard is available to RIL members."
+    "locked": "This dashboard is available to RIL members.",
+    "signOut": "Sign out"
   },
   "Contact": {
     "bannerTitle": "Looking to invest or use our services?",
@@ -228,5 +252,29 @@
     "es": "Español",
     "en": "English",
     "pt": "Português"
+  },
+  "AuthActions": {
+    "approvalTitle": "Member access request",
+    "approvalPrompt": "Approve this member's Impact Scape sign-in request?",
+    "approvalApprove": "Approve and send sign-in link",
+    "approvalDeny": "Deny request",
+    "approvalApproved": "Approved. A sign-in email was queued.",
+    "approvalDenied": "Request denied.",
+    "approvalExpired": "This approval link is invalid or expired.",
+    "revokeTitle": "Revoke Impact Scape access",
+    "revokePrompt": "All active sessions for this sign-in will stop working.",
+    "revokeButton": "Revoke access",
+    "revokeDone": "Access revoked. Existing member sessions are now invalid.",
+    "revokeInvalid": "This revoke link is invalid or access was already revoked."
+  },
+  "AuthEmail": {
+    "memberVerificationSubject": "Your Impact Scape sign-in link",
+    "memberVerificationBody": "Use this link to sign in. It expires in {minutes} minutes and can only be used once.",
+    "approvalSubject": "Member access approval: {organization}",
+    "approvalBody": "Approve or deny the member sign-in request for {organization} ({email}).",
+    "rilSignInSubject": "Impact Scape member sign-in: {organization}",
+    "rilSignInBody": "{organization} ({email}) requested member access. Revoke this access if needed.",
+    "approvedVerificationSubject": "Your Impact Scape sign-in link",
+    "approvedVerificationBody": "RIL approved your access. Use the link within {minutes} minutes."
   }
 }

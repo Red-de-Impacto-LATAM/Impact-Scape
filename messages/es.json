@@ -94,29 +94,53 @@
     }
   },
   "Login": {
-    "title": "Iniciar sesión como miembro",
+    "title": "Impact Scape",
     "placeholder": "Aquí irá el inicio de sesión por correo.",
     "choose": "Elige cómo continuar",
     "memberIntro": "Usa el correo de tu organización miembro para acceder al tablero de miembros.",
     "email": "Correo electrónico de la organización",
-    "guest": "Continuar como visitante",
+    "guest": "No pudimos conceder acceso de miembro con ese correo. Puedes continuar como invitado.",
     "guestIntro": "Explora el mapa del ecosistema sin una cuenta.",
     "notMember": "¿No eres miembro?",
     "join": "Únete a nuestra red",
     "joinIntro": "Únete a la red de Red de Impacto y añade tu organización al mapa.",
     "contact": "Contáctanos",
     "invalidEmail": "Ingresa un correo electrónico válido.",
-    "sendLink": "Enviar enlace de acceso",
+    "sendLink": "Continuar con correo",
     "checkEmail": "Revisa tu correo para encontrar el enlace de acceso.",
     "emailNotRecognized": "No pudimos confirmar tu membresía. Prueba otro correo o contacta a RIL.",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "eyebrow": "Red de Impacto LATAM",
+    "intro": "Elige cómo quieres continuar.",
+    "memberTitle": "Ingresar como miembro",
+    "memberDescription": "Usa el correo de tu organización miembro para acceder al panel completo.",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "nombre@tuorganizacion.org",
+    "verification_sent": "Si el correo puede acceder, el enlace está listo. Revisa el buzón simulado local durante el desarrollo.",
+    "approval_pending": "Tu solicitud espera la aprobación de RIL. Vuelve después de que la revisen.",
+    "invalid_email": "Ingresa un correo electrónico válido.",
+    "unavailable": "El acceso no está disponible temporalmente. Inténtalo de nuevo.",
+    "sending": "Verificando…",
+    "mailboxHelp": "¿Correo de prueba local?",
+    "openMailbox": "Abrir el buzón simulado",
+    "invalid-link": "El enlace no es válido, venció o ya se utilizó.",
+    "signed-out": "Sesión cerrada.",
+    "unauthorized": "Inicia sesión con el correo de una organización miembro para acceder.",
+    "guestTitle": "Continuar como invitado",
+    "guestDescription": "Explora el mapa del ecosistema sin una cuenta. El panel de miembros seguirá bloqueado.",
+    "continueGuest": "Continuar como invitado",
+    "joinTitle": "¿Aún no eres miembro?",
+    "joinDescription": "Únete a la Red de Impacto e incluye tu organización en el mapa.",
+    "joinAction": "Únete a la red",
+    "backHome": "Volver al inicio"
   },
   "Members": {
     "title": "Vista de miembros",
     "placeholder": "Aquí irá el tablero de Power BI.",
     "dashboard": "Tablero de miembros",
     "ecosystem": "Mapa del ecosistema",
-    "locked": "Este tablero está disponible para miembros de RIL."
+    "locked": "Este tablero está disponible para miembros de RIL.",
+    "signOut": "Cerrar sesión"
   },
   "Contact": {
     "bannerTitle": "¿Quieres invertir o usar nuestros servicios?",
@@ -228,5 +252,29 @@
     "es": "Español",
     "en": "English",
     "pt": "Português"
+  },
+  "AuthActions": {
+    "approvalTitle": "Solicitud de acceso de miembro",
+    "approvalPrompt": "¿Apruebas esta solicitud de acceso a Impact Scape?",
+    "approvalApprove": "Aprobar y enviar enlace de acceso",
+    "approvalDeny": "Rechazar solicitud",
+    "approvalApproved": "Aprobado. Se envió el enlace de acceso por correo.",
+    "approvalDenied": "Solicitud rechazada.",
+    "approvalExpired": "Este enlace de aprobación no es válido o venció.",
+    "revokeTitle": "Revocar acceso a Impact Scape",
+    "revokePrompt": "Las sesiones activas de este acceso dejarán de funcionar.",
+    "revokeButton": "Revocar acceso",
+    "revokeDone": "Acceso revocado. Las sesiones de miembro ya no son válidas.",
+    "revokeInvalid": "El enlace de revocación no es válido o el acceso ya fue revocado."
+  },
+  "AuthEmail": {
+    "memberVerificationSubject": "Tu enlace de acceso a Impact Scape",
+    "memberVerificationBody": "Usa este enlace para iniciar sesión. Vence en {minutes} minutos y solo se puede usar una vez.",
+    "approvalSubject": "Aprobación de acceso de miembro: {organization}",
+    "approvalBody": "Aprueba o rechaza la solicitud de acceso de {organization} ({email}).",
+    "rilSignInSubject": "Acceso de miembro a Impact Scape: {organization}",
+    "rilSignInBody": "{organization} ({email}) solicitó acceso de miembro. Revoca este acceso si es necesario.",
+    "approvedVerificationSubject": "Tu enlace de acceso a Impact Scape",
+    "approvedVerificationBody": "RIL aprobó tu acceso. Usa el enlace dentro de {minutes} minutos."
   }
 }
