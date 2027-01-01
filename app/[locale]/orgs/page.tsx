@@ -1,3 +1,4 @@
+import OrganizationFilters from "@/components/OrganizationFilters";
 import OrganizationCard from "@/components/OrganizationCard";
 import EcosystemNav from "@/components/EcosystemNav";
 import { demoOrganizations } from "@/lib/demo/organizations";
@@ -87,58 +88,12 @@ export default async function OrgsPage({
         </p>
       </div>
 
-      <form className={styles.filters} method="get">
-        <div className={styles.field}>
-          <label htmlFor="organization-search">{t("search")}</label>
-          <input
-            id="organization-search"
-            name="q"
-            type="search"
-            defaultValue={search}
-            placeholder={t("search")}
-          />
-        </div>
-
-        {selectedRole && <input type="hidden" name="role" value={selectedRole} />}
-
-        <button className={styles.button} type="submit">
-          {t("search")}
-        </button>
-
-        {(search || selectedRole) && (
-          <Link href="/orgs" className={styles.clear}>
-            {t("clearFilters")}
-          </Link>
-        )}
-      </form>
-
-
-      <nav className={styles.roleFilters} aria-label={t("role")}>
-        <Link
-          href={{ pathname: "/orgs", query: search ? { q: search } : {} }}
-          className={`${styles.roleChip} ${!selectedRole ? styles.selectedChip : ""}`}
-          aria-current={!selectedRole ? "true" : undefined}
-        >
-          {t("allRoles")}
-          <span>{organizations.filter((org) =>
-            org.name.toLocaleLowerCase(locale).includes(search.toLocaleLowerCase(locale))
-          ).length}</span>
-        </Link>
-        {roles.map((role) => (
-          <Link
-            key={role}
-            href={{ pathname: "/orgs", query: { ...(search ? { q: search } : {}), role } }}
-            className={`${styles.roleChip} ${selectedRole === role ? styles.selectedChip : ""}`}
-            aria-current={selectedRole === role ? "true" : undefined}
-          >
-            {role}
-            <span>{organizations.filter((org) =>
-              org.role.includes(role) &&
-              org.name.toLocaleLowerCase(locale).includes(search.toLocaleLowerCase(locale))
-            ).length}</span>
-          </Link>
-        ))}
-      </nav>
+      <OrganizationFilters
+        search={search}
+        selectedRole={selectedRole}
+        roles={roles}
+        organizations={organizations.map(({ name, role }) => ({ name, role }))}
+      />
 
       {filtered.length === 0 ? (
         <p className={styles.empty}>{t("noResults")}</p>
