@@ -261,5 +261,13 @@
     "demoContact": "Las solicitudes de conexión no están disponibles para organizaciones ficticias.",
     "signIn": "Iniciar sesión",
     "loadError": "No pudimos cargar esta organización. Inténtalo de nuevo."
+  },
+  "Roles": {
+    "professionalServices": "Servicios profesionales",
+    "incubators": "Incubadoras y aceleradoras",
+    "investors": "Inversionistas de impacto",
+    "builders": "Constructores del ecosistema",
+    "workspaces": "Espacios de trabajo e infraestructura",
+    "research": "Investigación y conocimiento"
   }
 }

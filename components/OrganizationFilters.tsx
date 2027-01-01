@@ -1,3 +1,4 @@
+import { roleLabel } from "@/lib/ui/role-label";
 import Button from "./Button";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -20,6 +21,7 @@ export default function OrganizationFilters({
   organizations,
 }: Props) {
   const t = useTranslations("Orgs");
+  const roleText = useTranslations("Roles");
   const locale = useLocale();
 
   return (
@@ -68,7 +70,7 @@ export default function OrganizationFilters({
             className={`${styles.roleChip} ${selectedRole === role ? styles.selectedChip : ""}`}
             aria-current={selectedRole === role ? "true" : undefined}
           >
-            {role}
+            {roleLabel(role, roleText)}
             <span>{organizations.filter((org) =>
               org.role.includes(role) &&
               org.name.toLocaleLowerCase(locale).includes(search.toLocaleLowerCase(locale))

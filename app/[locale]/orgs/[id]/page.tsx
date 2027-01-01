@@ -1,3 +1,4 @@
+import { roleLabel } from "@/lib/ui/role-label";
 import OrganizationCard from "@/components/OrganizationCard";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
@@ -16,6 +17,7 @@ export default async function OrgProfilePage({
   setRequestLocale(locale);
 
   const t = await getTranslations("OrgProfile");
+  const roleText = await getTranslations("Roles");
   const common = await getTranslations("Common");
   const labels = await getTranslations("ProfileDetails");
   const demo = await getTranslations("Demo");
@@ -83,7 +85,7 @@ export default async function OrgProfilePage({
 
   const rows = [
     { label: labels("countries"), values: countries, color: styles.yellow },
-    { label: labels("roles"), values: org.role, color: styles.purple },
+    { label: labels("roles"), values: org.role.map((role) => roleLabel(role, roleText)), color: styles.purple },
     { label: labels("categories"), values: org.category, color: styles.pink },
     { label: labels("audience"), values: org.audience, color: styles.blue },
     {
@@ -121,7 +123,7 @@ export default async function OrgProfilePage({
             <div className={styles.tags}>
               {org.role.map((role) => (
                 <span key={role} className={`${styles.tag} ${styles.purple}`}>
-                  {role}
+                  {roleLabel(role, roleText)}
                 </span>
               ))}
             </div>
@@ -162,7 +164,7 @@ export default async function OrgProfilePage({
                   organization={item}
                   detailed
                 >
-                  <span className={styles.cardRole}>{item.role.join(", ")}</span>
+                  <span className={styles.cardRole}>{item.role.map((role) => roleLabel(role, roleText)).join(", ")}</span>
                   <span className={styles.tags}>
                     {item.operatingCountries.map((country) => (
                       <span

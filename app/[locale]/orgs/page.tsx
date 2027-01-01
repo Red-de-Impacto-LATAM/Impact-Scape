@@ -1,3 +1,4 @@
+import { roleLabel } from "@/lib/ui/role-label";
 import OrganizationFilters from "@/components/OrganizationFilters";
 import OrganizationCard from "@/components/OrganizationCard";
 import EcosystemNav from "@/components/EcosystemNav";
@@ -24,6 +25,7 @@ export default async function OrgsPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("Orgs");
+  const roleText = await getTranslations("Roles");
   const demo = await getTranslations("Demo");
   const isDemo =
     process.env.NODE_ENV === "development" &&
@@ -112,7 +114,7 @@ export default async function OrgsPage({
                     style={{ backgroundColor: roleColors[panel.role] ?? "var(--navy)" }}
                     aria-hidden="true"
                   />
-                  {panel.role || t("title")}
+                  {panel.role ? roleLabel(panel.role, roleText) : t("title")}
                 </h2>
                 
                 <div className={styles.panelActions}>
@@ -123,7 +125,7 @@ export default async function OrgsPage({
                         pathname: "/orgs",
                         query: { ...(search ? { q: search } : {}), role: panel.role },
                       }}
-                      aria-label={t("viewRole", { role: panel.role })}
+                      aria-label={t("viewRole", { role: roleLabel(panel.role, roleText) })}
                     >
                       {t("viewAll")}
                     </Link>
@@ -147,7 +149,7 @@ export default async function OrgsPage({
                     className={styles.moreTile}
                     aria-label={t("moreInRole", {
                       count: panel.organizations.length - 8,
-                      role: panel.role,
+                      role: roleLabel(panel.role, roleText),
                     })}
                   >
                     +{panel.organizations.length - 8}

@@ -261,5 +261,13 @@
     "demoContact": "Connection requests are unavailable for fictional organizations.",
     "signIn": "Sign in",
     "loadError": "We could not load this organization. Please try again."
+  },
+  "Roles": {
+    "professionalServices": "Professional Services",
+    "incubators": "Incubators & Accelerators",
+    "investors": "Impact Investors",
+    "builders": "Ecosystem Builders",
+    "workspaces": "Workspaces & Infrastructure",
+    "research": "Research & Knowledge"
   }
 }
