@@ -1,3 +1,4 @@
+import EcosystemFooter from "@/components/EcosystemFooter";
 import { roleLabel } from "@/lib/ui/role-label";
 import OrganizationFilters from "@/components/OrganizationFilters";
 import OrganizationCard from "@/components/OrganizationCard";
@@ -161,6 +162,7 @@ export default async function OrgsPage({
         </div>
       )}
     </main>
+      <EcosystemFooter />
     </>
   );
 }
