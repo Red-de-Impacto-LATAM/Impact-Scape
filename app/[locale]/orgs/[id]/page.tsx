@@ -1,3 +1,5 @@
+import { audienceLabel, sdgLabel } from "@/lib/ui/profile-label";
+import { countryLabel } from "@/lib/ui/country-label";
 import { roleLabel } from "@/lib/ui/role-label";
 import OrganizationCard from "@/components/OrganizationCard";
 import { headers } from "next/headers";
@@ -21,6 +23,7 @@ export default async function OrgProfilePage({
   const common = await getTranslations("Common");
   const labels = await getTranslations("ProfileDetails");
   const demo = await getTranslations("Demo");
+  const profileText = await getTranslations("ProfileValues");
 
   const localProfile = getConnectionRequestTestProfile(
     (await headers()).get("host")
@@ -84,16 +87,16 @@ export default async function OrgProfilePage({
     .slice(0, 6);
 
   const rows = [
-    { label: labels("countries"), values: countries, color: styles.yellow },
+    { label: labels("countries"), values: countries.map((country) => countryLabel(country, locale)), color: styles.yellow },
     { label: labels("roles"), values: org.role.map((role) => roleLabel(role, roleText)), color: styles.purple },
-    { label: labels("categories"), values: org.category, color: styles.pink },
-    { label: labels("audience"), values: org.audience, color: styles.blue },
+    { label: labels("categories"), values: org.category.map((value) => roleLabel(value, roleText)), color: styles.pink },
+    { label: labels("audience"), values: org.audience.map((value) => audienceLabel(value, profileText)), color: styles.blue },
     {
       label: labels("mainSdg"),
-      values: org.mainSdg ? [org.mainSdg] : [],
+      values: org.mainSdg ? [sdgLabel(org.mainSdg, profileText)] : [],
       color: styles.green,
     },
-    { label: labels("otherSdgs"), values: org.secondarySdgs, color: styles.green },
+    { label: labels("otherSdgs"), values: org.secondarySdgs.map((value) => sdgLabel(value, profileText)), color: styles.green },
   ].filter((row) => row.values.length > 0);
 
   return (
@@ -168,10 +171,10 @@ export default async function OrgProfilePage({
                   <span className={styles.tags}>
                     {item.operatingCountries.map((country) => (
                       <span
-                        key={country}
+                        key={countryLabel(country, locale)}
                         className={`${styles.tag} ${styles.yellow}`}
                       >
-                        {country}
+                        {countryLabel(country, locale)}
                       </span>
                     ))}
                   </span>

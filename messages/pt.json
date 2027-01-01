@@ -305,5 +305,28 @@
     "approvalBody": "{email} de {organization} pediu para entrar no Impact Scape pela primeira vez.",
     "approvalHowTo": "Para aprovar, abra a tabela Member access e mude Status para Approved. A pessoa poderá entrar. Para bloquear alguém depois, mude Status para Revoked. Responda a este e-mail para escrever diretamente à pessoa.",
     "approvalButton": "Abrir a tabela Member access"
+  },
+  "ProfileValues": {
+    "startups": "Startups e PMEs (seu mercado são organizações)",
+    "corporations": "Corporações, fundações privadas e organizações internacionais não governamentais (INGOs)",
+    "governments": "Governos e organizações intergovernamentais (IGOs)",
+    "sdgPrefix": "ODS",
+    "sdg1": "Erradicação da pobreza",
+    "sdg2": "Fome zero e agricultura sustentável",
+    "sdg3": "Saúde e bem-estar",
+    "sdg4": "Educação de qualidade",
+    "sdg5": "Igualdade de gênero",
+    "sdg6": "Água potável e saneamento",
+    "sdg7": "Energia limpa e acessível",
+    "sdg8": "Trabalho decente e crescimento econômico",
+    "sdg9": "Indústria, inovação e infraestrutura",
+    "sdg10": "Redução das desigualdades",
+    "sdg11": "Cidades e comunidades sustentáveis",
+    "sdg12": "Consumo e produção responsáveis",
+    "sdg13": "Ação contra a mudança global do clima",
+    "sdg14": "Vida na água",
+    "sdg15": "Vida terrestre",
+    "sdg16": "Paz, justiça e instituições eficazes",
+    "sdg17": "Parcerias e meios de implementação"
   }
 }
