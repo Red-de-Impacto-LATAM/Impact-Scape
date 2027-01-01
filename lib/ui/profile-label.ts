@@ -8,7 +8,10 @@ export function audienceLabel(
   value: string,
   translate: (key: string) => string
 ): string {
-  const key = audienceKeys[value.trim()];
+  const normalized = value.trim().toLowerCase();
+  const key = Object.entries(audienceKeys).find(
+    ([label]) => label.toLowerCase() === normalized
+  )?.[1];
   return key ? translate(key) : value;
 }
 
