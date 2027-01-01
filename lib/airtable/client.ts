@@ -157,3 +157,21 @@ export async function createRecords<F extends Record<string, unknown>>(
 export function formulaString(value: string): string {
   return `'${value.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
 }
+
+/** Updates up to 10 records in one call (only the fields given change). Never cached. */
+export async function updateRecords<F extends Record<string, unknown>>(
+  conn: AirtableConnection,
+  table: string,
+  rows: { id: string; fields: F }[],
+): Promise<AirtableRecord<F>[]> {
+  if (rows.length === 0) return [];
+  if (rows.length > 10) throw new Error("Airtable accepts at most 10 records per update call.");
+
+  const body = await request<{ records: AirtableRecord<F>[] }>(conn, tablePath(table), {
+    method: "PATCH",
+    cache: "no-store",
+    redirect: "error",
+    body: JSON.stringify({ records: rows, typecast: false }),
+  });
+  return body.records;
+}

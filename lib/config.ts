@@ -2,13 +2,14 @@
 
 export const config = {
   auth: {
-    // How long a member stays signed in after clicking the email link.
-    sessionDays: 14,
+    // How long a member stays signed in after clicking the email link (RIL, Dec 28: 1 week).
+    sessionDays: 7,
     // How long the sign-in link in the email works.
     linkExpiryMinutes: 15,
-    // "auto": member signs in right away, RIL gets an email with a revoke button.
-    // "manual": RIL gets the email first and approves before the member can sign in.
-    confirmationMode: "auto" as "auto" | "manual",
+    // How often (seconds) a session re-checks the Member access table, so a revoke takes effect quickly.
+    accessCheckSeconds: 60,
+    // RIL approves a member's FIRST sign-up by hand (Status = Approved in the Member access table).
+    // After that, sign-in is automatic. Setting Status = Revoked blocks the person.
     // An explicit AUTH_MEMBER_PROVIDER wins; otherwise use Airtable when configured,
     // and keep the zero-config local mock available when credentials are absent.
     provider: (process.env.AUTH_MEMBER_PROVIDER === "mock"
@@ -18,7 +19,8 @@ export const config = {
         Boolean(process.env.AIRTABLE_MAPPING_READ_TOKEN || process.env.AIRTABLE_MAPPING_TOKEN) &&
         Boolean(process.env.AIRTABLE_MAPPING_TABLE)
       ) ? "airtable" : "mock") as "mock" | "airtable",
-    emailProvider: "mock" as "mock" | "resend",
+    // Resend when RESEND_API_KEY is set. Otherwise (local only) emails go to /api/dev/mailbox.
+    emailProvider: (process.env.RESEND_API_KEY ? "resend" : "mock") as "mock" | "resend",
   },
   development: {
     // Local-only fixture. Never use an organization/member address as a mock identity.

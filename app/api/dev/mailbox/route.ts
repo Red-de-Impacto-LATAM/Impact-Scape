@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { readAuthState } from "@/lib/auth/store";
+import { devOutbox } from "@/lib/auth/email";
 
+// Local only: sign-in emails that were NOT sent because RESEND_API_KEY is empty. Newest first.
 export async function GET() {
   if (process.env.NODE_ENV === "production") return new NextResponse(null, { status: 404 });
-  const state = await readAuthState();
-  return NextResponse.json({ provider: "mock", delivery: "not sent; messages are saved locally", messages: state.outbox });
+  return NextResponse.json({ provider: "mock", delivery: "not sent; kept in memory until you restart", messages: devOutbox() });
 }

@@ -116,8 +116,8 @@
     "memberDescription": "Use o e-mail da sua organização membro para acessar o painel completo.",
     "emailLabel": "E-mail",
     "emailPlaceholder": "nome@suaorganizacao.org",
-    "verification_sent": "Se o endereço puder acessar, o link está pronto. Confira a caixa de e-mail simulada local durante o desenvolvimento.",
-    "approval_pending": "Sua solicitação aguarda a aprovação da RIL. Volte depois que ela for analisada.",
+    "verification_sent": "Verifique seu e-mail: enviamos um link para entrar. Ele funciona por 15 minutos.",
+    "approval_pending": "Obrigado! A RIL revisa o primeiro acesso de cada membro. Quando for aprovado, volte e entre com o mesmo e-mail.",
     "invalid_email": "Informe um e-mail válido.",
     "unavailable": "O acesso está temporariamente indisponível. Tente novamente.",
     "sending": "Verificando…",
@@ -132,7 +132,8 @@
     "joinTitle": "Ainda não é membro?",
     "joinDescription": "Faça parte da Red de Impacto e inclua sua organização no mapa.",
     "joinAction": "Faça parte da rede",
-    "backHome": "Voltar para a página inicial"
+    "backHome": "Voltar para a página inicial",
+    "revoked": "Este e-mail não tem mais acesso de membro. Fale com a RIL se achar que é um erro."
   },
   "Members": {
     "title": "Área de membros",
@@ -253,28 +254,13 @@
     "en": "English",
     "pt": "Português"
   },
-  "AuthActions": {
-    "approvalTitle": "Solicitação de acesso de membro",
-    "approvalPrompt": "Aprovar esta solicitação de acesso ao Impact Scape?",
-    "approvalApprove": "Aprovar e enviar link de acesso",
-    "approvalDeny": "Recusar solicitação",
-    "approvalApproved": "Aprovado. O link de acesso foi enviado por e-mail.",
-    "approvalDenied": "Solicitação recusada.",
-    "approvalExpired": "Este link de aprovação é inválido ou expirou.",
-    "revokeTitle": "Revogar acesso ao Impact Scape",
-    "revokePrompt": "As sessões ativas deste acesso deixarão de funcionar.",
-    "revokeButton": "Revogar acesso",
-    "revokeDone": "Acesso revogado. As sessões de membro agora são inválidas.",
-    "revokeInvalid": "Este link de revogação é inválido ou o acesso já foi revogado."
-  },
   "AuthEmail": {
-    "memberVerificationSubject": "Seu link de acesso ao Impact Scape",
-    "memberVerificationBody": "Use este link para entrar. Ele expira em {minutes} minutos e só pode ser usado uma vez.",
-    "approvalSubject": "Aprovação de acesso de membro: {organization}",
-    "approvalBody": "Aprove ou recuse a solicitação de acesso de {organization} ({email}).",
-    "rilSignInSubject": "Acesso de membro ao Impact Scape: {organization}",
-    "rilSignInBody": "{organization} ({email}) solicitou acesso de membro. Revogue este acesso se necessário.",
-    "approvedVerificationSubject": "Seu link de acesso ao Impact Scape",
-    "approvedVerificationBody": "A RIL aprovou seu acesso. Use o link em até {minutes} minutos."
+    "signInSubject": "Seu link para entrar no Impact Scape",
+    "signInBody": "Clique no botão para entrar no Impact Scape. O link funciona por {minutes} minutos e só uma vez. Se você não pediu, pode ignorar este e-mail.",
+    "signInButton": "Entrar",
+    "approvalSubject": "Novo pedido de acesso de membro: {organization}",
+    "approvalBody": "{email} de {organization} pediu para entrar no Impact Scape pela primeira vez.",
+    "approvalHowTo": "Para aprovar, abra a tabela Member access e mude Status para Approved. A pessoa poderá entrar. Para bloquear alguém depois, mude Status para Revoked. Responda a este e-mail para escrever diretamente à pessoa.",
+    "approvalButton": "Abrir a tabela Member access"
   }
 }

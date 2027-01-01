@@ -116,8 +116,8 @@
     "memberDescription": "Use your member organization email to access the full dashboard.",
     "emailLabel": "Email address",
     "emailPlaceholder": "name@yourorganization.org",
-    "verification_sent": "If the address is eligible, a sign-in link is ready. Check the local mock mailbox during development.",
-    "approval_pending": "Your request is waiting for RIL approval. Check back after they review it.",
+    "verification_sent": "Check your email: we sent you a sign-in link. It works for 15 minutes.",
+    "approval_pending": "Thanks! RIL reviews each member's first sign-in. Once they approve it, come back and sign in with the same email.",
     "invalid_email": "Enter a valid email address.",
     "unavailable": "Sign-in is temporarily unavailable. Please try again.",
     "sending": "Checking…",
@@ -132,7 +132,8 @@
     "joinTitle": "Not a member?",
     "joinDescription": "Join the Red de Impacto network and get your organization on the map.",
     "joinAction": "Join our network",
-    "backHome": "Back to the home page"
+    "backHome": "Back to the home page",
+    "revoked": "This email no longer has member access. Contact RIL if you think this is a mistake."
   },
   "Members": {
     "title": "Member view",
@@ -253,28 +254,13 @@
     "en": "English",
     "pt": "Português"
   },
-  "AuthActions": {
-    "approvalTitle": "Member access request",
-    "approvalPrompt": "Approve this member's Impact Scape sign-in request?",
-    "approvalApprove": "Approve and send sign-in link",
-    "approvalDeny": "Deny request",
-    "approvalApproved": "Approved. A sign-in email was queued.",
-    "approvalDenied": "Request denied.",
-    "approvalExpired": "This approval link is invalid or expired.",
-    "revokeTitle": "Revoke Impact Scape access",
-    "revokePrompt": "All active sessions for this sign-in will stop working.",
-    "revokeButton": "Revoke access",
-    "revokeDone": "Access revoked. Existing member sessions are now invalid.",
-    "revokeInvalid": "This revoke link is invalid or access was already revoked."
-  },
   "AuthEmail": {
-    "memberVerificationSubject": "Your Impact Scape sign-in link",
-    "memberVerificationBody": "Use this link to sign in. It expires in {minutes} minutes and can only be used once.",
-    "approvalSubject": "Member access approval: {organization}",
-    "approvalBody": "Approve or deny the member sign-in request for {organization} ({email}).",
-    "rilSignInSubject": "Impact Scape member sign-in: {organization}",
-    "rilSignInBody": "{organization} ({email}) requested member access. Revoke this access if needed.",
-    "approvedVerificationSubject": "Your Impact Scape sign-in link",
-    "approvedVerificationBody": "RIL approved your access. Use the link within {minutes} minutes."
+    "signInSubject": "Your Impact Scape sign-in link",
+    "signInBody": "Click the button to sign in to Impact Scape. The link works for {minutes} minutes and only once. If you didn't ask for it, you can ignore this email.",
+    "signInButton": "Sign in",
+    "approvalSubject": "New member access request: {organization}",
+    "approvalBody": "{email} from {organization} asked to sign in to Impact Scape for the first time.",
+    "approvalHowTo": "To approve, open the Member access table and change Status to Approved. They can then sign in. To block someone later, change Status to Revoked. Reply to this email to answer the person directly.",
+    "approvalButton": "Open the Member access table"
   }
 }
