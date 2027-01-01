@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { normalizeEmail } from "@/lib/auth/service";
 import { memberRepository } from "@/lib/auth/members";
 import { config } from "@/lib/config";
-import { findOrgByEmail } from "@/lib/airtable";
+import { findMemberOrgByEmail } from "@/lib/airtable";
 
 export async function GET(request: Request) {
   if (process.env.NODE_ENV === "production") return new NextResponse(null, { status: 404 });
@@ -11,8 +11,8 @@ export async function GET(request: Request) {
 
   try {
     if (config.auth.provider === "airtable") {
-      const record = await findOrgByEmail(email);
-      return NextResponse.json({ ok: true, provider: config.auth.provider, found: Boolean(record), isMember: record?.isMember === true });
+      const record = await findMemberOrgByEmail(email);
+      return NextResponse.json({ ok: true, provider: config.auth.provider, found: Boolean(record), isMember: Boolean(record) });
     }
     const member = await memberRepository().findByEmail(email);
     return NextResponse.json({ ok: true, provider: config.auth.provider, found: Boolean(member), isMember: member?.isMember === true });

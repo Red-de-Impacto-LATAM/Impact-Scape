@@ -2,6 +2,8 @@
 //   import { getOrgs, getOrgById } from "@/lib/airtable";
 // Everything here is server-only: use it in server components, route handlers and server actions.
 
-export { getOrgs, getMemberOrgs, getOrgById, findMemberOrgByEmail, findOrgByEmail, type Org } from "./orgs";
-export { createConnectionRequest, type ConnectionRequest } from "./requests";
+export { getOrgs, getMemberOrgs, getOrgById, findMemberOrgByEmail, isOrganizationId, type Org } from "./orgs";
+export { createDiagnosticConnectionRequest, createTestConnectionRequest } from "./requests";
+export { createProductionConnectionRequest } from "./production-requests";
+export { createContactRecord, type ContactRecord } from "./contact";
 export { AirtableError } from "./client";
