@@ -35,7 +35,7 @@ function JoinIcon() {
 export default function LoginExperience({ locale, status, showMockMailbox }: { locale: string; status?: string; showMockMailbox: boolean }) {
   const t = useTranslations("Login");
   const [email, setEmail] = useState("");
-  const [notice, setNotice] = useState(status ? t(status in { "invalid-link": 1, "signed-out": 1 } ? status : "signed-out") : "");
+  const [notice, setNotice] = useState(status ? t(status in { "invalid-link": 1, "signed-out": 1, "unauthorized": 1 } ? status : "signed-out") : "");
   const [pending, setPending] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {

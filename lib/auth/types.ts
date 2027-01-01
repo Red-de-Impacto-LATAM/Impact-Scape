@@ -4,23 +4,24 @@ export interface MemberRepository {
   findByEmail(email: string): Promise<Member | null>;
 }
 
-export type AuthRecord = {
+export type AccessStatus = "pending" | "approved" | "revoked";
+
+export type AccessRow = {
   id: string;
   email: string;
-  orgName: string;
-  status: "pending" | "approved" | "denied" | "revoked";
-  verificationHash?: string;
-  verificationExpiresAt?: number;
-  approvalHash?: string;
-  approvalExpiresAt?: number;
-  revokeHash: string;
-  createdAt: number;
+  organization: string;
+  organizationId: string;
+  status: AccessStatus;
+  lastSignIn: number | null;
 };
 
-export type SessionRecord = { id: string; accessId: string; email: string; expiresAt: number };
-export type OutboxEmail = { id: string; to: string; subject: string; text: string; createdAt: number; links: Record<string, string> };
-export type AuthState = { accesses: AuthRecord[]; sessions: SessionRecord[]; outbox: OutboxEmail[] };
-
-export interface EmailService {
-  send(to: string, subject: string, text: string, links?: Record<string, string>): Promise<void>;
+/** Where "who may sign in" is kept: RIL's Member access table, or memory for local tests. */
+export interface AccessStore {
+  find(email: string): Promise<AccessRow | null>;
+  createPending(input: { email: string; organization: string; organizationId: string; language: string }): Promise<void>;
+  markSignedIn(id: string, at: number): Promise<void>;
+  /** Link for RIL to open the list of requests, if there is one. */
+  adminUrl(): string | null;
 }
+
+export type OutgoingEmail = { to: string; subject: string; text: string; html: string; replyTo?: string };
