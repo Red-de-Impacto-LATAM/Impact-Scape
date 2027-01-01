@@ -99,29 +99,54 @@
     }
   },
   "Login": {
-    "title": "Member sign-in",
+    "title": "Impact Scape",
     "placeholder": "Email sign-in goes here.",
     "choose": "Choose how to continue",
     "memberIntro": "Use your member organization email to access the member dashboard.",
     "email": "Organization email",
-    "guest": "Continue as guest",
+    "guest": "We could not grant member access with that email. You can continue as a guest.",
     "guestIntro": "Explore the ecosystem map without an account.",
     "notMember": "Not a member?",
     "join": "Join our network",
     "joinIntro": "Join the Red de Impacto network and add your organization to the map.",
     "contact": "Contact us",
     "invalidEmail": "Enter a valid email address.",
-    "sendLink": "Send sign-in link",
+    "sendLink": "Continue with email",
     "checkEmail": "Check your email for the sign-in link.",
     "emailNotRecognized": "We could not confirm your membership. Try another email or contact RIL.",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "eyebrow": "Red de Impacto LATAM",
+    "intro": "Choose how you’d like to continue.",
+    "memberTitle": "Sign in as a member",
+    "memberDescription": "Use your member organization email to access the full dashboard.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@yourorganization.org",
+    "verification_sent": "Check your email: we sent you a sign-in link. It works for 15 minutes.",
+    "approval_pending": "Thanks! RIL reviews each member's first sign-in. Once they approve it, come back and sign in with the same email.",
+    "invalid_email": "Enter a valid email address.",
+    "unavailable": "Sign-in is temporarily unavailable. Please try again.",
+    "sending": "Checking…",
+    "mailboxHelp": "Local test email?",
+    "openMailbox": "Open the mock mailbox",
+    "invalid-link": "That sign-in link is invalid, expired, or already used.",
+    "signed-out": "You have signed out.",
+    "unauthorized": "Sign in with an eligible member email to access this page.",
+    "guestTitle": "Continue as a guest",
+    "guestDescription": "Explore the ecosystem map without an account. The member dashboard stays locked.",
+    "continueGuest": "Continue as a guest",
+    "joinTitle": "Not a member?",
+    "joinDescription": "Join the Red de Impacto network and get your organization on the map.",
+    "joinAction": "Join our network",
+    "backHome": "Back to the home page",
+    "revoked": "This email no longer has member access. Contact RIL if you think this is a mistake."
   },
   "Members": {
     "title": "Member view",
     "placeholder": "The Power BI dashboard goes here.",
     "dashboard": "Member dashboard",
     "ecosystem": "Ecosystem map",
-    "locked": "This dashboard is available to RIL members."
+    "locked": "This dashboard is available to RIL members.",
+    "signOut": "Sign out"
   },
   "Contact": {
     "bannerTitle": "Looking to invest or use our services?",
@@ -269,5 +294,14 @@
     "builders": "Ecosystem Builders",
     "workspaces": "Workspaces & Infrastructure",
     "research": "Research & Knowledge"
+  },
+  "AuthEmail": {
+    "signInSubject": "Your Impact Scape sign-in link",
+    "signInBody": "Click the button to sign in to Impact Scape. The link works for {minutes} minutes and only once. If you didn't ask for it, you can ignore this email.",
+    "signInButton": "Sign in",
+    "approvalSubject": "New member access request: {organization}",
+    "approvalBody": "{email} from {organization} asked to sign in to Impact Scape for the first time.",
+    "approvalHowTo": "To approve, open the Member access table and change Status to Approved. They can then sign in. To block someone later, change Status to Revoked. Reply to this email to answer the person directly.",
+    "approvalButton": "Open the Member access table"
   }
 }

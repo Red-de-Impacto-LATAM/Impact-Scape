@@ -9,10 +9,12 @@ const jiti = createJiti(import.meta.url, {
   fsCache: false,
   alias: {
     "@": fileURLToPath(new URL("../", import.meta.url)),
+    "next/headers": fileURLToPath(new URL("./helpers/next-headers.mjs", import.meta.url)),
     "server-only": fileURLToPath(new URL("../node_modules/next/dist/compiled/server-only/empty.js", import.meta.url)),
   },
 });
 
+const { setTestCookies } = jiti("./helpers/next-headers.mjs");
 const { POST } = jiti("../app/api/connection-requests/route.ts");
 const { POST: contactAirtablePOST } = jiti("../app/api/contact/airtable/route.ts");
 const { POST: diagnosticPOST } = jiti("../app/api/dev/airtable-check/route.ts");
@@ -87,6 +89,7 @@ let respondToWrite;
 let savedEnvironment;
 
 beforeEach(() => {
+  setTestCookies();
   savedEnvironment = process.env;
   process.env = { ...savedEnvironment, ...environment };
   writes.length = 0;
@@ -150,8 +153,9 @@ function contactRequest() {
 
 test("the public route stays closed with credentials, and spoofed session data cannot open it", async () => {
   Object.assign(process.env, localEnvironment, { NODE_ENV: "production" });
+  setTestCookies({ impact_member_session: "invalid-session-cookie" });
   const forged = request({ ...values, verifiedEmail: session.verifiedEmail, organizationId: session.organizationId }, {
-    cookie: "session=fake", "x-member-email": session.verifiedEmail,
+    cookie: "impact_member_session=invalid-session-cookie", "x-member-email": session.verifiedEmail,
   });
   assert.equal((await POST(forged)).status, 401);
   delete process.env.CONNECTION_REQUESTS_ENABLED;

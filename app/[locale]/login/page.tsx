@@ -1,20 +1,21 @@
 import { use } from "react";
-import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import ContactBanner from "@/components/ContactBanner";
+import LoginExperience from "@/components/LoginExperience";
 import { config } from "@/lib/config";
 
-// Email login task: email form -> Airtable member check -> sign-in link by email.
-export default function LoginPage({ params }: PageProps<"/[locale]/login">) {
+export default function LoginPage({ params, searchParams }: PageProps<"/[locale]/login">) {
   const { locale } = use(params);
   setRequestLocale(locale);
-  const t = useTranslations("Login");
-
+  const query = use(searchParams);
   return (
-    <main>
-      <h1>{t("title")}</h1>
-      <p style={{ marginBottom: 32 }}>{t("placeholder")}</p>
+    <>
+      <LoginExperience
+        locale={locale}
+        status={Array.isArray(query.status) ? query.status[0] : query.status}
+        showMockMailbox={process.env.NODE_ENV !== "production" && config.auth.emailProvider === "mock"}
+      />
       <ContactBanner target={config.contact.target} />
-    </main>
+    </>
   );
 }
