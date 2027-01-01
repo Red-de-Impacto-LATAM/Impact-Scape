@@ -1,5 +1,5 @@
 import EcosystemFooter from "@/components/EcosystemFooter";
-import { roleLabel } from "@/lib/ui/role-label";
+import { roleLabel, roleColor } from "@/lib/ui/role-label";
 import OrganizationFilters from "@/components/OrganizationFilters";
 import OrganizationCard from "@/components/OrganizationCard";
 import EcosystemNav from "@/components/EcosystemNav";
@@ -9,14 +9,6 @@ import { Link } from "@/i18n/navigation";
 import { getOrgs } from "@/lib/airtable";
 import styles from "./page.module.css";
 
-const roleColors: Record<string, string> = {
-  "Professional Services": "#ffbc00",
-  "Incubators & Accelerators": "#65b045",
-  "Impact Investors": "#00b8e4",
-  "Ecosystem Builders": "#ed752b",
-  "Workspaces & Infrastructure": "#470080",
-  "Research & Knowledge": "#f20a91",
-};
 
 export default async function OrgsPage({
   params,
@@ -112,7 +104,7 @@ export default async function OrgsPage({
                 <h2 id={`role-heading-${index}`}>
                   <span
                     className={styles.dot}
-                    style={{ backgroundColor: roleColors[panel.role] ?? "var(--navy)" }}
+                    style={{ backgroundColor: roleColor(panel.role) }}
                     aria-hidden="true"
                   />
                   {panel.role ? roleLabel(panel.role, roleText) : t("title")}

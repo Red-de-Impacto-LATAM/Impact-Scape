@@ -293,7 +293,9 @@
     "investors": "Impact Investors",
     "builders": "Ecosystem Builders",
     "workspaces": "Workspaces & Infrastructure",
-    "research": "Research & Knowledge"
+    "research": "Research & Knowledge",
+    "workspace": "Workspace",
+    "researchDevelopment": "Research & Development"
   },
   "AuthEmail": {
     "signInSubject": "Your Impact Scape sign-in link",

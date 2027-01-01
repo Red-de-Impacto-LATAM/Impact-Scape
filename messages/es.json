@@ -293,7 +293,9 @@
     "investors": "Inversionistas de impacto",
     "builders": "Constructores del ecosistema",
     "workspaces": "Espacios de trabajo e infraestructura",
-    "research": "Investigación y conocimiento"
+    "research": "Investigación y conocimiento",
+    "workspace": "Espacio de trabajo",
+    "researchDevelopment": "Investigación y desarrollo"
   },
   "AuthEmail": {
     "signInSubject": "Tu enlace para iniciar sesión en Impact Scape",
