@@ -28,7 +28,12 @@
     "clearFilters": "Borrar todos los filtros",
     "noResults": "Ninguna organización coincide con estos filtros.",
     "loadError": "No pudimos cargar las organizaciones. Inténtalo de nuevo.",
-    "results": "{count, plural, one {# organización} other {# organizaciones}}"
+    "results": "{count, plural, one {# organización} other {# organizaciones}}",
+    "landscapeTitle": "Quiénes integran el ecosistema",
+    "landscapeDescription": "Explora las organizaciones por rol. Selecciona una organización para ver su perfil.",
+    "viewAll": "Ver todas",
+    "viewRole": "Ver todas las organizaciones de {role}",
+    "moreInRole": "Ver {count} organizaciones más de {role}"
   },
   "OrgProfile": {
     "title": "Perfil de la organización",
@@ -254,6 +259,44 @@
     "en": "English",
     "pt": "Português"
   },
+  "Demo": {
+    "notice": "Vista previa local — organizaciones ficticias. Los datos de Airtable no están conectados."
+  },
+  "EcosystemNav": {
+    "label": "Vistas del ecosistema",
+    "landscape": "Panorama",
+    "landscapeDescription": "Quiénes integran el ecosistema",
+    "map": "Mapa",
+    "mapDescription": "Dónde trabajan",
+    "offerings": "Servicios",
+    "offeringsDescription": "Qué ofrecen",
+    "lifecycle": "Ciclo de vida",
+    "lifecycleDescription": "Qué etapas apoyan",
+    "sdgs": "ODS",
+    "sdgsDescription": "A qué objetivos contribuyen",
+    "comingSoon": "Esta vista estará disponible próximamente"
+  },
+  "ProfileDetails": {
+    "countries": "Países de operación",
+    "roles": "Roles en el ecosistema",
+    "categories": "Categorías",
+    "audience": "A quién se dirige",
+    "mainSdg": "ODS principal",
+    "otherSdgs": "Otros ODS",
+    "demoContact": "Las solicitudes de conexión no están disponibles para organizaciones ficticias.",
+    "signIn": "Iniciar sesión",
+    "loadError": "No pudimos cargar esta organización. Inténtalo de nuevo."
+  },
+  "Roles": {
+    "professionalServices": "Servicios profesionales",
+    "incubators": "Incubadoras y aceleradoras",
+    "investors": "Inversionistas de impacto",
+    "builders": "Constructores del ecosistema",
+    "workspaces": "Espacios de trabajo e infraestructura",
+    "research": "Investigación y conocimiento",
+    "workspace": "Espacio de trabajo",
+    "researchDevelopment": "Investigación y desarrollo"
+  },
   "AuthEmail": {
     "signInSubject": "Tu enlace para iniciar sesión en Impact Scape",
     "signInBody": "Haz clic en el botón para iniciar sesión en Impact Scape. El enlace funciona durante {minutes} minutos y una sola vez. Si no lo pediste, puedes ignorar este correo.",
@@ -262,5 +305,28 @@
     "approvalBody": "{email} de {organization} pidió iniciar sesión en Impact Scape por primera vez.",
     "approvalHowTo": "Para aprobar, abre la tabla Member access y cambia Status a Approved. Así podrá iniciar sesión. Para bloquear a alguien más adelante, cambia Status a Revoked. Responde a este correo para escribirle directamente a la persona.",
     "approvalButton": "Abrir la tabla Member access"
+  },
+  "ProfileValues": {
+    "startups": "Startups y PyMEs (su mercado son organizaciones)",
+    "corporations": "Corporaciones, fundaciones privadas y organizaciones internacionales no gubernamentales (INGOs)",
+    "governments": "Gobiernos y organizaciones intergubernamentales (IGOs)",
+    "sdgPrefix": "ODS",
+    "sdg1": "Fin de la pobreza",
+    "sdg2": "Hambre cero",
+    "sdg3": "Salud y bienestar",
+    "sdg4": "Educación de calidad",
+    "sdg5": "Igualdad de género",
+    "sdg6": "Agua limpia y saneamiento",
+    "sdg7": "Energía asequible y no contaminante",
+    "sdg8": "Trabajo decente y crecimiento económico",
+    "sdg9": "Industria, innovación e infraestructura",
+    "sdg10": "Reducción de las desigualdades",
+    "sdg11": "Ciudades y comunidades sostenibles",
+    "sdg12": "Producción y consumo responsables",
+    "sdg13": "Acción por el clima",
+    "sdg14": "Vida submarina",
+    "sdg15": "Vida de ecosistemas terrestres",
+    "sdg16": "Paz, justicia e instituciones sólidas",
+    "sdg17": "Alianzas para lograr los objetivos"
   }
 }

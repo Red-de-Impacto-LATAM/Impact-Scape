@@ -1,0 +1,29 @@
+.footer {
+  background: var(--soft);
+}
+
+.inner {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8px var(--page-padding);
+}
+
+.inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inner a:hover {
+  text-decoration: underline;
+}
+
+.inner a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}

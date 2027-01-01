@@ -1,37 +1,146 @@
 .header {
   min-height: 80px;
-  flex-wrap: wrap;
-  padding: 12px var(--page-padding);
+  padding: 14px var(--page-padding);
   display: flex;
   align-items: center;
-  gap: 32px;
-  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 24px;
+  border-bottom: 3px solid #ed1594;
+  background: var(--white);
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #470080;
   font-family: var(--font-head);
+}
+
+.organization {
+  max-width: 100px;
+  font-size: 11px;
   font-weight: 900;
-  font-size: 14px;
-  color: var(--navy);
+  line-height: 1.3;
+}
+
+.product {
+  font-size: 23px;
+  font-weight: 900;
+  white-space: nowrap;
 }
 
 .nav {
-  flex: 1;
   display: flex;
-  gap: 24px;
-  font-family: var(--font-head);
-  font-weight: 700;
+  justify-content: center;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 28px;
   font-size: 14px;
-  color: var(--ink);
+}
+
+.nav a {
+  padding: 10px 0;
+}
+
+.nav a:hover {
+  color: #470080;
+  text-decoration: underline;
+  text-underline-offset: 8px;
 }
 
 .actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
-@media (max-width: 700px) {
-  .header { gap: 16px; }
-  .actions { flex-wrap: wrap; gap: 12px; }
+.signIn {
+  padding: 10px 22px;
+  border: 1px solid #470080;
+  border-radius: 999px;
+  background: #470080;
+  color: var(--white);
+  font-family: var(--font-head);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.header a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .header {
+    gap: 16px;
+  }
+
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .product {
+    font-size: 20px;
+  }
+}
+
+.nav a {
+  border-bottom: 2px solid transparent;
+}
+
+.nav a.active {
+  color: #470080;
+  border-bottom-color: #ed1594;
+  font-weight: 700;
+}
+
+.nav a:hover {
+  text-decoration: none;
+  border-bottom-color: #ed1594;
+}
+
+.logo {
+  display: block;
+  flex-shrink: 0;
+  width: 68px;
+  height: 55px;
+  object-fit: contain;
+}
+
+@media (max-width: 500px) {
+  .header {
+    gap: 10px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .nav {
+    gap: 4px 20px;
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 0;
+  }
+
+  .actions {
+    gap: 12px;
+  }
 }

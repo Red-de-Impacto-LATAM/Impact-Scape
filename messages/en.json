@@ -28,7 +28,12 @@
     "clearFilters": "Clear all filters",
     "noResults": "No organizations match these filters.",
     "loadError": "We could not load the organizations. Try again.",
-    "results": "{count, plural, one {# organization} other {# organizations}}"
+    "results": "{count, plural, one {# organization} other {# organizations}}",
+    "landscapeTitle": "Who is in the ecosystem",
+    "landscapeDescription": "Explore organizations by role. Select an organization to open its profile.",
+    "viewAll": "View all",
+    "viewRole": "View all organizations in {role}",
+    "moreInRole": "View {count} more organizations in {role}"
   },
   "OrgProfile": {
     "title": "Organization profile",
@@ -254,6 +259,44 @@
     "en": "English",
     "pt": "Português"
   },
+  "Demo": {
+    "notice": "Local preview — fictional organizations. Airtable data is not connected."
+  },
+  "EcosystemNav": {
+    "label": "Ecosystem views",
+    "landscape": "Landscape",
+    "landscapeDescription": "Who is in the ecosystem",
+    "map": "Map",
+    "mapDescription": "Where they work",
+    "offerings": "Offerings",
+    "offeringsDescription": "What they offer",
+    "lifecycle": "Life cycle",
+    "lifecycleDescription": "Which stages they support",
+    "sdgs": "SDGs",
+    "sdgsDescription": "What they work toward",
+    "comingSoon": "This view is coming soon"
+  },
+  "ProfileDetails": {
+    "countries": "Countries of operation",
+    "roles": "Ecosystem roles",
+    "categories": "Categories",
+    "audience": "Who it is for",
+    "mainSdg": "Main SDG",
+    "otherSdgs": "Other SDGs",
+    "demoContact": "Connection requests are unavailable for fictional organizations.",
+    "signIn": "Sign in",
+    "loadError": "We could not load this organization. Please try again."
+  },
+  "Roles": {
+    "professionalServices": "Professional Services",
+    "incubators": "Incubators & Accelerators",
+    "investors": "Impact Investors",
+    "builders": "Ecosystem Builders",
+    "workspaces": "Workspaces & Infrastructure",
+    "research": "Research & Knowledge",
+    "workspace": "Workspace",
+    "researchDevelopment": "Research & Development"
+  },
   "AuthEmail": {
     "signInSubject": "Your Impact Scape sign-in link",
     "signInBody": "Click the button to sign in to Impact Scape. The link works for {minutes} minutes and only once. If you didn't ask for it, you can ignore this email.",
@@ -262,5 +305,28 @@
     "approvalBody": "{email} from {organization} asked to sign in to Impact Scape for the first time.",
     "approvalHowTo": "To approve, open the Member access table and change Status to Approved. They can then sign in. To block someone later, change Status to Revoked. Reply to this email to answer the person directly.",
     "approvalButton": "Open the Member access table"
+  },
+  "ProfileValues": {
+    "startups": "Startups & SMEs (serving organizations)",
+    "corporations": "Corporations, private foundations, and international non-governmental organizations (INGOs)",
+    "governments": "Governments and intergovernmental organizations (IGOs)",
+    "sdgPrefix": "SDG",
+    "sdg1": "No Poverty",
+    "sdg2": "Zero Hunger",
+    "sdg3": "Good Health and Well-being",
+    "sdg4": "Quality Education",
+    "sdg5": "Gender Equality",
+    "sdg6": "Clean Water and Sanitation",
+    "sdg7": "Affordable and Clean Energy",
+    "sdg8": "Decent Work and Economic Growth",
+    "sdg9": "Industry, Innovation and Infrastructure",
+    "sdg10": "Reduced Inequalities",
+    "sdg11": "Sustainable Cities and Communities",
+    "sdg12": "Responsible Consumption and Production",
+    "sdg13": "Climate Action",
+    "sdg14": "Life Below Water",
+    "sdg15": "Life on Land",
+    "sdg16": "Peace, Justice and Strong Institutions",
+    "sdg17": "Partnerships for the Goals"
   }
 }

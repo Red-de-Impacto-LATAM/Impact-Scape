@@ -1,0 +1,122 @@
+.filters {
+  grid-area: search;
+  align-self: center;
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  flex: 0 1 340px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+
+.button {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clear {
+  padding: 12px 0;
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.roleFilters {
+  grid-area: roles;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+  margin-bottom: 16px;
+}
+
+.roleChip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.roleChip span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.roleChip:hover {
+  border-color: var(--line);
+  background: var(--soft);
+}
+
+.selectedChip {
+  background: #efe6f7;
+  color: #470080;
+  font-weight: 700;
+}
+
+.filters a:focus-visible,
+.filters button:focus-visible,
+.filters input:focus-visible,
+.roleFilters a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .field {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 901px) {
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .clear {
+    grid-column: 1 / -1;
+    justify-self: end;
+    padding: 4px 0;
+  }
+}
