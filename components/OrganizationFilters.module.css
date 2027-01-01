@@ -1,4 +1,6 @@
 .filters {
+  grid-area: search;
+  align-self: center;
   display: flex;
   align-items: end;
   justify-content: flex-end;
@@ -49,6 +51,8 @@
 }
 
 .roleFilters {
+  grid-area: roles;
+  min-width: 0;
   display: flex;
   gap: 8px;
   overflow-x: auto;
@@ -95,5 +99,24 @@
 @media (max-width: 700px) {
   .field {
     flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 901px) {
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .clear {
+    grid-column: 1 / -1;
+    justify-self: end;
+    padding: 4px 0;
   }
 }
