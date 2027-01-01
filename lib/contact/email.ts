@@ -13,6 +13,9 @@ export async function sendContactEmail(input: ContactInput): Promise<void> {
   const to = process.env.RIL_NOTIFY_EMAIL;
   if (!apiKey || !from || !to) throw new Error("Contact email env vars are missing");
 
+  // Data requests get their own email layout in Step 4 of the build; fail loudly until then.
+  if (input.source !== "contact") throw new Error("Data request emails are not built yet");
+
   // The email is read by RIL staff, so it is always in Spanish (the default language).
   const t = await getTranslations({ locale: "es", namespace: "ContactEmail" });
   const rows: [string, string][] = [

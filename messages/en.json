@@ -155,7 +155,8 @@
       "nameInvalid": "Enter your real name (at least 2 characters, with letters).",
       "emailInvalid": "Enter a valid email, like name@organization.org.",
       "tooLong": "This is too long. Please shorten it.",
-      "needRequired": "Choose what you need."
+      "needRequired": "Choose what you need.",
+      "phoneInvalid": "Enter a valid phone number, like +57 300 123 4567."
     }
   },
   "ContactEmail": {

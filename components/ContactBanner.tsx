@@ -9,9 +9,9 @@ import styles from "./ContactBanner.module.css";
 export type ContactTarget = "airtable" | "email" | "both";
 
 const ENDPOINTS: Record<ContactTarget, string> = {
-  airtable: "/api/contact/airtable",
-  email: "/api/contact/email",
-  both: "/api/contact",
+  airtable: "/api/inquiries/airtable",
+  email: "/api/inquiries/email",
+  both: "/api/inquiries",
 };
 
 type Status = "idle" | "sending" | "sent" | "error";

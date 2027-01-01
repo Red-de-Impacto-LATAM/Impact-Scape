@@ -66,7 +66,7 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 | `i18n/` | Language setup. Use `Link` and `useRouter` from `@/i18n/navigation`, not from `next/link` |
 | `lib/config.ts` | Settings RIL hasn't decided yet (session length, login mode, visible fields) |
 | `lib/` | Shared code, such as the Airtable connection (`lib/airtable/`) and the contact form's validation and email (`lib/contact/`) |
-| `app/api/` | Server endpoints. `api/contact/` receives the "Contact us" form; `api/dev/` is for local testing only |
+| `app/api/` | Server endpoints. `api/inquiries/` receives the "Contact us" and "Request more data" forms; `api/dev/` is for local testing only |
 | `prototype/` | The static HTML prototype. Reference only, don't build features in it |
 
 ## Contact form setup

@@ -155,7 +155,8 @@
       "nameInvalid": "Escribe tu nombre real (al menos 2 caracteres, con letras).",
       "emailInvalid": "Escribe un correo válido, como nombre@organizacion.org.",
       "tooLong": "Es demasiado largo. Acórtalo, por favor.",
-      "needRequired": "Elige qué necesitas."
+      "needRequired": "Elige qué necesitas.",
+      "phoneInvalid": "Escribe un teléfono válido, como +57 300 123 4567."
     }
   },
   "ContactEmail": {
