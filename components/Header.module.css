@@ -98,3 +98,18 @@
     font-size: 20px;
   }
 }
+
+.nav a {
+  border-bottom: 2px solid transparent;
+}
+
+.nav a.active {
+  color: #470080;
+  border-bottom-color: #ed1594;
+  font-weight: 700;
+}
+
+.nav a:hover {
+  text-decoration: none;
+  border-bottom-color: #ed1594;
+}

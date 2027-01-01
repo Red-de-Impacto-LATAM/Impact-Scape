@@ -1,3 +1,4 @@
+import HeaderNav from "./HeaderNav";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -5,7 +6,6 @@ import styles from "./Header.module.css";
 
 export default function Header() {
   const t = useTranslations("Header");
-  const members = useTranslations("Members");
 
   return (
     <header className={styles.header}>
@@ -14,10 +14,7 @@ export default function Header() {
         <span className={styles.product}>Impact Scape</span>
       </Link>
 
-      <nav className={styles.nav}>
-        <Link href="/members">{members("dashboard")}</Link>
-        <Link href="/orgs">{members("ecosystem")}</Link>
-      </nav>
+      <HeaderNav />
 
       <div className={styles.actions}>
         <LanguageSwitcher />
