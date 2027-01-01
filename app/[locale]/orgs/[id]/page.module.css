@@ -173,3 +173,8 @@
 @media (max-width: 400px) {
   .cards { grid-template-columns: 1fr; }
 }
+
+.cardRole {
+  color: var(--muted);
+  font-size: 12px;
+}

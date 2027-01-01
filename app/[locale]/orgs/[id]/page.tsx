@@ -1,3 +1,4 @@
+import OrganizationCard from "@/components/OrganizationCard";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -156,14 +157,13 @@ export default async function OrgProfilePage({
             <h2>{t("similar")}</h2>
             <div className={styles.cards}>
               {similar.map(({ item }) => (
-                <Link
-                  href={`/orgs/${item.id}`}
+                <OrganizationCard
                   key={item.id}
-                  className={styles.card}
+                  organization={item}
+                  detailed
                 >
-                  <strong>{item.name}</strong>
-                  <span>{item.role.join(", ")}</span>
-                  <div className={styles.tags}>
+                  <span className={styles.cardRole}>{item.role.join(", ")}</span>
+                  <span className={styles.tags}>
                     {item.operatingCountries.map((country) => (
                       <span
                         key={country}
@@ -172,8 +172,8 @@ export default async function OrgProfilePage({
                         {country}
                       </span>
                     ))}
-                  </div>
-                </Link>
+                  </span>
+                </OrganizationCard>
               ))}
             </div>
           </section>

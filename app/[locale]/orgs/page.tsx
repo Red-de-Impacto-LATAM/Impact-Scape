@@ -1,3 +1,4 @@
+import OrganizationCard from "@/components/OrganizationCard";
 import EcosystemNav from "@/components/EcosystemNav";
 import { demoOrganizations } from "@/lib/demo/organizations";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -26,7 +27,6 @@ export default async function OrgsPage({
   const isDemo =
     process.env.NODE_ENV === "development" &&
     process.env.LOCAL_ORG_DEMO === "true";
-  const profile = await getTranslations("OrgProfile");
   const query = await searchParams;
   const search = typeof query.q === "string" ? query.q.trim() : "";
   const selectedRole = typeof query.role === "string" ? query.role : "";
@@ -164,29 +164,7 @@ export default async function OrgsPage({
 
               <div className={styles.organizations}>
                 {panel.organizations.map((org) => (
-                  <Link
-                    key={org.id}
-                    href={`/orgs/${org.id}`}
-                    className={styles.organization}
-                    aria-label={`${org.name} — ${profile("title")}`}
-                  >
-                    {org.logoUrl ? (
-                      // Airtable attachment URLs are supplied dynamically.
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={org.logoUrl}
-                        alt=""
-                        width={100}
-                        height={48}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span className={styles.initial} aria-hidden="true">
-                        {org.name.slice(0, 1)}
-                      </span>
-                    )}
-                    <span>{org.name}</span>
-                  </Link>
+                  <OrganizationCard key={org.id} organization={org} />
                 ))}
               </div>
             </section>
