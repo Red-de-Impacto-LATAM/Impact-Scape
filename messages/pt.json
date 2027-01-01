@@ -28,7 +28,9 @@
     "clearFilters": "Limpar todos os filtros",
     "noResults": "Nenhuma organização corresponde a estes filtros.",
     "loadError": "Não foi possível carregar as organizações. Tente novamente.",
-    "results": "{count, plural, one {# organização} other {# organizações}}"
+    "results": "{count, plural, one {# organização} other {# organizações}}",
+    "landscapeTitle": "Quem faz parte do ecossistema",
+    "landscapeDescription": "Explore as organizações por papel. Selecione uma organização para abrir seu perfil."
   },
   "OrgProfile": {
     "title": "Perfil da organização",
@@ -228,5 +230,33 @@
     "es": "Español",
     "en": "English",
     "pt": "Português"
+  },
+  "Demo": {
+    "notice": "Prévia local — organizações fictícias. Os dados do Airtable não estão conectados."
+  },
+  "EcosystemNav": {
+    "label": "Visões do ecossistema",
+    "landscape": "Panorama",
+    "landscapeDescription": "Quem faz parte do ecossistema",
+    "map": "Mapa",
+    "mapDescription": "Onde atuam",
+    "offerings": "Serviços",
+    "offeringsDescription": "O que oferecem",
+    "lifecycle": "Ciclo de vida",
+    "lifecycleDescription": "Quais etapas apoiam",
+    "sdgs": "ODS",
+    "sdgsDescription": "Para quais objetivos contribuem",
+    "comingSoon": "Esta visão estará disponível em breve"
+  },
+  "ProfileDetails": {
+    "countries": "Países de atuação",
+    "roles": "Papéis no ecossistema",
+    "categories": "Categorias",
+    "audience": "A quem se destina",
+    "mainSdg": "ODS principal",
+    "otherSdgs": "Outros ODS",
+    "demoContact": "As solicitações de conexão não estão disponíveis para organizações fictícias.",
+    "signIn": "Entrar",
+    "loadError": "Não foi possível carregar esta organização. Tente novamente."
   }
 }

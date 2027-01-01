@@ -28,7 +28,9 @@
     "clearFilters": "Clear all filters",
     "noResults": "No organizations match these filters.",
     "loadError": "We could not load the organizations. Try again.",
-    "results": "{count, plural, one {# organization} other {# organizations}}"
+    "results": "{count, plural, one {# organization} other {# organizations}}",
+    "landscapeTitle": "Who is in the ecosystem",
+    "landscapeDescription": "Explore organizations by role. Select an organization to open its profile."
   },
   "OrgProfile": {
     "title": "Organization profile",
@@ -228,5 +230,33 @@
     "es": "Español",
     "en": "English",
     "pt": "Português"
+  },
+  "Demo": {
+    "notice": "Local preview — fictional organizations. Airtable data is not connected."
+  },
+  "EcosystemNav": {
+    "label": "Ecosystem views",
+    "landscape": "Landscape",
+    "landscapeDescription": "Who is in the ecosystem",
+    "map": "Map",
+    "mapDescription": "Where they work",
+    "offerings": "Offerings",
+    "offeringsDescription": "What they offer",
+    "lifecycle": "Life cycle",
+    "lifecycleDescription": "Which stages they support",
+    "sdgs": "SDGs",
+    "sdgsDescription": "What they work toward",
+    "comingSoon": "This view is coming soon"
+  },
+  "ProfileDetails": {
+    "countries": "Countries of operation",
+    "roles": "Ecosystem roles",
+    "categories": "Categories",
+    "audience": "Who it is for",
+    "mainSdg": "Main SDG",
+    "otherSdgs": "Other SDGs",
+    "demoContact": "Connection requests are unavailable for fictional organizations.",
+    "signIn": "Sign in",
+    "loadError": "We could not load this organization. Please try again."
   }
 }
