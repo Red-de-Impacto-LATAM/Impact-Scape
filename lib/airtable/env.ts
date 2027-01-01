@@ -123,3 +123,8 @@ export function contactConnection(): AirtableConnection {
 export function contactTable(): string {
   return airtableId("AIRTABLE_REQUESTS_CONTACT_TABLE", "tbl");
 }
+
+/** ID of the "Data Request" table in the requests base (tblXXXXXXXXXXXXXX). */
+export function dataRequestTable(): string {
+  return airtableId("AIRTABLE_REQUESTS_DATA_TABLE", "tbl");
+}

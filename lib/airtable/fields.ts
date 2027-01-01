@@ -78,3 +78,18 @@ export const CONTACT_FIELDS = {
   language: "Language",
   source: "Source",
 } as const;
+
+/** "Request more data" submissions: the "Data Request" table (no Source column). */
+export const DATA_REQUEST_FIELDS = {
+  name: "Name",
+  organization: "Organization",
+  email: "Email",
+  phone: "Phone",
+  language: "Language",
+  additionalAnswers: "Additional answers",
+  /** Own columns for the main questions, keyed by question key. */
+  answers: {
+    dataLooking: "Data requested",
+    dataUse: "Intended use",
+  },
+} as const;

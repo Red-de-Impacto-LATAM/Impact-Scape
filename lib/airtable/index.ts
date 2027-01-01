@@ -6,4 +6,5 @@ export { getOrgs, getMemberOrgs, getOrgById, findMemberOrgByEmail, isOrganizatio
 export { createDiagnosticConnectionRequest, createTestConnectionRequest } from "./requests";
 export { createProductionConnectionRequest } from "./production-requests";
 export { createContactRecord, type ContactRecord } from "./contact";
+export { createDataRequestRecord, type DataRequestRecord } from "./data-request";
 export { AirtableError } from "./client";
