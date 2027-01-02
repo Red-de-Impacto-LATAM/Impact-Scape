@@ -14,7 +14,7 @@ const jiti = createJiti(import.meta.url, {
 });
 
 const { POST } = jiti("../app/api/connection-requests/route.ts");
-const { POST: contactAirtablePOST } = jiti("../app/api/contact/airtable/route.ts");
+const { POST: contactAirtablePOST } = jiti("../app/api/inquiries/airtable/route.ts");
 const { POST: diagnosticPOST } = jiti("../app/api/dev/airtable-check/route.ts");
 const { POST: localPOST } = jiti("../app/api/dev/connection-requests/route.ts");
 const { getConnectionRequestTestProfile } = jiti("../lib/connection-request-test.ts");
@@ -138,7 +138,7 @@ function diagnosticRequest(headers = {}) {
 }
 
 function contactRequest() {
-  return new Request(`${localOrigin}/api/contact/airtable`, {
+  return new Request(`${localOrigin}/api/inquiries/airtable`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
