@@ -83,7 +83,9 @@ export async function verifyEmailToken(token: string): Promise<{ ok: boolean }> 
   const access = await accessStore().find(link.email);
   if (!access || access.status !== "approved") return { ok: false };
   // Single use: once a link is used we save the time, and any link made before that is refused.
-  if (access.lastSignIn !== null && access.lastSignIn >= link.issuedAt) return { ok: false };
+  // Airtable date fields drop the seconds (11:13:40 is saved as 11:13), so the saved time is
+  // treated as "some time within that minute": links made before the end of that minute are refused.
+  if (access.lastSignIn !== null && access.lastSignIn + 60_000 > link.issuedAt) return { ok: false };
 
   const now = Date.now();
   await accessStore().markSignedIn(access.id, now);

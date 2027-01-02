@@ -261,6 +261,8 @@
     "approvalSubject": "New member access request: {organization}",
     "approvalBody": "{email} from {organization} asked to sign in to Impact Scape for the first time.",
     "approvalHowTo": "To approve, open the Member access table and change Status to Approved. They can then sign in. To block someone later, change Status to Revoked. Reply to this email to answer the person directly.",
-    "approvalButton": "Open the Member access table"
+    "approvalButton": "Open the Member access table",
+    "confirmTitle": "Sign in to Impact Scape",
+    "confirmText": "Press the button to finish signing in."
   }
 }
