@@ -71,7 +71,7 @@ Open http://localhost:3000. It redirects to `/es`. Use the language menu in the 
 
 ## Contact form setup
 
-The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) sends to Airtable, email, or both. Pick with `contact.target` in `lib/config.ts`.
+The "Contact us" banner (on `/login`, and both versions on `/contact-preview`) and the "Request more data" button (on `/orgs`) send to Airtable, email, or both. Pick with `contact.target` in `lib/config.ts`.
 
 **Airtable.** The form writes to the "Getting started" table. Column names live only in `CONTACT_FIELDS` in `lib/airtable/fields.ts`, and the base and token are the requests connection's (`AIRTABLE_REQUESTS_BASE_ID`, `AIRTABLE_REQUESTS_TOKEN`), with the table in `AIRTABLE_REQUESTS_CONTACT_TABLE`, so pointing at RIL's table is an `.env` change (plus that one mapping if the columns differ). The choices in the "What do you need?" list are in `lib/contact/options.ts`.
 
@@ -90,6 +90,28 @@ Use a token with `data.records:write` on that base only. In `.env`, set `AIRTABL
 **Test writes.** In development, set `AIRTABLE_ALLOW_TEST_WRITES=true` only with your own test base and a complete [protected base list](#protect-rils-airtable-bases-during-local-testing). To see the error message without sending, add `?simulate=fail` to the page URL in development.
 
 **Email.** Uses [Resend](https://resend.com). Fill `RESEND_API_KEY`, `EMAIL_FROM` and `RIL_NOTIFY_EMAIL`. While testing, use `onboarding@resend.dev` as sender and your own Resend account email as recipient. For RIL's address, RIL must verify its domain in Resend (DNS records).
+
+### "Request more data"
+
+The "Request more data" button on `/orgs` opens a second form. It uses the same route (`/api/inquiries`), validation, Airtable writer and email as "Contact us", with `source: "data-request"`, and follows the same `contact.target` setting.
+
+**Questions.** The list is `DATA_REQUEST_QUESTIONS` in `lib/contact/data-request-questions.ts`; the form, validation, Airtable and email all read it. To add a question:
+
+1. Add an entry to the list, with `storage: "additional"`.
+2. Add its `label` and `placeholder` under `RequestData.questions.<key>` in `messages/es.json`, `en.json` and `pt.json`.
+
+Questions with `storage: "additional"` are saved as `Question: answer` lines in the `Additional answers` column, so no new Airtable column is needed. To give a question its own column, set `storage: "column"`, add its column name to `DATA_REQUEST_FIELDS.answers` in `lib/airtable/fields.ts`, and create the column.
+
+**Airtable.** Data requests go to the same table as "Contact us", with `Source` set to `data-request`. Add these columns to that table (names are in `DATA_REQUEST_FIELDS`):
+
+| Form field | Column | Type |
+|---|---|---|
+| Phone (optional) | `Phone` | phone or single line text |
+| What data are you looking for? | `Data requested` | long text |
+| What will you use it for? | `Intended use` | long text |
+| Other questions | `Additional answers` | long text |
+
+`Name`, `Email`, `Organization`, `Language` and `Source` are the columns from the table above. To keep data requests in a separate table, set `AIRTABLE_REQUESTS_DATA_TABLE` to that table's `tbl…` ID (same base). It needs the same columns except `Source`. Leave it unset to use the contact table.
 
 ## Working together
 
