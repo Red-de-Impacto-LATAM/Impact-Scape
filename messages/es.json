@@ -261,6 +261,8 @@
     "approvalSubject": "Nueva solicitud de acceso de miembro: {organization}",
     "approvalBody": "{email} de {organization} pidió iniciar sesión en Impact Scape por primera vez.",
     "approvalHowTo": "Para aprobar, abre la tabla Member access y cambia Status a Approved. Así podrá iniciar sesión. Para bloquear a alguien más adelante, cambia Status a Revoked. Responde a este correo para escribirle directamente a la persona.",
-    "approvalButton": "Abrir la tabla Member access"
+    "approvalButton": "Abrir la tabla Member access",
+    "confirmTitle": "Iniciar sesión en Impact Scape",
+    "confirmText": "Presiona el botón para terminar de iniciar sesión."
   }
 }
