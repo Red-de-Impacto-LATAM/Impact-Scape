@@ -241,6 +241,14 @@
     "pt": "Português"
   },
   "RequestData": {
+    "open": "Solicitar más datos",
+    "title": "Solicitar más datos",
+    "intro": "Cuéntale a RIL qué datos buscas y para qué los usarás. El equipo se pondrá en contacto contigo.",
+    "phone": "Teléfono",
+    "phonePlaceholder": "+57 300 123 4567",
+    "optional": "(opcional)",
+    "sentTitle": "Solicitud enviada",
+    "sentText": "Gracias. RIL revisará tu solicitud y te responderá.",
     "questions": {
       "dataLooking": {
         "label": "¿Qué datos buscas?",
@@ -252,7 +260,7 @@
       },
       "collaboration": {
         "label": "¿Le gustaría a tu organización colaborar con RIL u otros miembros?",
-        "placeholder": "Cuéntanos qué alianzas tienes en mente (opcional)"
+        "placeholder": "Cuéntanos qué alianzas tienes en mente"
       }
     }
   }

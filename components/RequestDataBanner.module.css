@@ -1,0 +1,5 @@
+.openBtn {
+  height: 44px; padding: 0 30px; border-radius: 22px; border: 2px solid var(--blue);
+  background: var(--blue); color: var(--white); font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.openBtn:hover { background: #0969c2; border-color: #0969c2; }

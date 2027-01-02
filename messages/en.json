@@ -241,6 +241,14 @@
     "pt": "Português"
   },
   "RequestData": {
+    "open": "Request more data",
+    "title": "Request more data",
+    "intro": "Tell RIL which data you are looking for and what you will use it for. The team will follow up with you.",
+    "phone": "Phone",
+    "phonePlaceholder": "+57 300 123 4567",
+    "optional": "(optional)",
+    "sentTitle": "Request sent",
+    "sentText": "Thank you. RIL will review your request and get back to you.",
     "questions": {
       "dataLooking": {
         "label": "What data are you looking for?",
@@ -252,7 +260,7 @@
       },
       "collaboration": {
         "label": "Would your organization like to collaborate with RIL or other members?",
-        "placeholder": "Tell us about any alliances you have in mind (optional)"
+        "placeholder": "Tell us about any alliances you have in mind"
       }
     }
   }
