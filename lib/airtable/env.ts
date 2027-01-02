@@ -124,7 +124,7 @@ export function contactTable(): string {
   return airtableId("AIRTABLE_REQUESTS_CONTACT_TABLE", "tbl");
 }
 
-/** ID of the "Data Request" table in the requests base (tblXXXXXXXXXXXXXX). */
-export function dataRequestTable(): string {
-  return airtableId("AIRTABLE_REQUESTS_DATA_TABLE", "tbl");
+/** Optional separate table for data requests. Unset = they go to the contact table (see createDataRequestRecord). */
+export function dataRequestTable(): string | null {
+  return process.env.AIRTABLE_REQUESTS_DATA_TABLE?.trim() ? airtableId("AIRTABLE_REQUESTS_DATA_TABLE", "tbl") : null;
 }

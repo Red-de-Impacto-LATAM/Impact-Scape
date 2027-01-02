@@ -1,6 +1,6 @@
 import "server-only";
 import { AirtableError, createRecords } from "./client";
-import { contactConnection, dataRequestTable } from "./env";
+import { contactConnection, contactTable, dataRequestTable } from "./env";
 import { DATA_REQUEST_FIELDS } from "./fields";
 
 export type DataRequestRecord = {
@@ -22,6 +22,9 @@ export async function createDataRequestRecord(input: DataRequestRecord): Promise
     [DATA_REQUEST_FIELDS.organization]: input.organization,
     [DATA_REQUEST_FIELDS.language]: input.language,
   };
+  // A separate data table is told apart by being separate; the shared contact table needs Source.
+  const ownTable = dataRequestTable();
+  if (!ownTable) fields[DATA_REQUEST_FIELDS.source] = "data-request";
   if (input.phone) fields[DATA_REQUEST_FIELDS.phone] = input.phone;
   if (input.additionalAnswers) fields[DATA_REQUEST_FIELDS.additionalAnswers] = input.additionalAnswers;
 
@@ -33,7 +36,7 @@ export async function createDataRequestRecord(input: DataRequestRecord): Promise
   }
 
   try {
-    const [record] = await createRecords(contactConnection(), dataRequestTable(), [fields]);
+    const [record] = await createRecords(contactConnection(), ownTable ?? contactTable(), [fields]);
     return record.id;
   } catch (error) {
     console.error(

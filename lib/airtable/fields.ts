@@ -79,13 +79,18 @@ export const CONTACT_FIELDS = {
   source: "Source",
 } as const;
 
-/** "Request more data" submissions: the "Data Request" table (no Source column). */
+/**
+ * "Request more data" submissions. By default they go to the contact ("Getting started") table,
+ * which needs the Phone, Data requested, Intended use and Additional answers columns plus Source.
+ * A separate table (AIRTABLE_REQUESTS_DATA_TABLE) uses the same columns but has no Source.
+ */
 export const DATA_REQUEST_FIELDS = {
   name: "Name",
   organization: "Organization",
   email: "Email",
   phone: "Phone",
   language: "Language",
+  source: "Source",
   additionalAnswers: "Additional answers",
   /** Own columns for the main questions, keyed by question key. */
   answers: {

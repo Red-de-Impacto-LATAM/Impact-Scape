@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { getTranslations } from "next-intl/server";
+import { DATA_REQUEST_QUESTIONS } from "./data-request-questions";
 import type { ContactInput } from "./validate";
 
 const esc = (s: string) =>
@@ -13,22 +14,38 @@ export async function sendContactEmail(input: ContactInput): Promise<void> {
   const to = process.env.RIL_NOTIFY_EMAIL;
   if (!apiKey || !from || !to) throw new Error("Contact email env vars are missing");
 
-  // Data requests get their own email layout in Step 4 of the build; fail loudly until then.
-  if (input.source !== "contact") throw new Error("Data request emails are not built yet");
-
-  // The email is read by RIL staff, so it is always in Spanish (the default language).
+  // Read by RIL staff, so always in Spanish (the default language).
   const t = await getTranslations({ locale: "es", namespace: "ContactEmail" });
-  const rows: [string, string][] = [
+  const common: [string, string][] = [
     [t("name"), input.name],
     [t("organization"), input.organization],
     [t("email"), input.email],
-    [t("need"), input.need],
-    [t("language"), input.language.toUpperCase()],
-    [t("message"), input.message],
   ];
+  const language: [string, string] = [t("language"), input.language.toUpperCase()];
+
+  let heading: string;
+  let subject: string;
+  let rows: [string, string][];
+  if (input.source === "contact") {
+    heading = t("heading");
+    subject = t("subject", { organization: input.organization });
+    rows = [...common, [t("need"), input.need], language, [t("message"), input.message]];
+  } else {
+    const q = await getTranslations({ locale: "es", namespace: "RequestData.questions" });
+    heading = t("dataHeading");
+    subject = t("dataSubject", { organization: input.organization });
+    rows = [
+      ...common,
+      ...(input.phone ? ([[t("phone"), input.phone]] as [string, string][]) : []),
+      language,
+      ...DATA_REQUEST_QUESTIONS.filter((question) => input.answers[question.key]).map(
+        (question): [string, string] => [q(`${question.key}.label`), input.answers[question.key]],
+      ),
+    ];
+  }
 
   const html =
-    `<h2>${esc(t("heading"))}</h2><table cellpadding="6">` +
+    `<h2>${esc(heading)}</h2><table cellpadding="6">` +
     rows
       .map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`)
       .join("") +
@@ -39,7 +56,7 @@ export async function sendContactEmail(input: ContactInput): Promise<void> {
     from,
     to: to.split(",").map((s) => s.trim()),
     replyTo: input.email,
-    subject: t("subject", { organization: input.organization }),
+    subject,
     html,
     text: textBody,
   });
@@ -48,4 +65,3 @@ export async function sendContactEmail(input: ContactInput): Promise<void> {
     throw new Error(error.message);
   }
 }
-

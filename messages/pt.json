@@ -167,7 +167,10 @@
     "email": "E-mail",
     "need": "Necessidade",
     "language": "Idioma",
-    "message": "Mensagem"
+    "message": "Mensagem",
+    "phone": "Telefone",
+    "dataHeading": "Nova solicitação de dados",
+    "dataSubject": "Solicitação de dados de {organization}"
   },
   "ContactPreview": {
     "title": "Banner de contato: duas versões",
@@ -236,5 +239,21 @@
     "es": "Español",
     "en": "English",
     "pt": "Português"
+  },
+  "RequestData": {
+    "questions": {
+      "dataLooking": {
+        "label": "Que dados você procura?",
+        "placeholder": "Descreva os dados, regiões ou organizações de que precisa"
+      },
+      "dataUse": {
+        "label": "Para que vai usá-los?",
+        "placeholder": "Por exemplo pesquisa, decisões de investimento, um relatório"
+      },
+      "collaboration": {
+        "label": "Sua organização gostaria de colaborar com a RIL ou outros membros?",
+        "placeholder": "Conte quais alianças você tem em mente (opcional)"
+      }
+    }
   }
 }

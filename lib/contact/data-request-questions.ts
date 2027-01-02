@@ -24,6 +24,7 @@ export type DataRequestQuestion = TextQuestion | SelectQuestion;
 export const DATA_REQUEST_QUESTIONS = [
   { key: "dataLooking", type: "textarea", required: true, storage: "column", maxLength: 2000 },
   { key: "dataUse", type: "textarea", required: true, storage: "column", maxLength: 2000 },
+  { key: "collaboration", type: "textarea", required: false, storage: "additional", maxLength: 1000 },
 ] as const satisfies readonly DataRequestQuestion[];
 
 export type DataRequestQuestionKey = (typeof DATA_REQUEST_QUESTIONS)[number]["key"];
