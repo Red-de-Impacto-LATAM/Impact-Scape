@@ -80,6 +80,26 @@ export const CONTACT_FIELDS = {
 } as const;
 
 /**
+ * "Request more data" submissions. By default they go to the contact ("Getting started") table,
+ * which needs the Phone, Data requested, Intended use and Additional answers columns plus Source.
+ * A separate table (AIRTABLE_REQUESTS_DATA_TABLE) uses the same columns but has no Source.
+ */
+export const DATA_REQUEST_FIELDS = {
+  name: "Name",
+  organization: "Organization",
+  email: "Email",
+  phone: "Phone",
+  language: "Language",
+  source: "Source",
+  additionalAnswers: "Additional answers",
+  /** Own columns for the main questions, keyed by question key. */
+  answers: {
+    dataLooking: "Data requested",
+    dataUse: "Intended use",
+  },
+} as const;
+
+/**
  * "Member access" table in the requests base: one row per person who asked to sign in.
  * A first sign-up adds a Pending row. RIL changes Status to Approved (or Revoked) in Airtable.
  * Status must be a single select with exactly these three options; Last sign-in is a date field

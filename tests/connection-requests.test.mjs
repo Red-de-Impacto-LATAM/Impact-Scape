@@ -10,11 +10,12 @@ const jiti = createJiti(import.meta.url, {
   alias: {
     "@": fileURLToPath(new URL("../", import.meta.url)),
     "server-only": fileURLToPath(new URL("../node_modules/next/dist/compiled/server-only/empty.js", import.meta.url)),
+    "next-intl/server": fileURLToPath(new URL("./stubs/next-intl-server.mjs", import.meta.url)),
   },
 });
 
 const { POST } = jiti("../app/api/connection-requests/route.ts");
-const { POST: contactAirtablePOST } = jiti("../app/api/contact/airtable/route.ts");
+const { POST: contactAirtablePOST } = jiti("../app/api/inquiries/airtable/route.ts");
 const { POST: diagnosticPOST } = jiti("../app/api/dev/airtable-check/route.ts");
 const { POST: localPOST } = jiti("../app/api/dev/connection-requests/route.ts");
 const { getConnectionRequestTestProfile } = jiti("../lib/connection-request-test.ts");
@@ -138,7 +139,7 @@ function diagnosticRequest(headers = {}) {
 }
 
 function contactRequest() {
-  return new Request(`${localOrigin}/api/contact/airtable`, {
+  return new Request(`${localOrigin}/api/inquiries/airtable`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
@@ -337,6 +338,60 @@ test("the contact writer keeps PR #9's table and fields for an allowed test base
     Name: values.requesterName, Email: values.email, Organization: "Local A",
     Section: "Something else", Description: values.details, Language: "en", Source: "contact",
   });
+});
+
+function dataRequestRequest(extra = {}) {
+  return new Request(`${localOrigin}/api/inquiries/airtable`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      source: "data-request", name: values.requesterName, email: values.email, organization: "Local A",
+      phone: "+57 300 123 4567", dataLooking: "Funding data", dataUse: "A report", language: "es", ...extra,
+    }),
+  });
+}
+
+test("a data request goes to the contact table with Source and its own columns", async () => {
+  Object.assign(process.env, localEnvironment, { AIRTABLE_REQUESTS_CONTACT_TABLE: testTableId });
+  delete process.env.AIRTABLE_REQUESTS_DATA_TABLE;
+  const response = await contactAirtablePOST(dataRequestRequest({ collaboration: "Joint projects" }));
+  assert.equal(response.status, 200);
+  assert.equal(writes.length, 1);
+  assert.equal(writes[0].url, `https://api.airtable.com/v0/${testBaseId}/${testTableId}`);
+  assert.deepEqual(writes[0].body.records[0].fields, {
+    Name: values.requesterName, Email: values.email, Organization: "Local A", Language: "es",
+    Source: "data-request", Phone: "+57 300 123 4567", "Data requested": "Funding data", "Intended use": "A report",
+    "Additional answers": "¿Le gustaría a tu organización colaborar con RIL u otros miembros?: Joint projects",
+  });
+});
+
+test("a data request leaves out an empty phone and unanswered extra questions", async () => {
+  Object.assign(process.env, localEnvironment, { AIRTABLE_REQUESTS_CONTACT_TABLE: testTableId });
+  const response = await contactAirtablePOST(dataRequestRequest({ phone: "" }));
+  assert.equal(response.status, 200);
+  const fields = writes[0].body.records[0].fields;
+  assert.equal("Phone" in fields, false);
+  assert.equal("Additional answers" in fields, false);
+});
+
+test("AIRTABLE_REQUESTS_DATA_TABLE sends data requests to that table without Source", async () => {
+  const dataTableId = "tbl55555555555555";
+  Object.assign(process.env, localEnvironment, {
+    AIRTABLE_REQUESTS_CONTACT_TABLE: testTableId,
+    AIRTABLE_REQUESTS_DATA_TABLE: dataTableId,
+  });
+  const response = await contactAirtablePOST(dataRequestRequest());
+  assert.equal(response.status, 200);
+  assert.equal(writes[0].url, `https://api.airtable.com/v0/${testBaseId}/${dataTableId}`);
+  assert.equal("Source" in writes[0].body.records[0].fields, false);
+});
+
+test("invalid data requests are rejected before reaching Airtable", async () => {
+  Object.assign(process.env, localEnvironment, { AIRTABLE_REQUESTS_CONTACT_TABLE: testTableId });
+  for (const bad of [{ email: "a@b" }, { name: "1234" }, { phone: "abc" }, { dataLooking: "" }, { source: "other" }]) {
+    assert.equal((await contactAirtablePOST(dataRequestRequest(bad))).status, 400, JSON.stringify(bad));
+  }
+  assert.equal(fetchMock.mock.callCount(), 0);
 });
 
 test("the local form skips writes for missing or invalid destination settings", async () => {

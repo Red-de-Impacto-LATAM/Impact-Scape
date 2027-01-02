@@ -94,19 +94,19 @@
     }
   },
   "Login": {
-    "title": "Impact Scape",
+    "title": "Entrar como membro",
     "placeholder": "O login por e-mail ficará aqui.",
     "choose": "Escolha como continuar",
     "memberIntro": "Use o e-mail da sua organização membro para acessar o painel de membros.",
     "email": "E-mail da organização",
-    "guest": "Não foi possível conceder acesso de membro com esse e-mail. Você pode continuar como visitante.",
+    "guest": "Continuar como visitante",
     "guestIntro": "Explore o mapa do ecossistema sem uma conta.",
     "notMember": "Ainda não é membro?",
     "join": "Faça parte da nossa rede",
     "joinIntro": "Faça parte da rede da Red de Impacto e adicione sua organização ao mapa.",
     "contact": "Entre em contato",
     "invalidEmail": "Insira um endereço de e-mail válido.",
-    "sendLink": "Continuar com e-mail",
+    "sendLink": "Enviar link de acesso",
     "checkEmail": "Confira seu e-mail para encontrar o link de acesso.",
     "emailNotRecognized": "Não foi possível confirmar sua associação. Tente outro e-mail ou entre em contato com a RIL.",
     "signOut": "Sair",
@@ -174,7 +174,15 @@
     "sentTitle": "Solicitação enviada",
     "sentText": "Obrigado. A RIL vai analisar sua mensagem e responder.",
     "errorSend": "Não conseguimos enviar sua mensagem. Tente novamente em instantes.",
-    "errorInvalid": "Há campos faltando ou inválidos. Confira e tente novamente."
+    "errorInvalid": "Há campos faltando ou inválidos. Confira e tente novamente.",
+    "fieldErrors": {
+      "required": "Este campo é obrigatório.",
+      "nameInvalid": "Digite seu nome real (pelo menos 2 caracteres, com letras).",
+      "emailInvalid": "Digite um e-mail válido, como nome@organizacao.org.",
+      "tooLong": "Está longo demais. Encurte, por favor.",
+      "needRequired": "Escolha do que você precisa.",
+      "phoneInvalid": "Digite um telefone válido, como +57 300 123 4567."
+    }
   },
   "ContactEmail": {
     "heading": "Nova solicitação de contato",
@@ -184,7 +192,10 @@
     "email": "E-mail",
     "need": "Necessidade",
     "language": "Idioma",
-    "message": "Mensagem"
+    "message": "Mensagem",
+    "phone": "Telefone",
+    "dataHeading": "Nova solicitação de dados",
+    "dataSubject": "Solicitação de dados de {organization}"
   },
   "ContactPreview": {
     "title": "Banner de contato: duas versões",
@@ -264,5 +275,29 @@
     "approvalButton": "Abrir a tabela Member access",
     "confirmTitle": "Entrar no Impact Scape",
     "confirmText": "Pressione o botão para concluir o acesso."
+  },
+  "RequestData": {
+    "open": "Solicitar mais dados",
+    "title": "Solicitar mais dados",
+    "intro": "Conte à RIL quais dados você procura e para que vai usá-los. A equipe entrará em contato.",
+    "phone": "Telefone",
+    "phonePlaceholder": "+57 300 123 4567",
+    "optional": "(opcional)",
+    "sentTitle": "Solicitação enviada",
+    "sentText": "Obrigado. A RIL analisará sua solicitação e responderá.",
+    "questions": {
+      "dataLooking": {
+        "label": "Que dados você procura?",
+        "placeholder": "Descreva os dados, regiões ou organizações de que precisa"
+      },
+      "dataUse": {
+        "label": "Para que vai usá-los?",
+        "placeholder": "Por exemplo pesquisa, decisões de investimento, um relatório"
+      },
+      "collaboration": {
+        "label": "Sua organização gostaria de colaborar com a RIL ou outros membros?",
+        "placeholder": "Conte quais alianças você tem em mente"
+      }
+    }
   }
 }

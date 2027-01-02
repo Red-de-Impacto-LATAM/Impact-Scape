@@ -124,6 +124,11 @@ export function contactTable(): string {
   return airtableId("AIRTABLE_REQUESTS_CONTACT_TABLE", "tbl");
 }
 
+/** Optional separate table for data requests. Unset = they go to the contact table (see createDataRequestRecord). */
+export function dataRequestTable(): string | null {
+  return process.env.AIRTABLE_REQUESTS_DATA_TABLE?.trim() ? airtableId("AIRTABLE_REQUESTS_DATA_TABLE", "tbl") : null;
+}
+
 /**
  * Member access table (who may sign in). It lives in the requests base, next to the contact table,
  * so it uses the same base ID and token. Same safety rule as contact: in development, reads and

@@ -94,19 +94,19 @@
     }
   },
   "Login": {
-    "title": "Impact Scape",
+    "title": "Member sign-in",
     "placeholder": "Email sign-in goes here.",
     "choose": "Choose how to continue",
     "memberIntro": "Use your member organization email to access the member dashboard.",
     "email": "Organization email",
-    "guest": "We could not grant member access with that email. You can continue as a guest.",
+    "guest": "Continue as guest",
     "guestIntro": "Explore the ecosystem map without an account.",
     "notMember": "Not a member?",
     "join": "Join our network",
     "joinIntro": "Join the Red de Impacto network and add your organization to the map.",
     "contact": "Contact us",
     "invalidEmail": "Enter a valid email address.",
-    "sendLink": "Continue with email",
+    "sendLink": "Send sign-in link",
     "checkEmail": "Check your email for the sign-in link.",
     "emailNotRecognized": "We could not confirm your membership. Try another email or contact RIL.",
     "signOut": "Sign out",
@@ -174,7 +174,15 @@
     "sentTitle": "Request sent",
     "sentText": "Thank you. RIL will review your message and get back to you.",
     "errorSend": "We couldn't send your message. Please try again in a moment.",
-    "errorInvalid": "Some fields are missing or not valid. Please check them and try again."
+    "errorInvalid": "Some fields are missing or not valid. Please check them and try again.",
+    "fieldErrors": {
+      "required": "This field is required.",
+      "nameInvalid": "Enter your real name (at least 2 characters, with letters).",
+      "emailInvalid": "Enter a valid email, like name@organization.org.",
+      "tooLong": "This is too long. Please shorten it.",
+      "needRequired": "Choose what you need.",
+      "phoneInvalid": "Enter a valid phone number, like +57 300 123 4567."
+    }
   },
   "ContactEmail": {
     "heading": "New contact request",
@@ -184,7 +192,10 @@
     "email": "Email",
     "need": "Need",
     "language": "Language",
-    "message": "Message"
+    "message": "Message",
+    "phone": "Phone",
+    "dataHeading": "New data request",
+    "dataSubject": "Data request from {organization}"
   },
   "ContactPreview": {
     "title": "Contact banner: two versions",
@@ -264,5 +275,29 @@
     "approvalButton": "Open the Member access table",
     "confirmTitle": "Sign in to Impact Scape",
     "confirmText": "Press the button to finish signing in."
+  },
+  "RequestData": {
+    "open": "Request more data",
+    "title": "Request more data",
+    "intro": "Tell RIL which data you are looking for and what you will use it for. The team will follow up with you.",
+    "phone": "Phone",
+    "phonePlaceholder": "+57 300 123 4567",
+    "optional": "(optional)",
+    "sentTitle": "Request sent",
+    "sentText": "Thank you. RIL will review your request and get back to you.",
+    "questions": {
+      "dataLooking": {
+        "label": "What data are you looking for?",
+        "placeholder": "Describe the data, regions or organizations you need"
+      },
+      "dataUse": {
+        "label": "What will you use it for?",
+        "placeholder": "For example research, investment decisions, a report"
+      },
+      "collaboration": {
+        "label": "Would your organization like to collaborate with RIL or other members?",
+        "placeholder": "Tell us about any alliances you have in mind"
+      }
+    }
   }
 }
