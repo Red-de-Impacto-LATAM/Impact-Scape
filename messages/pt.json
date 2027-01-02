@@ -109,14 +109,39 @@
     "sendLink": "Enviar link de acesso",
     "checkEmail": "Confira seu e-mail para encontrar o link de acesso.",
     "emailNotRecognized": "Não foi possível confirmar sua associação. Tente outro e-mail ou entre em contato com a RIL.",
-    "signOut": "Sair"
+    "signOut": "Sair",
+    "eyebrow": "Red de Impacto LATAM",
+    "intro": "Escolha como deseja continuar.",
+    "memberTitle": "Entrar como membro",
+    "memberDescription": "Use o e-mail da sua organização membro para acessar o painel completo.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "nome@suaorganizacao.org",
+    "verification_sent": "Verifique seu e-mail: enviamos um link para entrar. Ele funciona por 15 minutos.",
+    "approval_pending": "Obrigado! A RIL revisa o primeiro acesso de cada membro. Quando for aprovado, volte e entre com o mesmo e-mail.",
+    "invalid_email": "Informe um e-mail válido.",
+    "unavailable": "O acesso está temporariamente indisponível. Tente novamente.",
+    "sending": "Verificando…",
+    "mailboxHelp": "E-mail de teste local?",
+    "openMailbox": "Abrir a caixa de e-mail simulada",
+    "invalid-link": "O link não é válido, expirou ou já foi usado.",
+    "signed-out": "Você saiu da sessão.",
+    "unauthorized": "Entre com o e-mail de uma organização membro para acessar esta página.",
+    "guestTitle": "Continuar como visitante",
+    "guestDescription": "Explore o mapa do ecossistema sem uma conta. O painel de membros continuará bloqueado.",
+    "continueGuest": "Continuar como visitante",
+    "joinTitle": "Ainda não é membro?",
+    "joinDescription": "Faça parte da Red de Impacto e inclua sua organização no mapa.",
+    "joinAction": "Faça parte da rede",
+    "backHome": "Voltar para a página inicial",
+    "revoked": "Este e-mail não tem mais acesso de membro. Fale com a RIL se achar que é um erro."
   },
   "Members": {
     "title": "Área de membros",
     "placeholder": "O painel do Power BI ficará aqui.",
     "dashboard": "Painel de membros",
     "ecosystem": "Mapa do ecossistema",
-    "locked": "Este painel está disponível para membros da RIL."
+    "locked": "Este painel está disponível para membros da RIL.",
+    "signOut": "Sair"
   },
   "Contact": {
     "bannerTitle": "Quer investir ou usar nossos serviços?",
@@ -239,6 +264,17 @@
     "es": "Español",
     "en": "English",
     "pt": "Português"
+  },
+  "AuthEmail": {
+    "signInSubject": "Seu link para entrar no Impact Scape",
+    "signInBody": "Clique no botão para entrar no Impact Scape. O link funciona por {minutes} minutos e só uma vez. Se você não pediu, pode ignorar este e-mail.",
+    "signInButton": "Entrar",
+    "approvalSubject": "Novo pedido de acesso de membro: {organization}",
+    "approvalBody": "{email} de {organization} pediu para entrar no Impact Scape pela primeira vez.",
+    "approvalHowTo": "Para aprovar, abra a tabela Member access e mude Status para Approved. A pessoa poderá entrar. Para bloquear alguém depois, mude Status para Revoked. Responda a este e-mail para escrever diretamente à pessoa.",
+    "approvalButton": "Abrir a tabela Member access",
+    "confirmTitle": "Entrar no Impact Scape",
+    "confirmText": "Pressione o botão para concluir o acesso."
   },
   "RequestData": {
     "open": "Solicitar mais dados",

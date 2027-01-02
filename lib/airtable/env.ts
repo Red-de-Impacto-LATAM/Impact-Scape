@@ -128,3 +128,28 @@ export function contactTable(): string {
 export function dataRequestTable(): string | null {
   return process.env.AIRTABLE_REQUESTS_DATA_TABLE?.trim() ? airtableId("AIRTABLE_REQUESTS_DATA_TABLE", "tbl") : null;
 }
+
+/**
+ * Member access table (who may sign in). It lives in the requests base, next to the contact table,
+ * so it uses the same base ID and token. Same safety rule as contact: in development, reads and
+ * writes only go to your own test base, never to RIL's.
+ */
+export function memberAccessConnection(): AirtableConnection {
+  const production = process.env.NODE_ENV === "production";
+  if (!production && (process.env.NODE_ENV !== "development" || process.env.AIRTABLE_ALLOW_TEST_WRITES !== "true")) {
+    throw new Error("Member access test writes are off. Point AIRTABLE_REQUESTS_* at your own test base and set AIRTABLE_ALLOW_TEST_WRITES=true.");
+  }
+
+  const baseId = airtableId("AIRTABLE_REQUESTS_BASE_ID", "app");
+  const token = required("AIRTABLE_REQUESTS_TOKEN");
+  if (production) return { baseId, token };
+
+  const connection = localWriteConnection(baseId, token);
+  if (!connection) throw new Error("Member access test write blocked. Check the test destination and protected base list.");
+  return connection;
+}
+
+/** ID of the Member access table (tblXXXXXXXXXXXXXX), or null when it isn't set up yet. */
+export function memberAccessTable(): string | null {
+  return process.env.AIRTABLE_MEMBER_ACCESS_TABLE ? airtableId("AIRTABLE_MEMBER_ACCESS_TABLE", "tbl") : null;
+}

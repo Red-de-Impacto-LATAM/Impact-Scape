@@ -7,4 +7,8 @@ export { createDiagnosticConnectionRequest, createTestConnectionRequest } from "
 export { createProductionConnectionRequest } from "./production-requests";
 export { createContactRecord, type ContactRecord } from "./contact";
 export { createDataRequestRecord, type DataRequestRecord } from "./data-request";
+export {
+  findMemberAccess, createPendingMemberAccess, markMemberSignedIn, memberAccessConfigured, memberAccessTableUrl,
+  type MemberAccess, type MemberAccessStatus,
+} from "./member-access";
 export { AirtableError } from "./client";

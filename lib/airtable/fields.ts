@@ -98,3 +98,24 @@ export const DATA_REQUEST_FIELDS = {
     dataUse: "Intended use",
   },
 } as const;
+
+/**
+ * "Member access" table in the requests base: one row per person who asked to sign in.
+ * A first sign-up adds a Pending row. RIL changes Status to Approved (or Revoked) in Airtable.
+ * Status must be a single select with exactly these three options; Last sign-in is a date field
+ * with time (GMT), and the rest are text (Email can be an Email field).
+ */
+export const MEMBER_ACCESS_FIELDS = {
+  email: "Email",
+  organization: "Organization",
+  organizationId: "Organization ID",
+  status: "Status",
+  language: "Language",
+  lastSignIn: "Last sign-in",
+} as const;
+
+export const MEMBER_ACCESS_STATUS = {
+  pending: "Pending",
+  approved: "Approved",
+  revoked: "Revoked",
+} as const;

@@ -276,6 +276,65 @@ npm run build
 
 The check page `/api/dev/airtable-check` only works with `npm run dev`. In a production build it answers 404.
 
+## Member sign-in
+
+Members sign in with their organization email. RIL's rule: **RIL approves a member's first sign-up by hand, sign-in is automatic after that, and sessions last 1 week.**
+
+How it works:
+
+1. Someone enters their email on `/login`. We check it's a contact email of a member org in the mapping table (`E-mail (from Contactos)`, `Miembro = Sí`). If not, they're told to continue as a guest.
+2. **First time:** we add a **Pending** row to the **Member access** table and email RIL (`RIL_NOTIFY_EMAIL`). Nobody gets in yet.
+3. RIL changes **Status** to **Approved** in Airtable. From then on, the person enters their email, gets a sign-in link (works 15 minutes, once), and is signed in for 7 days.
+4. RIL changes **Status** to **Revoked** to block someone. New links are refused, and an open session stops within 60 seconds.
+
+Nothing is stored on the server: the sign-in link and the session cookie are signed with `AUTH_SECRET` (so they can't be faked), and the Member access table is the only list of who may sign in. Settings (`sessionDays`, `linkExpiryMinutes`, `accessCheckSeconds`) are in `lib/config.ts`. The code is in `lib/auth/` and `lib/airtable/member-access.ts`.
+
+### Member access table
+
+In the requests base (the same base as the contact table), a table with these columns. Names must match exactly (they're in `MEMBER_ACCESS_FIELDS` in `lib/airtable/fields.ts`):
+
+| Column | Type |
+|---|---|
+| `Email` | Email (or single line text) |
+| `Organization` | Single line text |
+| `Organization ID` | Single line text (the org's `rec...` ID in the mapping table) |
+| `Status` | Single select with exactly `Pending`, `Approved`, `Revoked` |
+| `Language` | Single line text |
+| `Last sign-in` | Date, with time, GMT |
+
+Put its ID (`tbl...`) in `AIRTABLE_MEMBER_ACCESS_TABLE`.
+
+### Settings
+
+| Variable | Local `.env` | Hosting (Vercel) |
+|---|---|---|
+| `AUTH_SECRET` | Any random string, 32+ characters | A different random string, 32+ characters |
+| `AIRTABLE_MEMBER_ACCESS_TABLE` | Your test table's ID, or empty to use the in-memory test table | RIL's Member access table ID |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Empty to use the local mailbox, or your Resend key | Resend key, `no-reply@redimpacto.org` |
+| `RIL_NOTIFY_EMAIL` | Your own email | `vinculacion@redimpacto.org` |
+| `AUTH_PUBLIC_URL` | Empty | The production site address (preview links work it out themselves) |
+| `AUTH_TEST_MEMBER_EMAILS` | Your email, to test with your own inbox | Preview only, never Production |
+
+Make a random `AUTH_SECRET` in PowerShell:
+
+```powershell
+-join ((48..57) + (65..90) + (97..122) | Get-Random -Count 48 | ForEach-Object { [char]$_ })
+```
+
+### Test it locally, no Airtable or Resend needed (Windows PowerShell)
+
+Leave `AIRTABLE_MEMBER_ACCESS_TABLE` and `RESEND_API_KEY` empty and set `AUTH_SECRET` in `.env`. Then `npm run dev` and:
+
+1. Open `http://localhost:3000/en/login`, enter `member@example.org`. It says RIL will review it.
+2. Open `http://localhost:3000/api/dev/mailbox`: there's the email to RIL.
+3. Approve it (this plays RIL's part): open `http://localhost:3000/api/dev/member-access?email=member@example.org&status=approved`
+4. Enter `member@example.org` on the login page again. Open the mailbox, copy the sign-in link from the newest email, open it. You land on `/en/members`.
+5. Open the same link again: it says the link was already used.
+6. Revoke: open `http://localhost:3000/api/dev/member-access?email=member@example.org&status=revoked`, wait a minute, reload `/en/members`. You're sent to login.
+7. `guest@example.org` is a non-member: it's told to continue as a guest.
+
+The in-memory table and mailbox are emptied when you restart `npm run dev`. With `AUTH_MEMBER_PROVIDER=mock`, only `member@example.org` and `guest@example.org` are known (plus `AUTH_TEST_MEMBER_EMAILS`); otherwise the real mapping table is used.
+
 ## License
 
 Impact Scape is open source under the [MIT License](LICENSE).

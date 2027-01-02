@@ -109,14 +109,39 @@
     "sendLink": "Enviar enlace de acceso",
     "checkEmail": "Revisa tu correo para encontrar el enlace de acceso.",
     "emailNotRecognized": "No pudimos confirmar tu membresía. Prueba otro correo o contacta a RIL.",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "eyebrow": "Red de Impacto LATAM",
+    "intro": "Elige cómo quieres continuar.",
+    "memberTitle": "Ingresar como miembro",
+    "memberDescription": "Usa el correo de tu organización miembro para acceder al panel completo.",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "nombre@tuorganizacion.org",
+    "verification_sent": "Revisa tu correo: te enviamos un enlace para iniciar sesión. Funciona durante 15 minutos.",
+    "approval_pending": "¡Gracias! RIL revisa el primer inicio de sesión de cada miembro. Cuando lo aprueben, vuelve e inicia sesión con el mismo correo.",
+    "invalid_email": "Ingresa un correo electrónico válido.",
+    "unavailable": "El acceso no está disponible temporalmente. Inténtalo de nuevo.",
+    "sending": "Verificando…",
+    "mailboxHelp": "¿Correo de prueba local?",
+    "openMailbox": "Abrir el buzón simulado",
+    "invalid-link": "El enlace no es válido, venció o ya se utilizó.",
+    "signed-out": "Sesión cerrada.",
+    "unauthorized": "Inicia sesión con el correo de una organización miembro para acceder.",
+    "guestTitle": "Continuar como invitado",
+    "guestDescription": "Explora el mapa del ecosistema sin una cuenta. El panel de miembros seguirá bloqueado.",
+    "continueGuest": "Continuar como invitado",
+    "joinTitle": "¿Aún no eres miembro?",
+    "joinDescription": "Únete a la Red de Impacto e incluye tu organización en el mapa.",
+    "joinAction": "Únete a la red",
+    "backHome": "Volver al inicio",
+    "revoked": "Este correo ya no tiene acceso de miembro. Contacta a RIL si crees que es un error."
   },
   "Members": {
     "title": "Vista de miembros",
     "placeholder": "Aquí irá el tablero de Power BI.",
     "dashboard": "Tablero de miembros",
     "ecosystem": "Mapa del ecosistema",
-    "locked": "Este tablero está disponible para miembros de RIL."
+    "locked": "Este tablero está disponible para miembros de RIL.",
+    "signOut": "Cerrar sesión"
   },
   "Contact": {
     "bannerTitle": "¿Quieres invertir o usar nuestros servicios?",
@@ -239,6 +264,17 @@
     "es": "Español",
     "en": "English",
     "pt": "Português"
+  },
+  "AuthEmail": {
+    "signInSubject": "Tu enlace para iniciar sesión en Impact Scape",
+    "signInBody": "Haz clic en el botón para iniciar sesión en Impact Scape. El enlace funciona durante {minutes} minutos y una sola vez. Si no lo pediste, puedes ignorar este correo.",
+    "signInButton": "Iniciar sesión",
+    "approvalSubject": "Nueva solicitud de acceso de miembro: {organization}",
+    "approvalBody": "{email} de {organization} pidió iniciar sesión en Impact Scape por primera vez.",
+    "approvalHowTo": "Para aprobar, abre la tabla Member access y cambia Status a Approved. Así podrá iniciar sesión. Para bloquear a alguien más adelante, cambia Status a Revoked. Responde a este correo para escribirle directamente a la persona.",
+    "approvalButton": "Abrir la tabla Member access",
+    "confirmTitle": "Iniciar sesión en Impact Scape",
+    "confirmText": "Presiona el botón para terminar de iniciar sesión."
   },
   "RequestData": {
     "open": "Solicitar más datos",

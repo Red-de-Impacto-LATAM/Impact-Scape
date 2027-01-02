@@ -23,6 +23,7 @@ next-env.d.ts
 
 # Hosting, logs and test output
 .vercel/
+.data/
 *.log
 coverage/
 
